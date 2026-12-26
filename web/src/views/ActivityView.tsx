@@ -10,12 +10,14 @@ export function ActivityView() {
     <Main isWide>
       <TitleBar title="Activity" />
       {days.length === 0 && (
-        <p className="none soft">Changes appear here when your agent updates your closet or you save an outfit.</p>
+        <p className="max-w-[48ch] pb-11 text-muted-foreground">
+          Changes appear here when your agent updates your closet or you save an outfit.
+        </p>
       )}
       {days.map(({ name, entries }) => (
         <section key={name}>
           <h3>{name}</h3>
-          <ul className="log">
+          <ul className="mt-2.5 mb-10 max-w-205 border-t">
             {entries.map((entry) => (
               <ActivityRow key={entry.at + entry.text} entry={entry} />
             ))}

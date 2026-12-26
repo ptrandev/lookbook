@@ -3,6 +3,8 @@ import { errorMessage, saveOutfit } from '../lib/api.ts';
 import { settle } from '../lib/settle.ts';
 import { useCloset } from '../store/ClosetContext.tsx';
 import { useOutfit } from '../store/OutfitContext.tsx';
+import { Button } from './ui/button.tsx';
+import { Input } from './ui/input.tsx';
 
 export function SaveForm() {
   const { state, applyState } = useCloset();
@@ -30,12 +32,11 @@ export function SaveForm() {
     void save();
   };
   return (
-    <form className="save" onSubmit={submit}>
-      <label>
-        <span className="sr">Outfit name</span>
-        <input
+    <form className="flex items-end gap-3.5" onSubmit={submit}>
+      <label className="min-w-0 flex-1">
+        <span className="sr-only">Outfit name</span>
+        <Input
           ref={field}
-          className="field"
           maxLength={80}
           placeholder="Outfit name"
           autoComplete="off"
@@ -43,9 +44,7 @@ export function SaveForm() {
           onChange={(event) => setName(event.target.value)}
         />
       </label>
-      <button className="solid" disabled={pieces.length === 0}>
-        Save outfit
-      </button>
+      <Button disabled={pieces.length === 0}>Save outfit</Button>
     </form>
   );
 }

@@ -98,7 +98,7 @@ The page uses plain HTTP, so keep it off the public internet. You can use [Tails
 
 ## Built with
 
-The page in `web/` uses [React](https://react.dev/) and [TypeScript](https://www.typescriptlang.org/). The command and server are written in [Python](https://www.python.org/), with [FastAPI](https://fastapi.tiangolo.com/) handling web requests.
+The page in `web/` uses [React](https://react.dev/) and [TypeScript](https://www.typescriptlang.org/). It's styled with [Tailwind CSS](https://tailwindcss.com/) and uses components from [shadcn/ui](https://ui.shadcn.com/). The command and server are written in [Python](https://www.python.org/), with [FastAPI](https://fastapi.tiangolo.com/) handling web requests.
 
 ## Credits
 

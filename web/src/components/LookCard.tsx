@@ -8,6 +8,7 @@ import type { SavedOutfit } from '../lib/types.ts';
 import { useCloset } from '../store/ClosetContext.tsx';
 import { useOutfit } from '../store/OutfitContext.tsx';
 import { Drawing } from './Drawing.tsx';
+import { Tile, TILE_PICTURE } from './Tile.tsx';
 
 interface Props {
   outfit: SavedOutfit;
@@ -24,23 +25,27 @@ export function LookCard({ outfit, day }: Props) {
   const { photos, drawing } = useOutfitPictures(pieces, outfit.tucked);
   const isGone = pieces.length < outfit.ids.length || pieces.some((piece) => piece.retired);
   return (
-    <button type="button" className="item" disabled={pieces.length === 0} onClick={() => open(outfit, isOwn)}>
-      <span className="shot">
-        {pieces.length > 0 && (
-          <span className="look">
-            <img src={photos} alt="" loading="lazy" />
-            <Drawing svg={drawing} />
+    <Tile
+      name={outfit.name}
+      picture={
+        pieces.length > 0 && (
+          // Photos and drawing side by side.
+          <span className={`absolute inset-0 flex justify-center px-[4%] py-[5%] ${TILE_PICTURE}`}>
+            <img className="h-full min-w-0 flex-1 object-contain" src={photos} alt="" loading="lazy" />
+            <Drawing svg={drawing} className="h-full min-w-0 flex-1" />
           </span>
-        )}
-      </span>
-      <span className="brand">{outfit.name}</span>
-      <span className="soft">
+        )
+      }
+      disabled={pieces.length === 0}
+      onClick={() => open(outfit, isOwn)}
+    >
+      <span className="text-muted-foreground">
         {sentence(
           day && dayNameOf(day),
           count(outfit.ids.length, 'piece'),
           isGone && 'some pieces are missing from your closet',
         )}
       </span>
-    </button>
+    </Tile>
   );
 }

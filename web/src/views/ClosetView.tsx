@@ -10,7 +10,7 @@ export function ClosetView() {
   return (
     <PieceList items={owned} title="All clothes" filterKeys={['category', 'formality', 'warmth', 'kind']}>
       {wrong.length > 0 && (
-        <p className="wrong">
+        <p className="mb-4.5 text-muted-foreground">
           {count(wrong.length, 'piece')} couldn’t load ({wrong.join(', ')}). Ask your agent to run `lookbook check`.
         </p>
       )}

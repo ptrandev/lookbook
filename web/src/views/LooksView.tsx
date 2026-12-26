@@ -8,7 +8,11 @@ function Section({ title, empty, children }: { title: string; empty: string; chi
   return (
     <>
       <TitleBar title={title} />
-      {children.length > 0 ? <ul className="looks">{children}</ul> : <p className="none soft">{empty}</p>}
+      {children.length > 0 ? (
+        <ul className="mb-11.5 grid grid-cols-[repeat(auto-fill,minmax(230px,1fr))] gap-x-4 gap-y-8.5">{children}</ul>
+      ) : (
+        <p className="max-w-[48ch] pb-11 text-muted-foreground">{empty}</p>
+      )}
     </>
   );
 }

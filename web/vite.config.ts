@@ -1,3 +1,4 @@
+import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
 import { defineConfig } from 'vite';
 
@@ -10,7 +11,9 @@ const proxy = Object.fromEntries(
 // The build is committed as part of the Python package, so installing Lookbook doesn't need Node.js. The file names
 // have no hash, to keep the diffs small.
 export default defineConfig({
-  plugins: [react()],
+  plugins: [react(), tailwindcss()],
+  // class-variance-authority imports clsx, and cn has the same function.
+  resolve: { alias: { clsx: 'cn' } },
   server: { proxy },
   build: {
     outDir: '../src/lookbook/web',

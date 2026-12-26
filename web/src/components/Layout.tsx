@@ -10,7 +10,7 @@ import { OutfitPanel } from './OutfitPanel.tsx';
 /** Gradients that all drawings on the page refer to. */
 function SharedDefinitions() {
   const html = useMemo(() => ({ __html: sharedDefinitions() }), []);
-  return <div className="defs" aria-hidden="true" dangerouslySetInnerHTML={html} />;
+  return <div className="absolute size-0 overflow-hidden" aria-hidden="true" dangerouslySetInnerHTML={html} />;
 }
 
 export function Layout() {
@@ -20,11 +20,17 @@ export function Layout() {
   return (
     <>
       <SharedDefinitions />
-      <a className="skip" href={`#${MAIN_ID}`}>
+      <a
+        className="absolute -left-[999px] underline focus:top-3.5 focus:left-4 focus:z-9 focus:bg-background focus:px-3 focus:py-2"
+        href={`#${MAIN_ID}`}
+      >
         Skip to content
       </a>
       <Header />
-      <div className="page" data-view={view}>
+      <div
+        className="group/page items-start gap-x-7 px-4.5 lg:grid lg:grid-cols-[168px_minmax(0,1fr)_minmax(360px,38vw)] lg:px-7"
+        data-view={view}
+      >
         <Outlet />
         {/* The Avatar view has its own preview here. */}
         {view !== 'avatar' && <OutfitPanel />}

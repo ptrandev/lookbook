@@ -7,7 +7,7 @@ export function WishlistView() {
   if (wanted.length > 0) return <PieceList items={wanted} title="Wishlist" filterKeys={['category']} />;
   return (
     <Main>
-      <div className="none">
+      <div className="max-w-[48ch] pb-11">
         <TitleBar title="Wishlist" />
         <p>Ask your agent to add a piece to your wishlist, then try it in an outfit here.</p>
       </div>

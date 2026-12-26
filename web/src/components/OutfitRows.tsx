@@ -9,9 +9,12 @@ import { PieceRow } from './PieceRow.tsx';
 
 function OfferRow({ category, text }: { category: string; text: string }) {
   return (
-    <li className="offer">
-      <Link to={`/closet?category=${category}`}>
-        <Icon name="add" />
+    <li className="border-b">
+      <Link
+        className="flex min-h-12 w-full items-center gap-3.5 text-muted-foreground hover:bg-muted hover:text-foreground"
+        to={`/closet?category=${category}`}
+      >
+        <Icon name="add" className="mx-4" />
         {text}
       </Link>
     </li>
@@ -29,11 +32,11 @@ function RowGroup({ title, rows, onRemove, note }: GroupProps) {
   if (rows.length === 0) return null;
   return (
     <>
-      <div className="group-title">
+      <div className="flex justify-between">
         <h2>{title}</h2>
-        {note && <p className="soft">{note}</p>}
+        {note && <p className="text-muted-foreground">{note}</p>}
       </div>
-      <ul className="rows" aria-label={title}>
+      <ul className="@container mt-2 mb-6.5 border-t" aria-label={title}>
         {rows.map((row) =>
           row.kind === 'piece' ? (
             <PieceRow key={row.piece.id} piece={row.piece} onRemove={onRemove} />
@@ -54,10 +57,10 @@ export function OutfitRows({ onRemove }: { onRemove: () => void }) {
   const layers = pieces.filter(isTop).length;
   const note = layers ? count(layers, 'layer') : '';
   return (
-    <>
+    <div className="mt-3.5">
       <RowGroup title="Tops" rows={topRows(worn, categories)} onRemove={onRemove} note={note} />
       <RowGroup title="Bottoms" rows={bottomRows(worn, categories)} onRemove={onRemove} />
       <RowGroup title="Accessories" rows={accessoryRows(worn, categories)} onRemove={onRemove} />
-    </>
+    </div>
   );
 }

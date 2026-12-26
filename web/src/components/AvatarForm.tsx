@@ -12,6 +12,9 @@ import { ChoiceGroup } from './ChoiceGroup.tsx';
 import { ColorGroup } from './ColorGroup.tsx';
 import { Drawing } from './Drawing.tsx';
 import { MeasureField } from './MeasureField.tsx';
+import { Button } from './ui/button.tsx';
+import { Label } from './ui/label.tsx';
+import { NativeSelect } from './ui/native-select.tsx';
 
 const UNITS = [
   { value: 'in', name: 'Feet and inches' },
@@ -32,11 +35,11 @@ function HeightField({ unit }: { unit: Unit }) {
   const { look, change } = useAvatar();
   const options = heightOptions(choices.ranges.height_in ?? NO_RANGE, unit, look.height_in);
   return (
-    <div className="height">
-      <label htmlFor={id}>Height</label>
-      <select
+    <div>
+      <Label htmlFor={id}>Height</Label>
+      <NativeSelect
         id={id}
-        className="field"
+        className="mb-2 w-full max-w-50 focus:border-b-2 focus:outline-none"
         value={look.height_in}
         onChange={(event) => change({ height_in: Number(event.target.value) })}
       >
@@ -45,8 +48,8 @@ function HeightField({ unit }: { unit: Unit }) {
             {text}
           </option>
         ))}
-      </select>
-      <p className="soft">Your height sets how long clothes look on your avatar.</p>
+      </NativeSelect>
+      <p className="text-muted-foreground">Your height sets how long clothes look on your avatar.</p>
     </div>
   );
 }
@@ -58,9 +61,10 @@ function Body({ unit }: { unit: Unit }) {
   const defaults = defaultMeasures(look, choices);
   const isMeasured = MEASURES.some(({ key }) => look[key] !== null);
   return (
-    <fieldset className="body">
-      <legend>Body</legend>
-      <div className="figures">
+    <fieldset className="grid min-w-0 gap-5 border p-5">
+      {/* The float keeps the title inside the border. */}
+      <legend className="float-left font-bold">Body</legend>
+      <div className="clear-both flex flex-wrap gap-x-10 gap-y-5">
         <ChoiceGroup
           title="Build"
           choices={named(choices.builds)}
@@ -74,7 +78,7 @@ function Body({ unit }: { unit: Unit }) {
           onChange={(shape) => change({ shape, ...DEFAULT_MEASURES })}
         />
       </div>
-      <div className="measures">
+      <div className="grid grid-cols-[repeat(3,minmax(0,160px))] gap-x-6">
         {MEASURES.map(({ key, title }) => (
           <MeasureField
             key={key}
@@ -87,7 +91,7 @@ function Body({ unit }: { unit: Unit }) {
           />
         ))}
       </div>
-      <p className="soft">
+      <p className="text-muted-foreground">
         {isMeasured
           ? 'Using your measurements. Pick a build or shape to replace them with its sizes.'
           : `These are the sizes for a ${look.build}, ${look.shape} body. Enter your own for a closer match.`}
@@ -104,7 +108,9 @@ function HairStyles({ frame }: { frame: Frame }) {
       choices.hair.map((style) => ({
         value: style,
         name: style === 'none' ? 'No hair' : capitalize(style),
-        picture: <Drawing svg={drawHead({ ...frame, hair: style })} />,
+        picture: (
+          <Drawing svg={drawHead({ ...frame, hair: style })} className="h-25 w-21 bg-stage forced-color-adjust-none" />
+        ),
       })),
     [choices.hair, frame],
   );
@@ -128,14 +134,12 @@ function SaveBar({ isSaving, message, onUndo }: SaveBarProps) {
   const { isUnsaved } = useAvatar();
   const text = message.text || (isUnsaved ? 'Unsaved changes.' : '');
   return (
-    <div className="avatar-save">
-      <button className="solid" disabled={!isUnsaved || isSaving}>
-        Save
-      </button>
-      <button type="button" className="quiet" disabled={!isUnsaved || isSaving} onClick={onUndo}>
+    <div className="sticky bottom-0 z-1 flex flex-wrap items-center gap-x-5.5 border-t bg-background py-3.5">
+      <Button disabled={!isUnsaved || isSaving}>Save</Button>
+      <Button type="button" variant="link" size="text" disabled={!isUnsaved || isSaving} onClick={onUndo}>
         Undo changes
-      </button>
-      <p className={message.isBad ? 'bad' : 'soft'} role="status">
+      </Button>
+      <p className={message.isBad ? 'text-destructive' : 'text-muted-foreground'} role="status">
         {text}
       </p>
     </div>
@@ -170,7 +174,7 @@ export function AvatarForm({ frame }: { frame: Frame }) {
   };
   const message = isUnsaved && !result.isBad ? { text: '', isBad: false } : result;
   return (
-    <form className="avatar-form" onSubmit={(event) => void submit(event)}>
+    <form className="grid max-w-190 gap-7.5" onSubmit={(event) => void submit(event)}>
       <ChoiceGroup
         title="Units"
         choices={UNITS}
@@ -188,7 +192,7 @@ export function AvatarForm({ frame }: { frame: Frame }) {
         value={look.hair_color}
         onChange={(hair_color) => change({ hair_color })}
       />
-      <p className="soft">Ask your agent to add glasses to your closet.</p>
+      <p className="text-muted-foreground">Ask your agent to add glasses to your closet.</p>
       <SaveBar isSaving={isSaving} message={message} onUndo={undoAll} />
     </form>
   );

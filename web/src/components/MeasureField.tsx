@@ -1,5 +1,8 @@
 import { useId, useState, type ChangeEvent } from 'react';
 import { fromUnit, rangeInUnit, toUnit, type Range, type Unit } from '../lib/units.ts';
+import { Button } from './ui/button.tsx';
+import { Input } from './ui/input.tsx';
+import { Label } from './ui/label.tsx';
 
 interface Props {
   title: string;
@@ -32,13 +35,13 @@ export function MeasureField({ title, value, defaultValue, range, unit, onChange
     onChange(null);
   };
   return (
-    <div className="measure">
-      <label htmlFor={id}>
-        {title} <span className="soft">({unit})</span>
-      </label>
-      <input
+    <div>
+      <Label htmlFor={id} className="font-normal">
+        {title} <span className="text-muted-foreground">({unit})</span>
+      </Label>
+      <Input
         id={id}
-        className="field"
+        className="placeholder:text-foreground"
         type="number"
         inputMode="decimal"
         min={low}
@@ -50,13 +53,19 @@ export function MeasureField({ title, value, defaultValue, range, unit, onChange
         aria-describedby={`${id}-hint`}
         onChange={type}
       />
-      <p id={`${id}-hint`} className={isInvalid ? 'bad' : 'soft'}>
+      <p id={`${id}-hint`} className={isInvalid ? 'text-destructive' : 'text-muted-foreground'}>
         {isInvalid ? `Enter ${low} to ${high}` : `${low} to ${high}`}
       </p>
       {(value !== null || isInvalid) && (
-        <button type="button" className="quiet" aria-label={`Use the default ${title.toLowerCase()}`} onClick={reset}>
+        <Button
+          type="button"
+          variant="link"
+          size="text"
+          aria-label={`Use the default ${title.toLowerCase()}`}
+          onClick={reset}
+        >
           Use default
-        </button>
+        </Button>
       )}
     </div>
   );

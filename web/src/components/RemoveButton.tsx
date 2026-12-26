@@ -3,6 +3,7 @@ import { deleteOutfit, errorMessage } from '../lib/api.ts';
 import { useCloset } from '../store/ClosetContext.tsx';
 import { useOutfit } from '../store/OutfitContext.tsx';
 import { MAIN_ID } from './Main.tsx';
+import { Button } from './ui/button.tsx';
 
 /** Asks for confirmation on the first click and deletes on the second. */
 export function RemoveButton({ name }: { name: string }) {
@@ -23,13 +24,15 @@ export function RemoveButton({ name }: { name: string }) {
     else setIsAsking(true);
   };
   return (
-    <button
+    <Button
       type="button"
-      className="quiet"
+      variant="link"
+      size="text"
+      className="text-muted-foreground"
       aria-label={`${isAsking ? 'Confirm removal of' : 'Remove'} ${name}`}
       onClick={click}
     >
       {isAsking ? 'Confirm removal' : 'Remove'}
-    </button>
+    </Button>
   );
 }

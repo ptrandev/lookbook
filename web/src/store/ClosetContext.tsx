@@ -1,5 +1,6 @@
 import { createContext, useContext, useMemo, type ReactNode } from 'react';
 import { Navigate, useLocation } from 'react-router';
+import { PlainPage } from '../components/PlainPage.tsx';
 import { useClosetState, type SyncError } from '../hooks/useClosetState.ts';
 import type { ClosetData } from '../lib/closet.ts';
 import type { ClosetState } from '../lib/types.ts';
@@ -30,10 +31,9 @@ function LoadingScreen({ syncError }: { syncError: SyncError | undefined }) {
       ? syncError.text
       : 'The server isn’t answering. Check that `lookbook serve` is running. This page will reload by itself.';
   return (
-    <main className="login">
-      <h1>Lookbook</h1>
+    <PlainPage>
       <p role="status">{text}</p>
-    </main>
+    </PlainPage>
   );
 }
 

@@ -1,10 +1,13 @@
 import { capitalize } from '../lib/names.ts';
 import { ChoiceGroup } from './ChoiceGroup.tsx';
+import { radioTile } from './ui/radio-group.tsx';
+
+const SAMPLE = 'size-10 outline outline-sample-border forced-color-adjust-none';
 
 function Swatch({ color }: { color: string }) {
   // The CSP blocks style attributes, but not the fill attribute.
   return (
-    <svg className="swatch" viewBox="0 0 1 1" aria-hidden="true">
+    <svg className={SAMPLE} viewBox="0 0 1 1" aria-hidden="true">
       <rect width="1" height="1" fill={color} />
     </svg>
   );
@@ -28,10 +31,10 @@ export function ColorGroup({ title, colors, value, onChange }: Props) {
   const isCustom = !Object.values(colors).includes(value);
   return (
     <ChoiceGroup title={title} choices={choices} value={value} onChange={onChange}>
-      <label className={isCustom ? 'choice chosen' : 'choice'}>
+      <label className={radioTile} data-chosen={isCustom || undefined}>
         <input
           type="color"
-          className="swatch"
+          className={`${SAMPLE} cursor-pointer [background-color:revert]`}
           aria-label={`Choose custom ${title.toLowerCase()}`}
           value={value}
           onChange={(event) => onChange(event.target.value)}

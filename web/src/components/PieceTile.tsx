@@ -7,6 +7,8 @@ import { useCloset } from '../store/ClosetContext.tsx';
 import { useOutfit } from '../store/OutfitContext.tsx';
 import { PiecePicture } from './PiecePicture.tsx';
 import { SpecsButton } from './SpecsButton.tsx';
+import { Tile, TILE_PICTURE } from './Tile.tsx';
+import { Button } from './ui/button.tsx';
 
 /** A piece in the closet grid. Click to add it to the outfit or remove it. */
 export function PieceTile({ piece }: { piece: Item }) {
@@ -17,33 +19,38 @@ export function PieceTile({ piece }: { piece: Item }) {
   const similar = PHOTO_NAMES[piece.kind ?? ''];
   return (
     <li>
-      <button
-        type="button"
-        className="item"
+      <Tile
+        name={brandLine(piece, CATEGORY_NAMES[piece.category] ?? '')}
+        picture={
+          <>
+            <PiecePicture piece={piece} className={`absolute inset-0 size-full p-[9%] ${TILE_PICTURE}`} />
+            {isWorn && (
+              <span className="absolute bottom-0 left-0 z-1 bg-primary px-2.25 py-1 text-sm text-primary-foreground">
+                {piece.always_worn ? 'Always worn' : 'In outfit'}
+              </span>
+            )}
+          </>
+        }
         disabled={piece.always_worn}
         aria-pressed={isWorn}
         onClick={() => change(togglePiece(outfit, piece, closet))}
       >
-        <span className="shot">
-          <PiecePicture piece={piece} />
-          {isWorn && <span className="tag">{piece.always_worn ? 'Always worn' : 'In outfit'}</span>}
-        </span>
-        <span className="brand">{brandLine(piece, CATEGORY_NAMES[piece.category] ?? '')}</span>
         <span>{heading(piece)}</span>
-        <span className="soft">{piece.color}</span>
-        {similar && <span className="soft">{similar} shown</span>}
-      </button>
-      <div className="under">
+        <span className="text-muted-foreground">{piece.color}</span>
+        {similar && <span className="text-muted-foreground">{similar} shown</span>}
+      </Tile>
+      <div className="flex flex-wrap gap-x-4.5">
         <SpecsButton piece={piece} />
         {canLayer && (
-          <button
+          <Button
             type="button"
-            className="quiet"
+            variant="link"
+            size="text"
             aria-label={`Add ${label(piece)} as another layer`}
             onClick={() => change(addLayer(outfit, piece, closet))}
           >
             Add as another layer
-          </button>
+          </Button>
         )}
       </div>
     </li>

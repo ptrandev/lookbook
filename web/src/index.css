@@ -1,0 +1,96 @@
+@import 'tailwindcss' source(none);
+@source './**/*.tsx';
+@source not './**/*.test.tsx';
+
+/* The only colors, sizes, and fonts of the page. The first line removes the defaults of Tailwind, so a class for any
+   other color or size makes no CSS. The names are the ones of shadcn/ui, plus the names that this page needs. */
+@theme {
+  --*: initial;
+
+  --spacing: 4px;
+  --breakpoint-sm: 701px;
+  --breakpoint-lg: 1081px;
+
+  --font-sans: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  --default-font-family: var(--font-sans);
+  --font-weight-normal: 400;
+  --font-weight-bold: 700;
+  --text-sm: 13px;
+  --text-base: 15px;
+  --text-base--line-height: 1.45;
+  --text-xl: 20px;
+  --leading-tight: 1.25;
+  --tracking-tight: -0.01em;
+  --tracking-tighter: -0.02em;
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  /* The light and the dark theme. */
+  --color-background: light-dark(#fff, #141414);
+  --color-foreground: light-dark(#111, #ededed);
+  --color-popover: light-dark(#fff, #1c1c1c);
+  --color-overlay: light-dark(rgb(17 17 17 / 0.45), rgb(0 0 0 / 0.65));
+  --color-primary: var(--color-foreground);
+  --color-primary-foreground: var(--color-background);
+  --color-muted: light-dark(#f6f6f6, #262626);
+  --color-muted-foreground: light-dark(#595959, #a6a6a6);
+  --color-disabled: light-dark(#767676, #8a8a8a);
+  --color-destructive: light-dark(#a11212, #f28b82);
+  --color-border: light-dark(#dcdcdc, #333);
+  --color-input: var(--color-foreground);
+  --color-ring: var(--color-foreground);
+  --color-scrollbar: #8a8a8a;
+  /* The surface behind clothes. A middle gray keeps black and white clothes visible on a dark page. */
+  --color-stage: light-dark(#f6f6f6, #787878);
+  --color-stage-foreground: light-dark(#595959, #000);
+  --color-stage-border: light-dark(#dcdcdc, #5e5e5e);
+  /* Behind small pictures and around color samples, where the light page needs nothing. */
+  --color-mat: light-dark(transparent, var(--color-stage));
+  --color-sample-border: light-dark(transparent, #767676);
+}
+
+/* What no class can say: the choice of theme, and the defaults of elements. */
+@layer base {
+  :root {
+    color-scheme: light dark;
+  }
+  [data-theme='light'] {
+    color-scheme: light;
+  }
+  [data-theme='dark'] {
+    color-scheme: dark;
+  }
+  @media print {
+    :root {
+      color-scheme: light;
+    }
+  }
+  * {
+    @apply border-border;
+  }
+  html {
+    scrollbar-color: var(--color-scrollbar) transparent;
+    -webkit-tap-highlight-color: revert; /* Tailwind removes this sign of a tap on phones. */
+  }
+  body {
+    @apply bg-background text-base text-foreground;
+    -webkit-font-smoothing: antialiased;
+  }
+  ::selection {
+    @apply bg-foreground text-background;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-bold;
+  }
+  h1 {
+    @apply text-xl tracking-tighter;
+  }
+  :is(button, select):not(:disabled) {
+    @apply cursor-pointer;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-ring);
+    outline-offset: 3px;
+  }
+}

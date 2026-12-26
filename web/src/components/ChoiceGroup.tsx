@@ -1,4 +1,5 @@
 import { useId, type ReactNode } from 'react';
+import { RadioGroup, RadioGroupItem } from './ui/radio-group.tsx';
 
 interface Choice {
   value: string;
@@ -19,25 +20,24 @@ interface Props {
 export function ChoiceGroup({ title, choices, value, onChange, children }: Props) {
   const group = useId();
   return (
-    <fieldset className="choices">
-      <legend>{title}</legend>
-      <div>
+    <RadioGroup>
+      {/* A group inside another group has a lighter title. */}
+      <legend className="mb-2.5 font-bold in-[fieldset_fieldset]:font-normal">{title}</legend>
+      <div className="flex flex-wrap gap-2.5">
         {choices.map((choice) => (
-          <label key={choice.value} className="choice">
-            <input
-              type="radio"
-              className="sr"
-              name={group}
-              value={choice.value}
-              checked={choice.value === value}
-              onChange={() => onChange(choice.value)}
-            />
+          <RadioGroupItem
+            key={choice.value}
+            name={group}
+            value={choice.value}
+            checked={choice.value === value}
+            onChange={() => onChange(choice.value)}
+          >
             {choice.picture}
             <span>{choice.name}</span>
-          </label>
+          </RadioGroupItem>
         ))}
         {children}
       </div>
-    </fieldset>
+    </RadioGroup>
   );
 }

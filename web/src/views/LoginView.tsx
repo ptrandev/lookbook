@@ -1,5 +1,9 @@
 import { useEffect, useRef, useState, type SyntheticEvent } from 'react';
 import { useLocation, useNavigate } from 'react-router';
+import { PlainPage } from '../components/PlainPage.tsx';
+import { Button } from '../components/ui/button.tsx';
+import { Input } from '../components/ui/input.tsx';
+import { Label } from '../components/ui/label.tsx';
 import { getSession, login, errorMessage } from '../lib/api.ts';
 import { isRecord } from '../lib/guards.ts';
 
@@ -41,14 +45,12 @@ export function LoginView() {
     void logIn();
   };
   return (
-    <main className="login">
-      <h1>Lookbook</h1>
+    <PlainPage>
       <form onSubmit={submit}>
-        <label>
+        <Label className="font-normal">
           Password
-          <input
+          <Input
             ref={field}
-            className="field"
             type="password"
             autoComplete="current-password"
             aria-describedby="login-message"
@@ -56,12 +58,12 @@ export function LoginView() {
             value={password}
             onChange={(event) => setPassword(event.target.value)}
           />
-        </label>
-        <button className="solid">Log in</button>
+        </Label>
+        <Button className="mt-5 w-full">Log in</Button>
       </form>
-      <p id="login-message" className="message bad" role="alert">
+      <p id="login-message" className="mt-3.5 min-h-6 wrap-anywhere text-destructive" role="alert">
         {message}
       </p>
-    </main>
+    </PlainPage>
   );
 }

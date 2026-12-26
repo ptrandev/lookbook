@@ -8,6 +8,20 @@ export default defineConfig(globalIgnores(['coverage', 'src/lib/api-types.ts']),
   files: ['**/*.{ts,tsx}'],
   extends: [tseslint.configs.strictTypeChecked, reactHooks.configs.flat.recommended, jsxA11y.flatConfigs.strict],
   languageOptions: { parserOptions: { projectService: true } },
+  // The accessibility rules check these like the elements they render.
+  settings: {
+    'jsx-a11y': {
+      components: {
+        Button: 'button',
+        Dialog: 'dialog',
+        Input: 'input',
+        Label: 'label',
+        NativeSelect: 'select',
+        RadioGroupItem: 'input',
+        Textarea: 'textarea',
+      },
+    },
+  },
   rules: {
     '@typescript-eslint/restrict-template-expressions': ['error', { allowNumber: true }],
     // Allow `onClick={() => save()}`.

@@ -30,6 +30,14 @@ From `web/`, run the build so the page and Python use the new drawing. Open a de
 npm run build
 ```
 
+## Change the look of the page
+
+The page uses [Tailwind CSS](https://tailwindcss.com/) classes in its components. In `web/src/index.css`, you'll find sizes, fonts, and light and dark values for each color, so the same color class works in both themes.
+
+The buttons, fields, menus, dialog, and radio tiles from [shadcn/ui](https://ui.shadcn.com/) are source files in `web/src/components/ui/`, restyled to match the page. The server's content security policy blocks `style` attributes and `<style>` elements, so the dialog and radio buttons use the browser's own controls.
+
+Check your change in both themes and at phone size, then run `npm run build` from `web/` and include the generated files.
+
 ## Open a pull request
 
 Read the [repository rules](AGENTS.md) and run the checks from the repository root. The page tests feed coverage to [Fallow](https://github.com/fallow-rs/fallow), which checks for dead code, duplication, and complexity. Put Fallow on your PATH to include it.
