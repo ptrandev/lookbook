@@ -8,8 +8,8 @@ from itertools import permutations
 from pathlib import Path
 
 import pytest
-from py_mini_racer import MiniRacer
 
+from lookbook import figure
 from lookbook.flatlay import choose
 from lookbook.server.state import build_state
 
@@ -35,15 +35,17 @@ Outfit = tuple[list[str], dict[str, str]]
 @pytest.fixture(scope="module")
 def settle_on_page():
     """Return a function that settles many outfits with the code of the page."""
-    js = MiniRacer()
-    js.eval(BUNDLE.read_text(encoding="utf-8"))
+    js = figure.engine()  # V8 can crash when a second engine starts beside this one
+    with figure.LOCK:
+        js.eval(BUNDLE.read_text(encoding="utf-8") + ";0")
 
     def settle(outfits: list[Outfit]):
         items = {item.id: item.model_dump() for item in build_state(login_needed=False).items}
         cases = [[[items[i] for i in ids], tucks] for ids, tucks in outfits]
-        return json.loads(
-            js.eval(f"JSON.stringify({json.dumps(cases)}.map(([items, tucks]) => Settle.settle(items, tucks)))")
-        )
+        with figure.LOCK:
+            return json.loads(
+                js.eval(f"JSON.stringify({json.dumps(cases)}.map(([items, tucks]) => Settle.settle(items, tucks)))")
+            )
 
     return settle
 
