@@ -15,9 +15,14 @@ function neckRib(it: Piece, n: number): string {
 }
 
 /** The ribbed hem of a half-tucked sweater follows the outline, so it is only a darker strip. */
-const ribStrip = (y: number, color: string) =>
-  blob(`M${left(110)} ${y - 13}H${right(110)}V${y + 9}H${left(110)}Z`, mix(color, -0.22), 'opacity=".55"') +
-  line(`M${left(110)} ${y - 13}H${right(110)}`, crease(color), 1.2, 0.8);
+function ribStrip(it: Piece, color = it.col): string {
+  if (it.front?.style !== 'half') return '';
+  const y = hem(it);
+  return (
+    blob(`M${left(110)} ${y - 13}H${right(110)}V${y + 9}H${left(110)}Z`, mix(color, -0.22), 'opacity=".55"') +
+    line(`M${left(110)} ${y - 13}H${right(110)}`, crease(color), 1.2, 0.8)
+  );
+}
 
 export function sweater(it: Piece, tuck: number): string {
   const e = ease(it);
@@ -25,10 +30,10 @@ export function sweater(it: Piece, tuck: number): string {
   const n = neckline(it);
   const neck = it.neck === 'v' ? vNeck(n, 27) : roundNeck(n, 27);
   const inner =
-    folds(e, tuck || y, it.col) +
+    folds(it, tuck) +
     (it.shoulder === 'raglan' ? raglan(e, it.col) : armhole(e, it.col)) +
     (tuck ? gathers(tuck, it.col) : '') +
-    (it.front ? ribStrip(y, it.col) : '');
+    ribStrip(it);
   const hasBand = !tuck && !it.front && it.tuck !== 'roll';
   return (
     panel(it, torso(e, neck, hemEdge(it, e, y, tuck), { width: 27, drop: 3 }), { pat: it.pat || 'knit', inner }) +
@@ -56,7 +61,7 @@ export function vest(it: Piece, tuck: number): string {
     );
   };
   return (
-    panel(it, d, { inner: folds(e, tuck || y, it.col) + (it.front ? ribStrip(y, band) : '') }) +
+    panel(it, d, { inner: folds(it, tuck) + ribStrip(it, band) }) +
     emblem(it) +
     both(armRib) +
     (tuck || it.front || it.tuck === 'roll' ? '' : ribBand(e, y, 16, band)) +
@@ -98,12 +103,11 @@ const ralphCardigan = (it: Piece, tuck: number, v: number, trim: string) =>
 
 /** The band and buttons of a cardigan with a front or half tuck, down to the waistband at `waist`. */
 function tuckedBand(it: Piece, v: number, trim: string, waist: number): string {
-  const y = hem(it);
   const shown = buttonHeights(it, v).filter((height) => height < waist - 6);
   return (
-    closedBand(trim, v, y + 7) +
+    closedBand(trim, v, waist + 3) +
     shown.map((height) => dot(CENTER, height, 3, buttonColor(it))).join('') +
-    ribStrip(y, it.col)
+    ribStrip(it)
   );
 }
 
@@ -120,9 +124,9 @@ export function cardigan(it: Piece, tuck: number): string {
     C${right(58.5 + e)} 166 ${right(44)} 159 ${right(25)} 150C${right(20)} 188 ${right(10)} ${v - 26} 180 ${v}
     C${left(10)} ${v - 26} ${left(20)} 188 ${left(25)} 150Z`;
   const inner =
-    folds(e, y, it.col) +
+    folds(it, 0) +
     armhole(e, it.col) +
-    (it.pocket ? both((s) => patchPocket(it, s, y, 18, 52)) : '') +
+    (it.pocket && !it.front ? both((s) => patchPocket(it, s, y, 18, 52)) : '') +
     (it.front ? tuckedBand(it, v, trim, it.front.y) : '');
   const neckBand = (s: number) => {
     const x = (distance: number) => at(s, distance);

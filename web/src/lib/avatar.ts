@@ -16,6 +16,9 @@ export interface AvatarLook {
   hair_color: string;
 }
 
+/** Own measures override the build, so a new build needs these to change the figure. */
+export const DEFAULT_MEASURES = { chest_in: null, waist_in: null, hips_in: null };
+
 /** The unsaved changes. */
 export type AvatarDraft = Partial<AvatarLook>;
 

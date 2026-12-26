@@ -70,6 +70,7 @@ export const GLASSES = extra('eyewear', 'glasses');
 export const GARMENTS: Sample[] = [
   TEE,
   top('tee', '#26303f', { id: 'dropped-tee', shoulder: 'dropped', long: true, pat: 'stripe', cuff: 'rib' }),
+  top('tee', '#f1efe8', { id: 'hoop-tee', pat: 'hoops', c: ['#33506a'] }),
   top('tank', '#ececec'),
   SHIRT,
   top('shirt', '#7d8f74', { id: 'camp', neck: 'camp', pocket: true, pat: 'hibiscus' }),

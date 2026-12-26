@@ -4,6 +4,7 @@ rules.py        layer order and tuck styles
 sizes.py        garment sizes in inches
 pieces.py       the image of one garment, from its cutout or its drawing
 photo_edits.py  open fronts and tucked hems on cutouts
+front_tuck.py   front and half tucks on cutouts
 masks.py        masks for layers that sit under other layers
 layers.py       tops stacked on the body
 layout.py       a full outfit on a transparent canvas

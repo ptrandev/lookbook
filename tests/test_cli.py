@@ -38,6 +38,13 @@ def test_body_units(empty_closet, run, run_json):
     assert closet.read("lookbook")["body"]["height_in"] == 68.1
 
 
+@pytest.mark.parametrize(("option", "value", "waist"), [("--build", "broad", 36), ("--shape", "curved", 29)])
+def test_figure_replaces_saved_measurements(empty_closet, run_json, option, value, waist):
+    run_json("body", "--chest", "34", "--waist", "26")
+    assert run_json("body", option, value)["waist_in"] == waist
+    assert run_json("body", "--build", "slim", "--chest", "36")["chest_in"] == 36
+
+
 @pytest.mark.parametrize(
     ("text", "inches"),
     [("5'8\"", 68), ("5\u20328\u2033", 68), ("5 ft 8.5 in", 68.5), ("5'", 60), ("1.73m", 68.1), ("68in", 68)],
@@ -149,7 +156,7 @@ def test_outfit_actions(empty_closet, run, run_json):
 
 
 def test_day_draws_each_outfit(run, tmp_path):
-    folder = edit.create(tmp_path / "closet", demo=True)
+    folder = edit.create(tmp_path / "closet", demo="drawn")
     outfits = json.dumps({"One": [SHIRT, JEANS], "Two": {"ids": [SHIRT, JEANS], "tucked": {SHIRT: "full"}}})
     pictures = tmp_path / "pictures"
     args = ("--closet", str(folder), "day", "2026-01-02")

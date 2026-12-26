@@ -15,14 +15,14 @@
 | `docs/` | Guides and demo screenshots | Public |
 | `src/lookbook/` | Command, closet storage, and outfit rendering | Public |
 | `src/lookbook/server/` | API, login, and file serving | Public |
-| `src/lookbook/demo/` | Fictional closet for examples and tests | Public |
+| `src/lookbook/demo/` | Drawn demo closet for examples and tests | Public |
+| `src/lookbook/demos/` | City Boy demo closet and shop photo URLs | Public |
 | `src/lookbook/skills/` | Skills shipped with the command | Public |
 | `web/` | React page and TypeScript drawing engine | Public |
 | `src/lookbook/web/` | Built page and drawing bundle | Public |
 | `tests/` | Python tests and the built `settle` bundle for parity tests | Public |
 | `scripts/` | Local checks | Public |
 | `.github/workflows/` | CI and image publishing | Public |
-| `unraid/` | Container template | Public |
 | Closet folder, usually `~/lookbook-closet` | [Closet files](docs/closet.md), photos, and preferences | Private. The owner controls file and page access |
 
 ## 2. How the parts fit
@@ -48,7 +48,8 @@ The command starts in `src/lookbook/cli.py`. The command and server share the re
 
 ## 4. The rules that matter most
 
-1. Keep personal data, brand logos, and photos of products or people out of this repository. Use the demo closet.
+1. Keep personal data, brand logos, and photos of products or people out of this repository.
+   Use the demo closets. Store only the shop photo URLs in `src/lookbook/demos/city-boy/photos.json`.
 2. Route garment changes through the command. Limit page writes to saved outfits and the avatar.
 3. Give each rule one source. Define available styles in `src/lookbook/flatlay/rules.py`. Keep its
    `settle` rules and `web/src/lib/settle.ts` in sync. `tests/test_settle.py` compares them.

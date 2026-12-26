@@ -68,7 +68,7 @@ export function ralphTuck(it: Piece, tuck: number, { drop, pat = it.pat, band, .
     });
   return (
     both((s) => line(chestEdge(s, n, -1), '#0b1020', 5, 0.12)) +
-    panel(it, torso(e, openNeck(n), tuckedHem(e, tuck, it.underHalf), { drop }), { pat, inner: armhole(e, it.col) }) +
+    panel(it, torso(e, openNeck(n), tuckedHem(e, tuck, it.covered), { drop }), { pat, inner: armhole(e, it.col) }) +
     both((s) => band(bandOutline(s, n, tuck))) +
     pairs.join('') +
     dot(right(1), n + 9, button.radius, button.color) +

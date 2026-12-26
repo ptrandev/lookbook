@@ -1,0 +1,224 @@
+{
+  "outfits": [
+    {
+      "name": "First day back",
+      "ids": [
+        "beams-plus-bd-oxford-blue",
+        "batoner-signature-crew-navy",
+        "gloverall-monty-duffle-coat-camel",
+        "beams-plus-pleated-flannel-trousers-grey",
+        "red-wing-classic-moc-black",
+        "barbour-tartan-scarf-black-watch"
+      ],
+      "tucked": {
+        "beams-plus-bd-oxford-blue": "out",
+        "batoner-signature-crew-navy": "out",
+        "gloverall-monty-duffle-coat-camel": "open"
+      },
+      "added": "2026-12-26"
+    },
+    {
+      "name": "Snow day",
+      "ids": [
+        "lady-white-co-t-shirt-white",
+        "lady-white-co-mini-hoodie-heather-grey",
+        "filson-cotton-down-jacket-light-brown",
+        "ordinary-fits-loose-selvedge-jeans-indigo",
+        "red-wing-classic-moc-black",
+        "beams-plus-cable-watch-cap-wine"
+      ],
+      "tucked": {
+        "lady-white-co-t-shirt-white": "full",
+        "lady-white-co-mini-hoodie-heather-grey": "out",
+        "filson-cotton-down-jacket-light-brown": "open"
+      },
+      "added": "2026-12-26"
+    },
+    {
+      "name": "Late dinner",
+      "ids": [
+        "beams-plus-shaggy-knit-polo-black",
+        "norse-projects-aldrup-jacket-charcoal",
+        "beams-plus-pleated-flannel-trousers-grey",
+        "solovair-penny-loafer-oxblood"
+      ],
+      "tucked": {
+        "beams-plus-shaggy-knit-polo-black": "full",
+        "norse-projects-aldrup-jacket-charcoal": "open"
+      },
+      "added": "2026-12-26"
+    },
+    {
+      "name": "Gallery opening",
+      "ids": [
+        "beams-plus-bd-oxford-white",
+        "drakes-brushed-shetland-burgundy",
+        "norse-projects-aldrup-jacket-charcoal",
+        "sage-de-cret-baggy-trousers-black",
+        "solovair-penny-loafer-oxblood"
+      ],
+      "tucked": {
+        "beams-plus-bd-oxford-white": "full",
+        "drakes-brushed-shetland-burgundy": "out",
+        "norse-projects-aldrup-jacket-charcoal": "open"
+      },
+      "added": "2026-12-26"
+    },
+    {
+      "name": "Library Ivy",
+      "ids": [
+        "beams-plus-candy-stripe-oxford-blue",
+        "harley-supersoft-cardigan-whisky",
+        "unfeigned-cotton-tie-blue",
+        "beams-plus-pleated-flannel-trousers-grey",
+        "paraboot-michael-brown"
+      ],
+      "tucked": {
+        "beams-plus-candy-stripe-oxford-blue": "full",
+        "harley-supersoft-cardigan-whisky": "out"
+      },
+      "added": "2026-12-26"
+    },
+    {
+      "name": "Rainy day",
+      "ids": [
+        "beams-plus-bd-oxford-white",
+        "drakes-brushed-shetland-burgundy",
+        "barbour-os-transport-jacket-light-moss",
+        "beams-plus-cotton-linen-trousers-khaki",
+        "paraboot-michael-brown"
+      ],
+      "tucked": {
+        "beams-plus-bd-oxford-white": "full",
+        "drakes-brushed-shetland-burgundy": "out",
+        "barbour-os-transport-jacket-light-moss": "open"
+      },
+      "added": "2026-12-26"
+    },
+    {
+      "name": "Sunday coffee",
+      "ids": [
+        "lady-white-co-t-shirt-white",
+        "harley-supersoft-cardigan-whisky",
+        "ordinary-fits-loose-selvedge-jeans-indigo",
+        "reproduction-of-found-trainer-beige"
+      ],
+      "tucked": {
+        "lady-white-co-t-shirt-white": "full",
+        "harley-supersoft-cardigan-whisky": "open"
+      },
+      "added": "2026-12-26"
+    },
+    {
+      "name": "Studio uniform",
+      "ids": [
+        "beams-plus-bd-oxford-white",
+        "batoner-signature-crew-navy",
+        "orslow-fatigue-trousers-army-green",
+        "reproduction-of-found-trainer-beige"
+      ],
+      "tucked": {
+        "beams-plus-bd-oxford-white": "full",
+        "batoner-signature-crew-navy": "out"
+      },
+      "added": "2026-12-26"
+    },
+    {
+      "name": "The presentation",
+      "ids": [
+        "beams-plus-bd-oxford-white",
+        "ordinary-fits-chino-blazer-navy",
+        "unfeigned-cotton-tie-blue",
+        "beams-plus-cotton-linen-trousers-khaki",
+        "beams-plus-double-ring-belt-brown",
+        "solovair-penny-loafer-oxblood"
+      ],
+      "tucked": {
+        "beams-plus-bd-oxford-white": "full",
+        "ordinary-fits-chino-blazer-navy": "open"
+      },
+      "added": "2026-12-26"
+    },
+    {
+      "name": "Park afternoon",
+      "ids": [
+        "sunspel-breton-t-shirt-navy",
+        "vetra-moleskin-chore-jacket-dark-olive",
+        "beams-plus-relaxed-linen-trousers-off-white",
+        "reproduction-of-found-trainer-beige",
+        "beams-plus-corduroy-cap-navy"
+      ],
+      "tucked": {
+        "sunspel-breton-t-shirt-navy": "out",
+        "vetra-moleskin-chore-jacket-dark-olive": "open"
+      },
+      "added": "2026-12-26"
+    },
+    {
+      "name": "Second date",
+      "ids": [
+        "lady-white-co-t-shirt-white",
+        "ordinary-fits-chino-blazer-navy",
+        "sage-de-cret-baggy-trousers-black",
+        "solovair-penny-loafer-oxblood"
+      ],
+      "tucked": {
+        "lady-white-co-t-shirt-white": "full",
+        "ordinary-fits-chino-blazer-navy": "open"
+      },
+      "added": "2026-12-26"
+    },
+    {
+      "name": "Record shopping",
+      "ids": [
+        "beams-plus-candy-stripe-oxford-blue",
+        "ordinary-fits-loose-selvedge-jeans-indigo",
+        "beams-plus-double-ring-belt-brown",
+        "converse-chuck-70-low-parchment",
+        "beams-plus-corduroy-cap-navy"
+      ],
+      "tucked": {
+        "beams-plus-candy-stripe-oxford-blue": "front"
+      },
+      "added": "2026-12-26"
+    },
+    {
+      "name": "Heat wave",
+      "ids": [
+        "beams-plus-linen-cotton-shirt-olive",
+        "beams-plus-relaxed-linen-trousers-off-white",
+        "converse-chuck-70-low-parchment"
+      ],
+      "tucked": {
+        "beams-plus-linen-cotton-shirt-olive": "out"
+      },
+      "added": "2026-12-26"
+    },
+    {
+      "name": "Summer Friday",
+      "ids": [
+        "beams-plus-bd-oxford-white",
+        "orslow-fatigue-trousers-army-green",
+        "beams-plus-double-ring-belt-brown",
+        "converse-chuck-70-low-parchment"
+      ],
+      "tucked": {
+        "beams-plus-bd-oxford-white": "full"
+      },
+      "added": "2026-12-26"
+    },
+    {
+      "name": "Patio at nine",
+      "ids": [
+        "lady-white-co-municipal-t-shirt-black",
+        "beams-plus-cotton-linen-trousers-khaki",
+        "beams-plus-double-ring-belt-brown",
+        "solovair-penny-loafer-oxblood"
+      ],
+      "tucked": {
+        "lady-white-co-municipal-t-shirt-black": "full"
+      },
+      "added": "2026-12-26"
+    }
+  ]
+}

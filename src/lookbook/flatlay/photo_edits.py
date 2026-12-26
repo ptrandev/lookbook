@@ -7,6 +7,7 @@ from collections.abc import Callable
 
 from PIL import Image, ImageChops, ImageDraw, ImageEnhance, ImageFilter
 
+from lookbook.flatlay.front_tuck import tuck_front
 from lookbook.flatlay.masks import half_width
 from lookbook.flatlay.pieces import Picture, Waist
 from lookbook.flatlay.rules import sleeve
@@ -111,18 +112,18 @@ def apply_tuck(im: Picture, g: Garment, style: str, waist: Waist | None) -> None
     half, height = waist or USUAL_WAIST
     if style in ("full", "ralph"):
         tuck_in(im, g, (half, height))
-    elif style == "half":
-        tuck_in(im, g, (half, height), sides=(1,))
     elif style == "roll":
         roll_hem(im, g, (half, height))
-    if style in ("front", "half"):
-        cut_front(im, style, height * PPI)
+    elif style in ("front", "half"):
+        rows = range(im.height)
+        edges = {side: body_edges(im, g, rows, side) for side in (-1, 1)}
+        tuck_front(im, g, (half, height), edges, half=style == "half")
 
 
-def tuck_in(im: Picture, g: Garment, waist: Waist, sides: tuple[int, ...] = (-1, 1), narrow: bool = True) -> None:
+def tuck_in(im: Picture, g: Garment, waist: Waist, narrow: bool = True) -> None:
     """Narrow the body into the waistband and remove what is below it, in place. Sleeves are kept.
 
-    `sides` uses -1 for left and 1 for right. The body keeps its width if `narrow` is false.
+    The body keeps its width if `narrow` is false.
     """
     half, height = waist
     middle, alpha = im.width // 2, im.getchannel("A")
@@ -130,7 +131,7 @@ def tuck_in(im: Picture, g: Garment, waist: Waist, sides: tuple[int, ...] = (-1,
     rows = range(max(0, start), im.height)
     mask = Image.new("L", im.size, 255)
     d = ImageDraw.Draw(mask)
-    for side in sides:
+    for side in (-1, 1):
         for y, edge in zip(rows, body_edges(im, g, rows, side), strict=True):
             inner = 0.0
             if y < belt + (0.6 if narrow else 0.5) * PPI:
@@ -139,7 +140,7 @@ def tuck_in(im: Picture, g: Garment, waist: Waist, sides: tuple[int, ...] = (-1,
             if edge > inner:
                 d.line((middle + side * inner, y, middle + side * edge, y), fill=0)
     if narrow:
-        im.paste(blend_shadow(im, waistband_shadow(im, half, belt, both=-1 in sides)), (0, 0))
+        im.paste(blend_shadow(im, waistband_shadow(im, half, belt)), (0, 0))
     im.putalpha(ImageChops.multiply(alpha, mask.filter(ImageFilter.GaussianBlur(0.8))))
 
 
@@ -169,14 +170,13 @@ def body_edges(im: Picture, g: Garment, rows: range, side: int) -> list[float]:
     ]
 
 
-def waistband_shadow(im: Picture, half: float, belt: int, both: bool) -> Image.Image:
+def waistband_shadow(im: Picture, half: float, belt: int) -> Image.Image:
     """Return a mask for the shadow just above the waistband."""
     middle, shade = im.width // 2, Image.new("L", im.size, 0)
     d = ImageDraw.Draw(shade)
-    left = middle - half + 0.7 * PPI if both else middle + 0.7 * PPI
     for y in range(max(0, int(belt - 1.2 * PPI)), min(im.height, int(belt + PPI) + 1)):
         depth: float = min(1, max(0, 1 - (belt - y) / (1.2 * PPI))) ** 1.5
-        d.line((left, y, middle + half - 0.7 * PPI, y), fill=round(60 * depth))
+        d.line((middle - half + 0.7 * PPI, y, middle + half - 0.7 * PPI, y), fill=round(60 * depth))
     return shade.filter(ImageFilter.GaussianBlur(0.35 * PPI))
 
 
@@ -204,15 +204,3 @@ def roll_hem(im: Picture, g: Garment, waist: Waist) -> None:
         depth: float = max(0, min(1, 1 - (low - y) / (0.9 * PPI))) ** 1.6
         d.line((middle - side + 0.4 * PPI, y, middle + side - 0.4 * PPI, y), fill=round(75 * depth))
     add_shadow(im, shade.filter(ImageFilter.GaussianBlur(0.25 * PPI)))
-
-
-def cut_front(im: Picture, style: str, belt: float) -> None:
-    """Remove the tucked part of the front for the front and half tucks, in place."""
-    low, bend = im.height, belt + 3 * PPI
-    if style == "half":
-        points = [(0, belt), (0, low), (-3, low), (-1.6, bend)]
-    else:
-        points = [(-2, belt + 0.5 * PPI), (2, belt + 0.5 * PPI), (3, bend), (4.2, low), (-4.2, low), (-3, bend)]
-    gone = Image.new("L", im.size, 255)
-    ImageDraw.Draw(gone).polygon([(im.width / 2 + x * PPI, y) for x, y in points], fill=0)
-    im.putalpha(ImageChops.multiply(im.getchannel("A"), gone.filter(ImageFilter.GaussianBlur(0.8))))

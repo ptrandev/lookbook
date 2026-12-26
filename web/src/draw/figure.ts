@@ -1,6 +1,6 @@
 import { hat, scarf, tieBlade, tieKnot, watch } from './accessories.ts';
 import { collar, insideBack, insideNeck, nape } from './collars.ts';
-import { pulls, rolledEdge } from './details.ts';
+import { rolledEdge, spread, tuckShadow } from './details.ts';
 import { dress } from './dresses.ts';
 import { alongArm, alongLegs, atFeet, bend, overBody, overTrunk } from './fit.ts';
 import { openCardigan, openShirt } from './fronts.ts';
@@ -67,15 +67,14 @@ function footwear({ shoes: pair, bareLegs, sock }: Layers): string {
   return (sock ? socks(sock) : '') + shoes({ ...pair, foot: sock ?? person.skin });
 }
 
-/** The trunk, cut off where a dress or a half tuck would leave skin beside the clothes. */
-function trunk({ tops, waist }: Layers): string {
+/** The trunk, cut off where a dress would leave skin beside the clothes. */
+function trunk({ tops }: Layers): string {
   const dress = tops.find(isClosedDress);
   if (dress) {
     const e = ease(dress);
     return chest({ y: 248, chest: Math.min(61, 57 + e), waist: Math.min(60, 56 + e) });
   }
-  const halfTuck = tops.some((it) => it.tuck === 'half');
-  return chest({ y: halfTuck ? Math.min(330, waist - 2) : 330, chest: 61, waist: 51 });
+  return chest({ y: 330, chest: 61, waist: 51 });
 }
 
 const body = (layers: Layers) =>
@@ -117,9 +116,10 @@ function closedTop(it: Piece, under: Piece | undefined, layers: Layers): string 
   const tuck = isTucked(it) ? waist : 0;
   const fit = overTrunk(it, tuck);
   const tied = it.tied ? tie : undefined;
-  const folds = it.front?.soft ? pulls(it.front, it.col) : '';
+  const { front } = it;
+  const drawing = (TOPS[it.k] ?? tee)(it, tuck);
   return (
-    bend((TOPS[it.k] ?? tee)(it, tuck) + folds, fit) +
+    bend(front ? tuckShadow(it, front) + drawing + spread(it, front) : drawing, fit) +
     (it.belted ? beltOf(layers) : '') +
     (tied ? tieBlade(tied, waist - 2) : '') +
     (it.tuck === 'roll' ? bend(rolledEdge(it), fit) : '') +

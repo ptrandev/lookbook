@@ -3,7 +3,7 @@
 #   LOOKBOOK_PASSWORD=a-long-password
 # To use the page without a login, set LOOKBOOK_LOGIN=off instead of the password. Everyone on your network can then see it.
 # LOOKBOOK_HOSTS adds host names for a server without a login, for example closet.example.com.
-# PUID and PGID in .env name the owner of the closet folder (`id -u` and `id -g`). The default is 99 and 100, as on Unraid.
+# Set PUID and PGID in .env to the closet owner's user and group IDs (`id -u` and `id -g`). They default to 99 and 100.
 services:
   lookbook:
     image: ghcr.io/ptrandev/lookbook:latest

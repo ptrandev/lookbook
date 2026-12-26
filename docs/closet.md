@@ -75,6 +75,7 @@ Measure across the garment laid flat for `chest_flat` and around it for `chest_c
 
 | Key | What you can set |
 | --- | --- |
+| `draw.pat` | Cloth patterns include `oxford`, `rib`, and `hoops` (horizontal stripes). Run `lookbook vocabulary` for more. |
 | `draw.sock` | A hex color for socks worn with a skirt or dress and bare legs. |
 | `draw.tile` | The width and height of a repeating pattern, as `[width, height]` in drawing units. Set `draw.pat` to its name in `marks.json`. |
 | `draw.mark` | One mark name or a list of names to draw together on the garment. |
@@ -111,7 +112,7 @@ In the outfit panel or with `lookbook draw --tuck ID:STYLE`, choose a tuck style
 | Shirt or cardigan that opens | `out`, `open`, `full`, `front`, `half`, `ralph`, `roll` |
 | Sweater or knitted vest | `out`, `full`, `front`, `half`, `roll` |
 
-A `ralph` tuck keeps the shirt or cardigan fully tucked with a low open front. Use `roll` to roll the hem.
+With a `front` tuck, the front gathers into the waistband at the center and the sides hang just below it. A `ralph` tuck keeps the shirt or cardigan fully tucked with a low open front. Use `roll` to roll the hem.
 
 Add `+collar` to open the top buttons where the collar allows it. A tie or an open front takes priority. When you tuck an outer top, the layers under it tuck too. A top over a dress stays out.
 
@@ -159,6 +160,8 @@ Set your figure on the Avatar page or with `lookbook body`. A new closet starts 
 You can enter height in feet and inches, inches, centimeters, or meters. A number on its own is in inches.
 
 Measure the chest, waist, and hips around the body. The defaults in the table are in inches for a figure that's 68 inches tall. At another height, Lookbook multiplies each default by the height divided by 68. A measurement you give replaces the corresponding default.
+
+Choosing a different Build or Shape on the Avatar page resets chest, waist, and hips to their defaults. You can enter your measurements again before you save. With `lookbook body --build` or `--shape`, each measurement goes back to its default unless you set it with `--chest`, `--waist`, or `--hips` in the same command.
 
 | Build | Shape | Chest | Waist | Hips |
 | --- | --- | ---: | ---: | ---: |

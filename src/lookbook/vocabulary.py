@@ -68,9 +68,9 @@ DRAW = {
     "k": "the kind, required. See `categories and kinds`",
     "col": "the main color, lowercase #rrggbb, required. Read it from the photo",
     "pat": "the cloth: oxford, linen, crepe, denim, knit, rib, waffle, mesh, heather, herringbone, pique, seersucker, "
-    "cable, stripe, tartan, argyle, ...",
+    "cable, stripe, hoops, tartan, argyle, ...",
     "c": "a list with the colors of the pattern",
-    "sw, sg": "width of a stripe, and distance between stripes",
+    "sw, sg": "width of a stripe (or hoop, a horizontal stripe), and distance between stripes",
     "mark": "a print or logo: `small`, `argyle`, or a name from marks.json",
     "pocket, btn, nb": "tops: chest pocket (1), button color, number of buttons",
     "trim, stripes, zip, lining, quilt, hood": "jackets: rib color, stripe color on the rib, zip color, "

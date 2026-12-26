@@ -14,7 +14,7 @@ Send this to [OpenClaw](https://openclaw.ai/), [Claude Code](https://code.claude
 
 ## What it looks like
 
-These screenshots use the demo closet. The clothes are drawings because the demo doesn't come with photos.
+These screenshots show the drawn demo.
 
 <img src="docs/images/closet.png" width="620" alt="Closet grid next to the outfit panel, with selected pieces and a preview."><br>
 In Closet, pick the pieces you want to wear together and save the outfit.
@@ -45,7 +45,7 @@ In the outfit panel, change the tuck or open the front of a shirt.
 
 ## Try the demo
 
-You can try the page with a demo closet in a new folder. The first command uses [uv](https://docs.astral.sh/uv/), a Python package manager, to install Lookbook.
+Install Lookbook with [uv](https://docs.astral.sh/uv/), a Python package manager. Once Lookbook is installed, the drawn demo needs no downloads. Both demos open at `http://127.0.0.1:8765`.
 
 ```sh
 uv tool install "lookbook-closet @ git+https://github.com/ptrandev/lookbook"
@@ -53,7 +53,13 @@ lookbook init ~/lookbook-demo --demo
 lookbook --closet ~/lookbook-demo serve
 ```
 
-The demo opens at `http://127.0.0.1:8765`.
+The City Boy demo has 35 real pieces and 15 outfits inspired by Japanese City Boy style. With the `[photos]` install, Lookbook can download 34 product photos from shops and remove their backgrounds on your computer. That took under two minutes in our test, plus a one-time 170 MB model download. If a shop has taken a photo down, you'll see a drawing for that piece. The tie always appears as a drawing.
+
+```sh
+uv tool install "lookbook-closet[photos] @ git+https://github.com/ptrandev/lookbook"
+lookbook init ~/lookbook-city-boy --demo city-boy
+lookbook --closet ~/lookbook-city-boy serve
+```
 
 ## Direct or Docker
 
@@ -70,7 +76,9 @@ I'd run Lookbook on the same machine as your agent, unless you need to host the 
 
 Your closet is a folder of plain files, usually `~/lookbook-closet`. Keep it outside any fork of Lookbook, and use a private [Git](https://git-scm.com/) repository if you back it up.
 
-Lookbook removes photo backgrounds on your machine. Installing Lookbook uses [GitHub](https://github.com/) and [PyPI](https://pypi.org/), and the first model download comes from the [rembg release page](https://github.com/danielgatis/rembg/releases). `lookbook city` sends the city name to [Open-Meteo](https://open-meteo.com/), the forecast service. `lookbook weather` sends rounded coordinates and can look up a city by name.
+Lookbook removes photo backgrounds on your machine. Installing Lookbook uses [GitHub](https://github.com/) and [PyPI](https://pypi.org/), and the first model download comes from the [rembg release page](https://github.com/danielgatis/rembg/releases). Running `lookbook init <folder> --demo city-boy` contacts shops for the product photos. Those photos belong to the shops, and the repository stores only their URLs.
+
+`lookbook city` sends the city name to [Open-Meteo](https://open-meteo.com/), the forecast service. `lookbook weather` sends rounded coordinates and can look up a city by name.
 
 The page uses plain HTTP, so keep it off the public internet. You can use [Tailscale](https://tailscale.com/) without a login or open the page on your home network with a password. If you turn login off on your home network, anyone who can reach the page can see the closet and change outfits and the avatar. See the [service guide](docs/service.md#access-from-another-device).
 
@@ -78,7 +86,7 @@ The page uses plain HTTP, so keep it off the public internet. You can use [Tails
 
 - [Set up Lookbook](docs/setup.md)
 - [Run the page as a service](docs/service.md)
-- [Run the page in Docker or on Unraid](docs/docker.md)
+- [Run the page in Docker](docs/docker.md)
 - [Update, move, or troubleshoot Lookbook](docs/maintain.md)
 - [Look up closet files and drawing rules](docs/closet.md)
 - [Contribute](CONTRIBUTING.md)
@@ -90,9 +98,7 @@ The page in `web/` uses [React](https://react.dev/) and [TypeScript](https://www
 
 ## Credits
 
-[rembg](https://github.com/danielgatis/rembg) removes photo backgrounds, and [resvg](https://github.com/linebender/resvg) and [Pillow](https://python-pillow.org/) turn the outfit drawings into images. Python runs the drawing code with [mini-racer](https://github.com/bpcreech/PyMiniRacer).
-
-Lookbook is an independent project with no affiliation to OpenClaw.
+[rembg](https://github.com/danielgatis/rembg) removes photo backgrounds, and [resvg](https://github.com/linebender/resvg) and [Pillow](https://python-pillow.org/) turn the outfit drawings into images. Python runs the drawing code with [mini-racer](https://github.com/bpcreech/PyMiniRacer). Lookbook is independent of OpenClaw and of the brands and shops in the City Boy demo.
 
 ## License
 

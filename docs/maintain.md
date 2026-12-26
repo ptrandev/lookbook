@@ -17,7 +17,6 @@ Use the [skill copy command](setup.md#5-copy-the-skills-and-start-the-page) for 
 | [Linux service](service.md#linux) | `systemctl --user restart lookbook.service` |
 | [macOS launch agent](service.md#macos) | `launchctl kickstart -k "gui/$(id -u)/com.ptrandev.lookbook"` |
 | [Docker Compose](docker.md#compose) | Run `docker compose pull`, then `docker compose up -d --no-build` from the Compose folder. |
-| [Unraid](docker.md#unraid) | Update Lookbook on the Docker tab. |
 
 If you started the container with `docker run`, pull the new image before you stop and remove the container.
 
@@ -49,7 +48,6 @@ Start by stopping and removing the service or container for the page.
 | macOS | Run `launchctl bootout "gui/$(id -u)/com.ptrandev.lookbook"`. Remove the property list from `~/Library/LaunchAgents/`. |
 | Compose | Run `docker compose down` from the Compose folder. |
 | Docker run | Run `docker stop lookbook`, then `docker rm lookbook`. |
-| Unraid | Remove Lookbook on the Docker tab. |
 
 Remove `lookbook` and `lookbook-outfit` from your agent's skills folder. If you created a password file, remove it too, then uninstall the command.
 

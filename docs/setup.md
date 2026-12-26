@@ -39,6 +39,8 @@ You can leave off `[photos]` for a smaller install that skips model cutouts, whi
 
 If the owner already has a closet, skip `init`. Set `LOOKBOOK_CLOSET` in your agent's environment if the closet is somewhere other than the default folder.
 
+If you want to try Lookbook with sample clothes, see the [drawn and City Boy demos](https://github.com/ptrandev/lookbook#try-the-demo).
+
 ```sh
 lookbook init ~/lookbook-closet
 lookbook doctor
@@ -55,6 +57,8 @@ lookbook body --height 173cm --build regular --shape straight \
   --chest 97cm --waist 32 --hips 98cm --skin medium --hair short --hair-color 'dark brown'
 lookbook body --json
 ```
+
+Picking a different build or shape on the Avatar page resets chest, waist, and hips to their defaults. When you use `--build` or `--shape`, include any measurements you want to keep in the same command.
 
 If the owner wears glasses every day, change the shape and color in this example to match theirs. If the pair is already in the closet, use `lookbook set ID always_worn=true`.
 
@@ -113,7 +117,7 @@ Done when: The private remote has the closet files and sync passes, or the owner
 
 ## 7. Add pieces and show an outfit
 
-Ask the owner for a front photo or product link for each of a few pieces. Follow the installed `lookbook` skill to add them. Use `lookbook list` to find the owner's piece IDs and swap them for the demo IDs below.
+Ask the owner for a front photo or product link for each of a few pieces. Follow the installed `lookbook` skill to add them. Use `lookbook list` to find the owner's piece IDs and use them in place of the drawn demo IDs below.
 
 ```sh
 lookbook check

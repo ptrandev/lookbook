@@ -1,0 +1,1036 @@
+{
+  "trousers": [
+    {
+      "id": "beams-plus-pleated-flannel-trousers-grey",
+      "brand": "Beams Plus",
+      "name": "2Pleats Flannel",
+      "item": "pleated flannel trousers",
+      "color": "grey",
+      "fabric": "85% wool, 12% nylon, 3% elastane",
+      "warmth": 4,
+      "waterproof": false,
+      "windproof": false,
+      "breathable": false,
+      "formality": 3,
+      "easy_off": false,
+      "look": {
+        "cut": "relaxed",
+        "rise": "high",
+        "seat_thigh": "roomy",
+        "leg_shape": "wide-tapered",
+        "leg_opening": "medium",
+        "length_break": "cropped/ankle",
+        "waistband": "belt loops",
+        "pleats": "double"
+      },
+      "draw": {
+        "k": "chino",
+        "col": "#5c616b",
+        "pat": "heather",
+        "pleat": 1,
+        "crease": 1,
+        "sil": {
+          "hip": 71,
+          "th": 76,
+          "kn": 74,
+          "ki": 11,
+          "ho": 68,
+          "hi": 17
+        }
+      }
+    },
+    {
+      "id": "beams-plus-cotton-linen-trousers-khaki",
+      "brand": "Beams Plus",
+      "name": "2Pleats Trousers Cotton Linen",
+      "item": "pleated cotton-linen trousers",
+      "color": "khaki",
+      "fabric": "86% cotton, 14% linen",
+      "warmth": 2,
+      "waterproof": false,
+      "windproof": false,
+      "breathable": true,
+      "formality": 2,
+      "easy_off": false,
+      "look": {
+        "cut": "relaxed",
+        "rise": "high",
+        "seat_thigh": "roomy",
+        "leg_shape": "straight",
+        "leg_opening": "medium",
+        "length_break": "slight break",
+        "waistband": "belt loops",
+        "pleats": "double"
+      },
+      "draw": {
+        "k": "chino",
+        "col": "#c4b59b",
+        "pleat": 1,
+        "sil": {
+          "hip": 64,
+          "th": 68,
+          "kn": 67,
+          "ki": 11,
+          "ho": 65,
+          "hi": 14
+        }
+      }
+    },
+    {
+      "id": "beams-plus-relaxed-linen-trousers-off-white",
+      "brand": "Beams Plus",
+      "name": "2Pleats Relax Trousers Linen Cotton",
+      "item": "wide linen-cotton trousers",
+      "color": "off-white",
+      "fabric": "60% linen, 40% cotton",
+      "warmth": 1,
+      "waterproof": false,
+      "windproof": false,
+      "breathable": true,
+      "formality": 1,
+      "easy_off": false,
+      "look": {
+        "cut": "relaxed",
+        "rise": "high",
+        "seat_thigh": "roomy",
+        "leg_shape": "wide",
+        "leg_opening": "wide",
+        "length_break": "slight break",
+        "waistband": "elastic",
+        "pleats": "double"
+      },
+      "draw": {
+        "k": "chino",
+        "col": "#d8cbb9",
+        "pat": "oxford",
+        "pleat": 1,
+        "sil": {
+          "hip": 71,
+          "th": 78,
+          "kn": 81,
+          "ki": 8,
+          "ho": 83,
+          "hi": 9
+        }
+      }
+    },
+    {
+      "id": "sage-de-cret-baggy-trousers-black",
+      "brand": "Sage de Cret",
+      "name": "Tumble Washed Double Pleated Baggy Pants",
+      "item": "baggy wool-linen trousers",
+      "color": "black",
+      "fabric": "50% wool, 50% linen, cupro lining",
+      "warmth": 3,
+      "waterproof": false,
+      "windproof": false,
+      "breathable": false,
+      "formality": 2,
+      "easy_off": false,
+      "look": {
+        "cut": "oversized",
+        "rise": "high",
+        "seat_thigh": "roomy",
+        "leg_shape": "wide",
+        "leg_opening": "wide",
+        "length_break": "full break",
+        "waistband": "elastic",
+        "pleats": "double"
+      },
+      "draw": {
+        "k": "chino",
+        "col": "#1f2125",
+        "pleat": 1,
+        "sil": {
+          "hip": 69,
+          "th": 76,
+          "kn": 81,
+          "ki": 6,
+          "ho": 85,
+          "hi": 5
+        }
+      }
+    },
+    {
+      "id": "orslow-fatigue-trousers-army-green",
+      "brand": "orSlow",
+      "name": "Herringbone Vintage Fit Fatigue Pants",
+      "item": "herringbone fatigue trousers",
+      "color": "army green",
+      "fabric": "Cotton herringbone",
+      "warmth": 3,
+      "waterproof": false,
+      "windproof": false,
+      "breathable": false,
+      "formality": 1,
+      "easy_off": false,
+      "look": {
+        "cut": "regular",
+        "rise": "mid",
+        "seat_thigh": "regular",
+        "leg_shape": "straight",
+        "leg_opening": "medium",
+        "length_break": "slight break",
+        "waistband": "belt loops",
+        "pleats": "none"
+      },
+      "draw": {
+        "k": "fatigue",
+        "col": "#6b5d3c",
+        "pat": "herringbone",
+        "sil": {
+          "hip": 60,
+          "th": 63,
+          "kn": 65,
+          "ki": 12,
+          "ho": 68,
+          "hi": 14
+        }
+      }
+    },
+    {
+      "id": "ordinary-fits-loose-selvedge-jeans-indigo",
+      "brand": "Ordinary Fits",
+      "name": "117OW Loose 14oz Selvedge",
+      "item": "loose selvedge jeans",
+      "color": "one-wash indigo",
+      "fabric": "100% cotton",
+      "warmth": 3,
+      "waterproof": false,
+      "windproof": false,
+      "breathable": false,
+      "formality": 1,
+      "easy_off": false,
+      "look": {
+        "cut": "relaxed",
+        "rise": "high",
+        "seat_thigh": "roomy",
+        "leg_shape": "straight",
+        "leg_opening": "medium",
+        "length_break": "slight break",
+        "waistband": "belt loops",
+        "pleats": "none"
+      },
+      "draw": {
+        "k": "jeans",
+        "col": "#1f2740",
+        "pat": "denim",
+        "sil": {
+          "hip": 66,
+          "th": 73,
+          "kn": 72,
+          "ki": 13,
+          "ho": 69,
+          "hi": 17
+        }
+      }
+    }
+  ],
+  "skirts": [],
+  "dresses": [],
+  "shirts": [
+    {
+      "id": "beams-plus-bd-oxford-white",
+      "brand": "Beams Plus",
+      "name": "Button Down Oxford",
+      "item": "oxford button-down shirt",
+      "color": "white",
+      "fabric": "Supima cotton",
+      "warmth": 2,
+      "waterproof": false,
+      "windproof": false,
+      "breathable": true,
+      "formality": 2,
+      "easy_off": true,
+      "look": {
+        "cut": "relaxed",
+        "body_length": "hip",
+        "shoulder": "set-in",
+        "sleeve": "long",
+        "tuck": "either",
+        "neckline_collar": "button-down",
+        "hem": "curved"
+      },
+      "draw": {
+        "k": "shirt",
+        "col": "#f7f7f5",
+        "pat": "oxford",
+        "pocket": 1
+      }
+    },
+    {
+      "id": "beams-plus-bd-oxford-blue",
+      "brand": "Beams Plus",
+      "name": "B.D. Oxford",
+      "item": "oxford button-down shirt",
+      "color": "blue",
+      "fabric": "100% cotton",
+      "warmth": 2,
+      "waterproof": false,
+      "windproof": false,
+      "breathable": true,
+      "formality": 2,
+      "easy_off": true,
+      "look": {
+        "cut": "relaxed",
+        "body_length": "hip",
+        "shoulder": "set-in",
+        "sleeve": "long",
+        "tuck": "either",
+        "neckline_collar": "button-down",
+        "hem": "curved"
+      },
+      "draw": {
+        "k": "shirt",
+        "col": "#a9bfe0",
+        "pat": "oxford",
+        "pocket": 1
+      }
+    },
+    {
+      "id": "beams-plus-candy-stripe-oxford-blue",
+      "brand": "Beams Plus",
+      "name": "B.D. Oxford Candy Stripe",
+      "item": "striped oxford shirt",
+      "color": "blue candy stripe",
+      "fabric": "100% cotton",
+      "warmth": 2,
+      "waterproof": false,
+      "windproof": false,
+      "breathable": true,
+      "formality": 2,
+      "easy_off": true,
+      "look": {
+        "cut": "relaxed",
+        "body_length": "hip",
+        "shoulder": "set-in",
+        "sleeve": "long",
+        "tuck": "either",
+        "neckline_collar": "button-down",
+        "hem": "curved"
+      },
+      "draw": {
+        "k": "shirt",
+        "col": "#f3f5fa",
+        "pat": "stripe",
+        "c": [
+          "#9db1d6"
+        ],
+        "sw": 1.1,
+        "sg": 4,
+        "pocket": 1
+      }
+    },
+    {
+      "id": "gitman-vintage-seersucker-shirt-blue",
+      "brand": "Gitman Vintage",
+      "name": "Blue Stripe Seersucker Short Sleeve Shirt",
+      "item": "short-sleeve seersucker shirt",
+      "color": "blue stripe",
+      "fabric": "100% cotton",
+      "warmth": 1,
+      "waterproof": false,
+      "windproof": false,
+      "breathable": true,
+      "formality": 1,
+      "easy_off": true,
+      "look": {
+        "cut": "relaxed",
+        "body_length": "hip",
+        "shoulder": "set-in",
+        "sleeve": "short",
+        "tuck": "either",
+        "neckline_collar": "button-down",
+        "hem": "curved"
+      },
+      "draw": {
+        "k": "shirt",
+        "col": "#aebfe0",
+        "pat": "seersucker",
+        "pocket": 1
+      }
+    },
+    {
+      "id": "beams-plus-linen-cotton-shirt-olive",
+      "brand": "Beams Plus",
+      "name": "Open B.D. Linen Cotton",
+      "item": "linen-cotton shirt",
+      "color": "olive brown",
+      "fabric": "52% linen, 48% cotton",
+      "warmth": 1,
+      "waterproof": false,
+      "windproof": false,
+      "breathable": true,
+      "formality": 1,
+      "easy_off": true,
+      "look": {
+        "cut": "boxy",
+        "body_length": "hip",
+        "shoulder": "set-in",
+        "sleeve": "long",
+        "tuck": "either",
+        "neckline_collar": "button-down",
+        "hem": "straight"
+      },
+      "draw": {
+        "k": "shirt",
+        "col": "#6b5138",
+        "pat": "linen",
+        "pocket": 1
+      }
+    }
+  ],
+  "tshirts": [
+    {
+      "id": "lady-white-co-t-shirt-white",
+      "brand": "Lady White Co.",
+      "name": "T-Shirt",
+      "item": "crew-neck T-shirt",
+      "color": "white",
+      "fabric": "100% cotton",
+      "warmth": 1,
+      "waterproof": false,
+      "windproof": false,
+      "breathable": true,
+      "formality": 1,
+      "easy_off": false,
+      "look": {
+        "cut": "relaxed",
+        "body_length": "hip",
+        "shoulder": "set-in",
+        "sleeve": "short",
+        "tuck": "either",
+        "neckline_collar": "crew",
+        "hem": "straight"
+      },
+      "draw": {
+        "k": "tee",
+        "col": "#fafaf8"
+      }
+    },
+    {
+      "id": "lady-white-co-municipal-t-shirt-black",
+      "brand": "Lady White Co.",
+      "name": "Municipal T-Shirt",
+      "item": "boxy crew-neck T-shirt",
+      "color": "black",
+      "fabric": "100% cotton",
+      "warmth": 1,
+      "waterproof": false,
+      "windproof": false,
+      "breathable": true,
+      "formality": 1,
+      "easy_off": false,
+      "look": {
+        "cut": "boxy",
+        "body_length": "hip",
+        "shoulder": "set-in",
+        "sleeve": "short",
+        "tuck": "either",
+        "neckline_collar": "crew",
+        "hem": "straight"
+      },
+      "draw": {
+        "k": "tee",
+        "col": "#17181b"
+      }
+    },
+    {
+      "id": "sunspel-breton-t-shirt-navy",
+      "brand": "Sunspel",
+      "name": "S/S Classic T-Shirt",
+      "item": "striped T-shirt",
+      "color": "navy with ecru stripes",
+      "fabric": "Supima cotton",
+      "warmth": 1,
+      "waterproof": false,
+      "windproof": false,
+      "breathable": true,
+      "formality": 1,
+      "easy_off": false,
+      "look": {
+        "cut": "regular",
+        "body_length": "hip",
+        "shoulder": "set-in",
+        "sleeve": "short",
+        "tuck": "either",
+        "neckline_collar": "crew",
+        "hem": "straight"
+      },
+      "draw": {
+        "k": "tee",
+        "col": "#1c2338",
+        "pat": "hoops",
+        "c": [
+          "#efe9da"
+        ],
+        "sw": 4,
+        "sg": 13
+      }
+    }
+  ],
+  "polos": [
+    {
+      "id": "beams-plus-shaggy-knit-polo-black",
+      "brand": "Beams Plus",
+      "name": "Knit Polo 9G Wool Silk Shaggy",
+      "item": "long-sleeve knit polo",
+      "color": "black",
+      "fabric": "52% wool, 11% silk, 37% polyester",
+      "warmth": 3,
+      "waterproof": false,
+      "windproof": false,
+      "breathable": false,
+      "formality": 2,
+      "easy_off": false,
+      "look": {
+        "cut": "relaxed",
+        "body_length": "hip",
+        "shoulder": "set-in",
+        "sleeve": "long",
+        "tuck": "either",
+        "neckline_collar": "polo",
+        "hem": "ribbed"
+      },
+      "draw": {
+        "k": "polo",
+        "col": "#23262c",
+        "pat": "heather",
+        "btn": "#c9c2b2"
+      }
+    }
+  ],
+  "underlayers": [],
+  "knitwear": [
+    {
+      "id": "batoner-signature-crew-navy",
+      "brand": "Batoner",
+      "name": "Signature Crew Neck",
+      "item": "ribbed wool sweater",
+      "color": "navy",
+      "fabric": "100% wool",
+      "warmth": 4,
+      "waterproof": false,
+      "windproof": false,
+      "breathable": false,
+      "formality": 2,
+      "easy_off": false,
+      "look": {
+        "cut": "relaxed",
+        "body_length": "hip",
+        "shoulder": "raglan",
+        "sleeve": "long",
+        "tuck": "either",
+        "neckline_collar": "crew",
+        "hem": "ribbed",
+        "gauge": "chunky"
+      },
+      "draw": {
+        "k": "sweater",
+        "col": "#1b2033",
+        "pat": "rib"
+      }
+    },
+    {
+      "id": "drakes-brushed-shetland-burgundy",
+      "brand": "Drake's",
+      "name": "Brushed Shetland Crewneck Jumper",
+      "item": "brushed Shetland sweater",
+      "color": "beetroot burgundy",
+      "fabric": "100% lambswool",
+      "warmth": 4,
+      "waterproof": false,
+      "windproof": false,
+      "breathable": false,
+      "formality": 2,
+      "easy_off": false,
+      "look": {
+        "cut": "relaxed",
+        "body_length": "hip",
+        "shoulder": "set-in",
+        "sleeve": "long",
+        "tuck": "either",
+        "neckline_collar": "crew",
+        "hem": "ribbed",
+        "gauge": "mid"
+      },
+      "draw": {
+        "k": "sweater",
+        "col": "#4a1f2a",
+        "pat": "heather"
+      }
+    },
+    {
+      "id": "harley-supersoft-cardigan-whisky",
+      "brand": "Harley of Scotland",
+      "name": "Supersoft Wool Saddle Cardigan",
+      "item": "wool cardigan",
+      "color": "whisky",
+      "fabric": "Shetland wool",
+      "warmth": 3,
+      "waterproof": false,
+      "windproof": false,
+      "breathable": false,
+      "formality": 2,
+      "easy_off": true,
+      "look": {
+        "cut": "relaxed",
+        "body_length": "hip",
+        "shoulder": "set-in",
+        "sleeve": "long",
+        "tuck": "either",
+        "neckline_collar": "v",
+        "hem": "ribbed",
+        "gauge": "mid"
+      },
+      "draw": {
+        "k": "cardigan",
+        "col": "#97481f",
+        "pat": "heather",
+        "btn": "#3a2a1f"
+      }
+    }
+  ],
+  "fleece": [
+    {
+      "id": "lady-white-co-mini-hoodie-heather-grey",
+      "brand": "Lady White Co.",
+      "name": "Mini Hoodie",
+      "item": "cotton hoodie",
+      "color": "heather grey",
+      "fabric": "100% cotton",
+      "warmth": 3,
+      "waterproof": false,
+      "windproof": false,
+      "breathable": false,
+      "formality": 1,
+      "easy_off": false,
+      "look": {
+        "cut": "boxy",
+        "body_length": "waist",
+        "shoulder": "set-in",
+        "sleeve": "long",
+        "tuck": "either",
+        "neckline_collar": "crew",
+        "hem": "ribbed"
+      },
+      "draw": {
+        "k": "sweater",
+        "col": "#b9bcbf",
+        "pat": "heather"
+      }
+    }
+  ],
+  "outerwear": [
+    {
+      "id": "gloverall-monty-duffle-coat-camel",
+      "brand": "Gloverall",
+      "name": "Mid-Length Monty Duffle Coat",
+      "item": "duffle coat",
+      "color": "camel",
+      "fabric": "90% wool, 10% polyamide",
+      "warmth": 5,
+      "waterproof": false,
+      "windproof": false,
+      "breathable": false,
+      "formality": 2,
+      "easy_off": true,
+      "look": {
+        "cut": "relaxed",
+        "length": "mid-thigh",
+        "bulk": "mid",
+        "closure": "toggle",
+        "collar_hood": "fixed hood"
+      },
+      "draw": {
+        "k": "parka",
+        "col": "#b08d5f",
+        "hood": 1
+      }
+    },
+    {
+      "id": "filson-cotton-down-jacket-light-brown",
+      "brand": "Filson",
+      "name": "Heritage Cotton Down Jacket",
+      "item": "cotton down jacket",
+      "color": "light brown",
+      "fabric": "Cotton shell, down fill",
+      "warmth": 4,
+      "waterproof": false,
+      "windproof": true,
+      "breathable": false,
+      "formality": 1,
+      "easy_off": true,
+      "look": {
+        "cut": "relaxed",
+        "length": "hip",
+        "bulk": "puffy",
+        "closure": "zip",
+        "collar_hood": "stand"
+      },
+      "draw": {
+        "k": "puffer",
+        "col": "#99703f",
+        "quilt": 30,
+        "trim": "#4b4540"
+      }
+    },
+    {
+      "id": "norse-projects-aldrup-jacket-charcoal",
+      "brand": "Norse Projects",
+      "name": "Aldrup Donegal Square Jacket",
+      "item": "short wool jacket",
+      "color": "charcoal melange",
+      "fabric": "100% new wool",
+      "warmth": 4,
+      "waterproof": false,
+      "windproof": false,
+      "breathable": false,
+      "formality": 2,
+      "easy_off": true,
+      "look": {
+        "cut": "boxy",
+        "length": "waist",
+        "bulk": "mid",
+        "closure": "zip",
+        "collar_hood": "fold-down"
+      },
+      "draw": {
+        "k": "jacket",
+        "col": "#35353b",
+        "pat": "heather"
+      }
+    },
+    {
+      "id": "barbour-os-transport-jacket-light-moss",
+      "brand": "Barbour",
+      "name": "OS Transport Wax Jacket",
+      "item": "waxed jacket",
+      "color": "light moss",
+      "fabric": "100% waxed cotton, cotton body lining",
+      "warmth": 3,
+      "waterproof": false,
+      "windproof": true,
+      "breathable": false,
+      "formality": 2,
+      "easy_off": true,
+      "look": {
+        "cut": "boxy",
+        "length": "hip",
+        "bulk": "thin",
+        "closure": "zip",
+        "collar_hood": "fold-down"
+      },
+      "draw": {
+        "k": "jacket",
+        "col": "#4f5b3c"
+      }
+    },
+    {
+      "id": "ordinary-fits-chino-blazer-navy",
+      "brand": "Ordinary Fits",
+      "name": "Chino Uniform Blazer Jacket",
+      "item": "unstructured cotton blazer",
+      "color": "navy",
+      "fabric": "100% cotton",
+      "warmth": 2,
+      "waterproof": false,
+      "windproof": false,
+      "breathable": true,
+      "formality": 2,
+      "easy_off": true,
+      "look": {
+        "cut": "relaxed",
+        "length": "hip",
+        "bulk": "thin",
+        "closure": "button",
+        "collar_hood": "fold-down"
+      },
+      "draw": {
+        "k": "blazer",
+        "col": "#262c40"
+      }
+    },
+    {
+      "id": "vetra-moleskin-chore-jacket-dark-olive",
+      "brand": "Vetra",
+      "name": "French Moleskin Chore Jacket",
+      "item": "chore jacket",
+      "color": "dark olive",
+      "fabric": "100% cotton moleskin",
+      "warmth": 3,
+      "waterproof": false,
+      "windproof": false,
+      "breathable": false,
+      "formality": 1,
+      "easy_off": true,
+      "look": {
+        "cut": "relaxed",
+        "length": "hip",
+        "bulk": "thin",
+        "closure": "button",
+        "collar_hood": "fold-down"
+      },
+      "draw": {
+        "k": "coach",
+        "col": "#3d3833"
+      }
+    }
+  ],
+  "footwear": [
+    {
+      "id": "solovair-penny-loafer-oxblood",
+      "brand": "Solovair",
+      "name": "Penny Loafer",
+      "item": "penny loafers",
+      "color": "oxblood",
+      "fabric": "Leather upper, part-synthetic lining, rubber sole",
+      "warmth": 2,
+      "waterproof": false,
+      "windproof": false,
+      "breathable": true,
+      "formality": 3,
+      "easy_off": true,
+      "look": {
+        "profile": "chunky",
+        "toe": "round",
+        "sole": "thick/lug",
+        "shaft": "low",
+        "pairs_with_leg": "any"
+      },
+      "draw": {
+        "k": "boat",
+        "col": "#5b2529",
+        "sole": "#201f22"
+      }
+    },
+    {
+      "id": "reproduction-of-found-trainer-beige",
+      "brand": "Reproduction of Found",
+      "name": "1700L German Military Trainer",
+      "item": "leather trainers",
+      "color": "beige khaki",
+      "fabric": "Leather and suede by the photos, rubber sole",
+      "warmth": 2,
+      "waterproof": false,
+      "windproof": false,
+      "breathable": true,
+      "formality": 1,
+      "easy_off": true,
+      "look": {
+        "profile": "sleek",
+        "toe": "round",
+        "sole": "thin",
+        "shaft": "low",
+        "pairs_with_leg": "any"
+      },
+      "draw": {
+        "k": "gat",
+        "col": "#d6c3a6",
+        "sole": "#a99a72"
+      }
+    },
+    {
+      "id": "paraboot-michael-brown",
+      "brand": "Paraboot",
+      "name": "Michael",
+      "item": "moc-toe derbies",
+      "color": "brown",
+      "fabric": "Leather, rubber sole",
+      "warmth": 2,
+      "waterproof": false,
+      "windproof": false,
+      "breathable": true,
+      "formality": 2,
+      "easy_off": true,
+      "look": {
+        "profile": "chunky",
+        "toe": "wide-round",
+        "sole": "thick/lug",
+        "shaft": "low",
+        "pairs_with_leg": "any"
+      },
+      "draw": {
+        "k": "derby",
+        "col": "#5d2d20",
+        "sole": "#2a2322"
+      }
+    },
+    {
+      "id": "red-wing-classic-moc-black",
+      "brand": "Red Wing",
+      "name": "Classic Moc 6-Inch",
+      "item": "moc-toe boots",
+      "color": "black harness",
+      "fabric": "100% leather, cork midsole",
+      "warmth": 3,
+      "waterproof": false,
+      "windproof": false,
+      "breathable": false,
+      "formality": 1,
+      "easy_off": true,
+      "look": {
+        "profile": "chunky",
+        "toe": "wide-round",
+        "sole": "thick/lug",
+        "shaft": "high/ankle",
+        "pairs_with_leg": "any"
+      },
+      "draw": {
+        "k": "chelsea",
+        "col": "#26262a",
+        "sole": "#19191b"
+      }
+    },
+    {
+      "id": "converse-chuck-70-low-parchment",
+      "brand": "Converse",
+      "name": "Chuck 70 Low",
+      "item": "canvas sneakers",
+      "color": "parchment",
+      "fabric": "Canvas, rubber sole",
+      "warmth": 1,
+      "waterproof": false,
+      "windproof": false,
+      "breathable": true,
+      "formality": 1,
+      "easy_off": true,
+      "look": {
+        "profile": "sleek",
+        "toe": "round",
+        "sole": "medium",
+        "shaft": "low",
+        "pairs_with_leg": "any"
+      },
+      "draw": {
+        "k": "gat",
+        "col": "#eee7d8",
+        "sole": "#f7f4ea"
+      }
+    }
+  ],
+  "hats": [
+    {
+      "id": "beams-plus-corduroy-cap-navy",
+      "brand": "Beams Plus",
+      "name": "6 Panel Regimental Strap Corduroy",
+      "item": "corduroy cap",
+      "color": "navy",
+      "fabric": "Corduroy, fibre not listed",
+      "warmth": 2,
+      "waterproof": false,
+      "windproof": false,
+      "breathable": true,
+      "formality": 1,
+      "easy_off": true,
+      "look": {
+        "crown": "mid",
+        "brim": "curved",
+        "structure": "unstructured"
+      },
+      "draw": {
+        "k": "cap",
+        "col": "#1e2538"
+      }
+    },
+    {
+      "id": "beams-plus-cable-watch-cap-wine",
+      "brand": "Beams Plus",
+      "name": "Cable Watch Cap",
+      "item": "cable beanie",
+      "color": "wine",
+      "fabric": "100% wool",
+      "warmth": 4,
+      "waterproof": false,
+      "windproof": false,
+      "breathable": false,
+      "formality": 1,
+      "easy_off": true,
+      "look": {
+        "beanie_style": "cuffed"
+      },
+      "draw": {
+        "k": "beanie",
+        "col": "#7d2438",
+        "pat": "cable"
+      }
+    }
+  ],
+  "scarves": [
+    {
+      "id": "barbour-tartan-scarf-black-watch",
+      "brand": "Barbour",
+      "name": "New Check Tartan Scarf",
+      "item": "tartan scarf",
+      "color": "Black Watch",
+      "fabric": "Wool and cashmere",
+      "warmth": 4,
+      "waterproof": false,
+      "windproof": false,
+      "breathable": false,
+      "formality": 2,
+      "easy_off": true,
+      "look": {},
+      "draw": {
+        "k": "scarf",
+        "col": "#1f3f45",
+        "pat": "tartan",
+        "c": [
+          "#16263f",
+          "#0f1a22"
+        ]
+      }
+    }
+  ],
+  "ties": [
+    {
+      "id": "unfeigned-cotton-tie-blue",
+      "brand": "Unfeigned",
+      "name": "Cotton Neck Tie",
+      "item": "cotton tie",
+      "color": "blue and black stripe",
+      "fabric": "100% cotton",
+      "warmth": 0,
+      "waterproof": false,
+      "windproof": false,
+      "breathable": true,
+      "formality": 3,
+      "easy_off": true,
+      "look": {
+        "width_mm": 70,
+        "end": "pointed"
+      },
+      "draw": {
+        "k": "tie",
+        "col": "#a6bbdd"
+      }
+    }
+  ],
+  "belts": [
+    {
+      "id": "beams-plus-double-ring-belt-brown",
+      "brand": "Beams Plus",
+      "name": "Leather Double Ring Belt",
+      "item": "double ring leather belt",
+      "color": "dark brown",
+      "fabric": "Horween leather",
+      "warmth": 0,
+      "waterproof": false,
+      "windproof": false,
+      "breathable": true,
+      "formality": 2,
+      "easy_off": true,
+      "look": {
+        "width_mm": 30,
+        "leather_finish": "smooth"
+      },
+      "draw": {
+        "k": "belt",
+        "col": "#3d2720",
+        "metal": "#b8995c"
+      }
+    }
+  ],
+  "watches": [],
+  "eyewear": []
+}

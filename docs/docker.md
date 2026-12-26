@@ -6,7 +6,7 @@ Use [Docker](https://docs.docker.com/) if you want to run the Lookbook page in a
 
 Docker mounts the host folder at `/closet` and sets up a new closet if the folder is empty. If you already have a closet, mount the folder that contains `wardrobe.json`.
 
-Set `PUID` and `PGID` to the numeric IDs of the user and group that can write to the folder. If you own it on the Docker host, run `id -u` and `id -g` to get those IDs. The defaults, `99` and `100`, are for [Unraid](https://unraid.net/).
+Set `PUID` and `PGID` to the numeric IDs of the user and group that can write to the folder. If you own it on the Docker host, run `id -u` and `id -g` to get those IDs. `PUID` defaults to `99` and `PGID` defaults to `100`.
 
 The container can change the owner of a new, empty folder that belongs to root. For a closet you already have, set its permissions on the host.
 
@@ -59,14 +59,6 @@ docker run -d --name lookbook --restart unless-stopped \
 `LOOKBOOK_PASSWORD_FILE` points to the mounted password file inside the container. If you set `LOOKBOOK_PASSWORD` too, the container uses that value first.
 
 To run without a login, leave out the password file mount and `LOOKBOOK_PASSWORD_FILE` and pass `-e LOOKBOOK_LOGIN=off`. If you use extra host names, pass `-e LOOKBOOK_HOSTS=closet.example.com` with your own name.
-
-## Unraid
-
-Save the [Lookbook template](https://raw.githubusercontent.com/ptrandev/lookbook/main/unraid/lookbook.xml) as `/boot/config/plugins/dockerMan/templates-user/my-lookbook.xml`. On the Docker tab, choose Add Container and select Lookbook. Set Closet folder to a private share, or keep `/mnt/user/appdata/lookbook/closet` if only the host needs file access.
-
-Ask the owner to set Password or choose `off` for Login and leave Password empty. If you use a custom name with Login off, set Extra host names. Apply the template and open WebUI from the container menu.
-
-If your agent runs in a virtual machine on the same server, mount the share there with write access. Set `LOOKBOOK_CLOSET` in your agent's environment to the mount path.
 
 ## Check the page
 

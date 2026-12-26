@@ -23,7 +23,7 @@ def test_create_empty_closet(empty_closet):
 
 
 def test_create_demo_closet(tmp_path):
-    edit.create(tmp_path / "demo", demo=True)
+    edit.create(tmp_path / "demo", demo="drawn")
     assert len(closet.garments()) > 30
     assert closet.problems() == []
 

@@ -68,21 +68,25 @@ function cling({ k, cut, shape }: Piece): number {
   return k === 'blazer' || cut === 'slim' ? 0.7 : 0.4;
 }
 
-/** Fit for tops. They hang from chest and hips, and follow the waist at `tuck`, the y of the waistband. */
+/**
+ * Fit for tops. They hang from chest and hips, and follow the waist at `tuck`, the y of the waistband.
+ * A tucked layer below another top has the fit of the closest top that hangs out, so it can't show beside it.
+ */
 export function overTrunk(it: Piece, tuck = 0): Fit {
   const { chest, waist, hips, shoulder, widerAt } = person;
   const middle = (chest + hips) / 2;
-  const loose = Math.max(waist, middle + (waist - middle) * cling(it));
+  const loose = Math.max(waist, middle + (waist - middle) * (it.covered ? 1 : cling(it)));
   const hem = Math.max(hips + Math.min(5, Math.max(0, hips) * 0.3), chest * 0.6 + hips * 0.4);
-  const lower: Point[] = tuck
-    ? [
-        [tuck - 34, loose],
-        [tuck + 6, widerAt(tuck + 6)],
-      ]
-    : [
-        [308, loose],
-        [388, hem],
-      ];
+  const lower: Point[] =
+    tuck && !it.covered
+      ? [
+          [tuck - 34, loose],
+          [tuck + 6, widerAt(tuck + 6)],
+        ]
+      : [
+          [308, loose],
+          [388, hem],
+        ];
   return widen(along([150, 0], [180, shoulder], [246, chest], ...lower));
 }
 

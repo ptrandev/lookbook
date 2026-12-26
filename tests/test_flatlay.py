@@ -178,7 +178,7 @@ class Flatlay(Photos):
         for style, shows in {
             "out": (1, 1, 1, 1),
             "full": (0, 0, 0, 1),
-            "front": (1, 0, 1, 1),
+            "front": (0, 0, 0, 1),
             "half": (1, 0, 0, 1),
             "ralph": (0, 0, 0, 1),
             "roll": (0, 0, 0, 1),

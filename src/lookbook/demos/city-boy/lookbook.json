@@ -1,0 +1,17 @@
+{
+  "body": {
+    "height_in": 70,
+    "build": "slim",
+    "shape": "straight",
+    "skin": "#dba982",
+    "hair": {
+      "style": "tousled",
+      "color": "#1c191b"
+    }
+  },
+  "city": {
+    "name": "Copenhagen",
+    "latitude": 55.68,
+    "longitude": 12.57
+  }
+}

@@ -39,7 +39,7 @@ STORED = {
     "tee": ([TEE, CHINO], {}, "0cf0763dea16cbfd"),
     "full": ([SHIRT, CHINO, BELT], {"shirt": "full"}, "953511f320cd9936"),
     "ralph": ([SHIRT, CHINO], {"shirt": "ralph"}, "a061905925f270b8"),
-    "half": ([SWEATER, CHINO], {"sweater": "half"}, "805c422a60f7c89a"),
+    "half": ([SWEATER, CHINO], {"sweater": "half"}, "cc438413c96dd01b"),
     "layers": ([SHIRT, SWEATER, JACKET, CHINO, CAP], {"jacket": "open"}, "718b7e77bc2c7a9c"),
     "beanie": ([SWEATER, CHINO, BEANIE], {"sweater": "roll"}, "7390c9baaf56a119"),
 }

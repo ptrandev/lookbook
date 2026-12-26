@@ -1,10 +1,11 @@
 import { panel, rib } from './cloth.ts';
 import { crease, lum, mix } from './color.ts';
-import { CENTER, at, both, left, path, repeat, right } from './geometry.ts';
+import { CENTER, at, beside, both, left, path, repeat, right, through } from './geometry.ts';
 import { ease, hem } from './measure.ts';
 import { person } from './person.ts';
-import { dot, line } from './svg.ts';
-import type { PartTuck, Piece } from './types.ts';
+import { blob, dot, line } from './svg.ts';
+import { tuckEdge } from './torso.ts';
+import type { PartTuck, Piece, Point } from './types.ts';
 
 export const armhole = (e: number, color: string) =>
   both((s) => {
@@ -26,14 +27,17 @@ export const bust = (color: string) =>
       )
     : '';
 
-export const folds = (e: number, y: number, color: string) =>
-  both((s) => {
+/** Folds from the armholes and above the hem. A front tuck has its own folds above the hem. */
+export function folds(it: Piece, tuck: number, e = ease(it)): string {
+  const y = tuck || hem(it);
+  const side = (s: number) => {
     const x = (v: number) => at(s, v);
     const chest = person.curved ? '' : `M${x(50)} 212C${x(44)} 226 ${x(34)} 232 ${x(26)} 234`;
-    const d = path`M${x(54.5 + e)} 262C${x(44)} 276 ${x(36)} 282 ${x(24)} 284
-      M${x(54.5 + e)} ${y - 40}C${x(46)} ${y - 52} ${x(38)} ${y - 58} ${x(30)} ${y - 74}${chest}`;
-    return line(d, crease(color), 1.6, 0.4);
-  }) + bust(color);
+    const low = it.front ? '' : `M${x(54.5 + e)} ${y - 40}C${x(46)} ${y - 52} ${x(38)} ${y - 58} ${x(30)} ${y - 74}`;
+    return line(`M${x(54.5 + e)} 262C${x(44)} 276 ${x(36)} 282 ${x(24)} 284${low}${chest}`, crease(it.col), 1.6, 0.4);
+  };
+  return both(side) + bust(it.col);
+}
 
 /** Folds above the waistband of a full tuck. */
 export const gathers = (y: number, color: string) =>
@@ -46,15 +50,49 @@ export const gathers = (y: number, color: string) =>
     0.6,
   );
 
-/** Folds that run toward a front or half tuck. */
-export function pulls({ y, style }: PartTuck, color: string): string {
-  const side = (s: number) => {
-    const x = (v: number) => at(s, v);
-    return path`M${x(20)} ${y - 2}C${x(30)} ${y + 4} ${x(42)} ${y + 18} ${x(50)} ${y + 38}
-      M${x(16)} ${y - 10}C${x(30)} ${y - 10} ${x(44)} ${y - 2} ${x(53)} ${y + 12}`;
-  };
-  return line(side(-1) + (style === 'front' ? side(1) : ''), crease(color), 1.5, 0.5);
+type Pleat = readonly [number, number, number, number, number, number];
+
+/** A strip along the edge of a front or half tuck. It gets thinner toward both ends and the gathered spot. */
+function alongEdge(it: Piece, tuck: PartTuck, width: number, side: number): string {
+  const edge = tuckEdge(tuck, ease(it), hem(it));
+  const last = edge.length - 1;
+  const strip = edge.map((point, i): [Point, number] => [
+    point,
+    width * Math.min(1, i / 2, (last - i) / 2, Math.abs(point[0] - CENTER) / 14),
+  ]);
+  return `${through(edge)}${through(beside(strip, side).reverse(), 'L')}Z`;
 }
+
+/** Folds beside a front tuck: distance from the center and height above the waistband, from the gathered end outward. */
+const PLEATS = {
+  left: [
+    [10, -2, 26, 9, 45, 8],
+    [8.5, 0, 21, 21, 40, 31],
+    [7, 1, 12, 20, 21, 36],
+  ],
+  right: [
+    [10, -1, 25, 14, 48, 18],
+    [8, 1, 16, 23, 30, 37],
+    [11, -3, 23, 3, 35, 0],
+  ],
+} as const;
+
+/** A fold as a thin wedge, wide at the gathered end. */
+const pleat = (s: number, y: number, [x1, y1, x2, y2, x3, y3]: Pleat) =>
+  path`M${at(s, x1)} ${y - y1}Q${at(s, x2)} ${y - y2} ${at(s, x3)} ${y - y3}
+    Q${at(s, x2 - 0.5)} ${y - y2 - 2.2} ${at(s, x1 - 1.5)} ${y - y1 - 1.5}Z`;
+
+/** Folds that spread out from a front or half tuck, and the shade of the cloth that rolls under at its edge. */
+export function spread(it: Piece, tuck: PartTuck): string {
+  const { y } = tuck;
+  const pleats = PLEATS.left.map((p) => pleat(-1, y, p)).join('') + PLEATS.right.map((p) => pleat(1, y, p)).join('');
+  return (
+    blob(alongEdge(it, tuck, 5, 1), crease(it.col), 'opacity=".22"') + blob(pleats, crease(it.col), 'opacity=".5"')
+  );
+}
+
+/** Shadow on the bottom. It ends at the corners, which can hang out beside the bottom. */
+export const tuckShadow = (it: Piece, tuck: PartTuck) => blob(alongEdge(it, tuck, 6, -1), '#0b1020', 'opacity=".16"');
 
 /** A row of buttons down the center. */
 export const buttons = (from: number, to: number, count: number, color: string, radius = 2.1) =>

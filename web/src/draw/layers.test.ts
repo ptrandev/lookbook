@@ -44,9 +44,11 @@ describe('tuck styles', () => {
     expect(layers([SHIRT], { shirt: 'full+undone' }).tops).toMatchObject([{ tuck: 'full', undone: true, open: false }]);
   });
 
-  it('gives a front tuck a soft hem over a skirt', () => {
-    expect(layers([TEE, CHINO], { tee: 'front' }).tops[0]?.front).toEqual({ style: 'front', y: 325, soft: false });
-    expect(layers([TEE, SKIRT], { tee: 'half' }).tops[0]?.front).toEqual({ style: 'half', y: 325, soft: true });
+  it('draws the half tuck of a short top as a front tuck', () => {
+    const front = (item: Sample, tuck: string) => layers([item, CHINO], { tee: tuck }).tops[0]?.front;
+    expect(front(TEE, 'front')).toEqual({ style: 'front', y: 325 });
+    expect(front(TEE, 'half')).toEqual({ style: 'half', y: 325 });
+    expect(front({ ...TEE, len: 19 }, 'half')).toEqual({ style: 'front', y: 325 });
   });
 
   it('rolls a hem up to the waistband', () => {
@@ -71,14 +73,9 @@ describe('layers', () => {
   });
 
   it('narrows a skirt below the hem of a top', () => {
-    const { bottom } = layers([SHIRT, SWEATER, SKIRT], { shirt: 'full', sweater: 'half' });
-    expect(bottom?.covers).toHaveLength(1);
-    expect(bottom?.covers?.[0]).toMatchObject({ leftOnly: true });
-  });
-
-  it('marks tucked layers below a half tuck', () => {
-    const { tops } = layers([TEE, SWEATER, JACKET, CHINO], { tee: 'full', sweater: 'half' });
-    expect(tops.map((it) => it.underHalf)).toEqual([true, false, false]);
+    const covers = (tuck: string) => layers([SHIRT, SWEATER, SKIRT], { shirt: 'full', sweater: tuck }).bottom?.covers;
+    expect(covers('front')).toMatchObject([{ hem: 341, leftOnly: false }]);
+    expect(covers('half')).toMatchObject([{ hem: 341, leftOnly: false }, { leftOnly: true }]);
   });
 
   it('puts a belt on a dress without trousers', () => {

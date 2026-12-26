@@ -1,7 +1,7 @@
 import { useId, useMemo, useState, type SyntheticEvent } from 'react';
 import { useStoredState } from '../hooks/useStoredState.ts';
 import { errorMessage } from '../lib/api.ts';
-import { defaultMeasures, type Measure } from '../lib/avatar.ts';
+import { DEFAULT_MEASURES, defaultMeasures, type Measure } from '../lib/avatar.ts';
 import { drawHead } from '../lib/drawing.ts';
 import { capitalize } from '../lib/names.ts';
 import type { Frame } from '../lib/types.ts';
@@ -51,17 +51,30 @@ function HeightField({ unit }: { unit: Unit }) {
   );
 }
 
-function Measurements({ unit }: { unit: Unit }) {
+/** Build, shape, and measurements. They belong together: a build or shape sets all three measurements. */
+function Body({ unit }: { unit: Unit }) {
   const { choices } = useCloset().state.avatar;
   const { look, change } = useAvatar();
   const defaults = defaultMeasures(look, choices);
+  const isMeasured = MEASURES.some(({ key }) => look[key] !== null);
   return (
-    <fieldset className="measures">
-      <legend>Measurements (optional)</legend>
-      <p className="soft">
-        Measure around your body. Leave a field empty to use the default for your build and height.
-      </p>
-      <div>
+    <fieldset className="body">
+      <legend>Body</legend>
+      <div className="figures">
+        <ChoiceGroup
+          title="Build"
+          choices={named(choices.builds)}
+          value={look.build}
+          onChange={(build) => change({ build, ...DEFAULT_MEASURES })}
+        />
+        <ChoiceGroup
+          title="Shape"
+          choices={named(choices.shapes)}
+          value={look.shape}
+          onChange={(shape) => change({ shape, ...DEFAULT_MEASURES })}
+        />
+      </div>
+      <div className="measures">
         {MEASURES.map(({ key, title }) => (
           <MeasureField
             key={key}
@@ -74,6 +87,11 @@ function Measurements({ unit }: { unit: Unit }) {
           />
         ))}
       </div>
+      <p className="soft">
+        {isMeasured
+          ? 'Using your measurements. Pick a build or shape to replace them with its sizes.'
+          : `These are the sizes for a ${look.build}, ${look.shape} body. Enter your own for a closer match.`}
+      </p>
     </fieldset>
   );
 }
@@ -160,20 +178,8 @@ export function AvatarForm({ frame }: { frame: Frame }) {
         onChange={(value) => setUnit(value === 'cm' ? 'cm' : 'in')}
       />
       <HeightField unit={unit} />
-      <ChoiceGroup
-        title="Build"
-        choices={named(choices.builds)}
-        value={look.build}
-        onChange={(build) => change({ build })}
-      />
-      <ChoiceGroup
-        title="Shape"
-        choices={named(choices.shapes)}
-        value={look.shape}
-        onChange={(shape) => change({ shape })}
-      />
       {/* The key also resets text that was out of range. */}
-      <Measurements key={undoCount} unit={unit} />
+      <Body key={undoCount} unit={unit} />
       <ColorGroup title="Skin tone" colors={choices.skin} value={look.skin} onChange={(skin) => change({ skin })} />
       <HairStyles frame={frame} />
       <ColorGroup

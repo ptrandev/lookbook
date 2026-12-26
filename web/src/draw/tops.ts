@@ -15,10 +15,11 @@ export function tank(it: Piece, tuck: number): string {
   const e = ease(it);
   const y = hem(it);
   const stitch = crease(it.col);
-  const end = it.underHalf ? tuck : tuck + 8; // see tuckedHem
+  const side = (it.covered ? 48 : 56.5) + e; // see tuckedHem
+  const end = it.covered ? WAIST - 6 : WAIST;
   const bottom = tuck
-    ? path`C${left(56.5 + e)} ${tuck - 42} ${left(56.5 + e)} ${tuck - 18} ${left(WAIST)} ${tuck + 8}
-      L${right(WAIST)} ${end}C${right(56.5 + e)} ${end - 26} ${right(56.5 + e)} ${tuck - 42} ${right(56.5 + e)} 244`
+    ? path`C${left(side)} ${tuck - 42} ${left(side)} ${tuck - 18} ${left(end)} ${tuck + 8}
+      L${right(end)} ${tuck + 8}C${right(side)} ${tuck - 18} ${right(side)} ${tuck - 42} ${right(56.5 + e)} 244`
     : path`C${left(54.5 + e)} 290 ${left(54.5 + e)} ${y - 50} ${left(55.5 + e)} ${y}
       C${left(30)} ${y + 5} ${right(30)} ${y + 5} ${right(55.5 + e)} ${y}
       C${right(54.5 + e)} ${y - 50} ${right(54.5 + e)} 290 ${right(56.5 + e)} 244`;
@@ -29,17 +30,17 @@ export function tank(it: Piece, tuck: number): string {
     both((s) => line(`M${at(s, 41)} 158C${at(s, 43)} 198 ${at(s, 47)} 230 ${at(s, 54.5 + e)} 248`, stitch, 1, 0.7));
   return shape(d, it.col, {
     pat: 'finerib',
-    inner: folds(e - 4, tuck || y, it.col) + binding + (tuck ? gathers(tuck, it.col) : ''),
+    inner: folds(it, tuck, e - 4) + binding + (tuck ? gathers(tuck, it.col) : ''),
   });
 }
 
 const hemStitch = (e: number, y: number) =>
   `M${left(72 + e * 0.6)} ${y - 6}C${left(30)} ${y - 1} ${right(30)} ${y - 1} ${right(72 + e * 0.6)} ${y - 6}`;
 
-/** Gathers for a full tuck, nothing for a rolled hem, otherwise the stitches. */
+/** Gathers for a full tuck, nothing if the hem is hidden, otherwise the stitches. */
 function hemFinish(it: Piece, tuck: number, stitches: () => string): string {
   if (tuck) return gathers(tuck, it.col);
-  return it.tuck === 'roll' ? '' : stitches();
+  return it.tuck === 'roll' || it.front?.style === 'front' ? '' : stitches();
 }
 
 export function tee(it: Piece, tuck: number): string {
@@ -51,9 +52,7 @@ export function tee(it: Piece, tuck: number): string {
     drop: it.shoulder === 'dropped' ? 6 : 3,
   });
   const inner =
-    folds(e, tuck || y, it.col) +
-    armhole(e, it.col) +
-    hemFinish(it, tuck, () => line(hemStitch(e, y), crease(it.col), 1.1, 0.6));
+    folds(it, tuck) + armhole(e, it.col) + hemFinish(it, tuck, () => line(hemStitch(e, y), crease(it.col), 1.1, 0.6));
   return panel(it, d, { inner }) + (it.pocket ? chestPocket(it) : '') + emblem(it) + crewRib(n, it.col, it.ribW ?? 5);
 }
 
@@ -65,7 +64,7 @@ export function polo(it: Piece, tuck: number): string {
   const top = it.undone ? 214 : 180;
   const sideSlits = `M${left(56.5 + e)} ${y - 22}V${y}M${right(56.5 + e)} ${y - 22}V${y}`;
   const inner =
-    folds(e, tuck || y, it.col) +
+    folds(it, tuck) +
     armhole(e, it.col) +
     line(`M${left(6)} ${top}V236H${right(6)}V${top}`, stitch, 1.3, 0.8) +
     hemFinish(it, tuck, () => line(sideSlits + hemStitch(e, y), stitch, 1.2, 0.7));
@@ -115,9 +114,9 @@ export function shirt(it: Piece, tuck: number): string {
   const n = it.tied ? 168 : neckline(it);
   const ribbed = it.ribHem && !tuck && !it.front && it.tuck !== 'roll';
   const inner =
-    folds(e, tuck || y, it.col) +
+    folds(it, tuck) +
     armhole(e, it.col) +
-    placket(it, n, y) +
+    placket(it, n, it.front?.y ?? y) +
     shirtButtons(it, n, y, tuck) +
     (tuck ? gathers(tuck, it.col) : '');
   return (

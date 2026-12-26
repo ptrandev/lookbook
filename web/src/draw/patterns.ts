@@ -158,6 +158,8 @@ const PRINTS: Record<string, (it: Piece) => Tile> = {
 
   stripe: ({ c: [color], sw = 1.3, sg = 4 }) => [sg, 10, `<path d="M0 0h${sw}v10H0z" fill="${color}"/>`],
 
+  hoops: ({ c: [color], sw = 5, sg = 14 }) => [10, sg, `<path d="M0 0h10v${sw}H0z" fill="${color}"/>`],
+
   tartan: ({ c: [band, dark] }) => [
     34,
     34,

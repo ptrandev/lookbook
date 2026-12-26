@@ -58,6 +58,20 @@ describe('AvatarView', () => {
       body: { settings: { build: 'broad', shape: 'curved' } },
     });
   });
+  it.each([
+    ['Build', 'Broad'],
+    ['Shape', 'Curved'],
+  ])('replaces the measures after a change of %s', async (group, name) => {
+    const { server } = renderApp('/avatar', { avatar: { ...avatar, settings: { ...avatar.settings, chest_in: 34 } } });
+    expect(await screen.findByLabelText(/^Chest/)).toHaveValue(34);
+    expect(screen.getByText(/^Using your measurements/)).toBeVisible();
+    await userEvent.click(option(group, name));
+    expect(screen.getByLabelText(/^Chest/)).toHaveValue(null);
+    expect(screen.getByText(/^These are the sizes for/)).toHaveTextContent(name.toLowerCase());
+    await waitFor(() => expect(server.changes.at(-1)).toMatchObject({ body: { settings: { chest_in: null } } }));
+    await userEvent.click(screen.getByRole('button', { name: 'Undo changes' }));
+    expect(screen.getByLabelText(/^Chest/)).toHaveValue(34);
+  });
   it('shows a preview error', async () => {
     const { server } = renderApp('/avatar');
     server.errors.set('/api/avatar/preview', { status: 400, error: 'Pick another build.' });

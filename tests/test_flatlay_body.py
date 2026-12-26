@@ -8,6 +8,7 @@ import pytest
 from PIL import Image, ImageChops, ImageDraw
 
 from lookbook import closet, figure, flatlay
+from lookbook.flatlay.front_tuck import BACK_BAND, edge_drop
 
 K = 12  # cutout pixels per inch
 PPI, NECK = flatlay.PPI, -flatlay.TOP * flatlay.PPI
@@ -425,10 +426,56 @@ def test_partly_tucked_cardigan_hides_shirt(tmp_path, style):
     clothes = [(entry, images.get(entry[1]["id"], im)) for entry, im in CLOTHES]
     make(tmp_path / "c", body={"height_in": 68}, clothes=clothes)
     im = outfit("shirt", "cardigan", "trousers", tuck={"cardigan": style})
-    assert close(color(im, -5, 22), "cardigan")
+    assert close(color(im, -5, 18), "cardigan")
     for y in range(14, 32):
         for x in range(-15, 16):
             assert not close(color(im, x, y), "shirt"), (x, y)
+
+
+def lowest(im, x):
+    """Return the bottom opaque row of a top, in inches below the neck point."""
+    column = im.getchannel("A").crop((im.width // 2 + round(x * PPI), 0, im.width // 2 + round(x * PPI) + 1, im.height))
+    return column.point(lambda a: 255 if a > 128 else 0).getbbox()[3] / PPI
+
+
+def worn(gid, style, waist=17):
+    return flatlay.dressed([closet.garments()[gid]], {gid: style}, (6 * PPI, waist))[0][0]
+
+
+@pytest.mark.parametrize("gid", ["tee", "shirt", "sweater", "cardigan"])
+def test_front_tuck_edge(tmp_path, gid):
+    make(tmp_path / "c", body={"height_in": 68})
+    im = worn(gid, "front")
+    for x in (-7, -4, -2, 0, 2, 4, 7):
+        assert lowest(im, x) == pytest.approx(17 + BACK_BAND + edge_drop(x), abs=0.25), x
+    assert edge_drop(0) < 0.2
+    assert 2 < edge_drop(7) < 4
+
+
+def test_half_tuck_edge(tmp_path):
+    make(tmp_path / "c", body={"height_in": 68})
+    im = worn("shirt", "half")
+    assert lowest(im, 5) == pytest.approx(17 + BACK_BAND + edge_drop(5), abs=0.25)
+    assert lowest(im, -6) == pytest.approx(30, abs=0.25)
+
+
+def test_front_tuck_keeps_sleeves(tmp_path):
+    make(tmp_path / "c", body={"height_in": 68})
+    out, front = worn("shirt", "out"), worn("shirt", "front")
+    arm = (0, 0, round(out.width / 2 - 11 * PPI), out.height)
+    assert front.crop(arm).tobytes() == out.crop(arm).tobytes()
+
+
+def test_front_tuck_hides_ribbed_hem(tmp_path):
+    sweater = top(21.5, "sleeveless", "#308050")
+    ImageDraw.Draw(sweater).rectangle((0, 19 * K, sweater.width, sweater.height), fill="#ff00ff")
+    sweater.putalpha(top(21.5, "sleeveless", "#308050").getchannel("A"))
+    clothes = [(piece("short", "knitwear", "green", {"sleeve": "sleeveless"}, {"body_length": 21.5}), sweater)]
+    make(tmp_path / "c", body={"height_in": 68}, clothes=clothes)
+    im = worn("short", "front")
+    assert lowest(im, 6) == pytest.approx(17 + BACK_BAND + edge_drop(6), abs=0.25)
+    pixels = im.convert("RGBA").tobytes()
+    assert not any(pixels[n + 3] > 128 and pixels[n] > pixels[n + 1] + 60 for n in range(0, len(pixels), 4))
 
 
 @pytest.mark.parametrize(("outer", "style"), [("tee", "full"), ("tee", "half"), ("vest", "full"), ("vest", "front")])

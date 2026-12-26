@@ -63,11 +63,10 @@ export interface Legs {
   hi: number;
 }
 
-/** A front or half tuck at waistband height y. `soft` is for skirts: the hem slants instead of folding over. */
+/** A front or half tuck at waistband height y. */
 export interface PartTuck {
   style: 'front' | 'half';
   y: number;
-  soft: boolean;
 }
 
 /** A layer worn over a skirt or dress. `half` is half its width. */
@@ -179,8 +178,8 @@ export interface Piece {
   /** The collar lies open. */
   apart?: boolean;
   front?: PartTuck;
-  /** Tucked in below a layer with a half tuck. */
-  underHalf?: boolean;
+  /** Tucked in below another top. */
+  covered?: boolean;
   /** y of a rolled hem. */
   rolledHem?: number;
   belted?: boolean;

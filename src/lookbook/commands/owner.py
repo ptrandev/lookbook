@@ -2,6 +2,7 @@
 
 import datetime
 import re
+import sys
 from collections.abc import Mapping
 
 from lookbook import body, closet, edit
@@ -12,12 +13,26 @@ from lookbook.types import Hour, JsonDict
 def register(commands: Commands) -> None:
     c = commands.add("init", init, "create a closet folder")
     c.add_argument("folder")
-    c.add_argument("--demo", action="store_true", help="add the demo clothes")
+    c.add_argument(
+        "--demo",
+        nargs="?",
+        const="drawn",
+        choices=list(edit.DEMOS),
+        help="use --demo for the drawn closet or --demo city-boy for product photos (needs [photos])",
+    )
 
     c = commands.add("body", set_body, "show or change avatar settings")
     c.add_argument("--height", help="5'8\", 68, or 173cm")
-    c.add_argument("--build", choices=body.BUILDS)
-    c.add_argument("--shape", choices=body.SHAPES, help="curved: a bust, a narrower waist, and wider hips")
+    c.add_argument(
+        "--build",
+        choices=body.BUILDS,
+        help="set the build and reset measurements you don't pass with --chest, --waist, or --hips",
+    )
+    c.add_argument(
+        "--shape",
+        choices=body.SHAPES,
+        help="set the shape and reset measurements, as --build does. curved: a bust, a narrower waist, and wider hips",
+    )
     for k in ("chest", "waist", "hips"):
         c.add_argument(f"--{k}", help="circumference, for example 34 or 86cm")
     c.add_argument("--skin", help=f"{', '.join(body.SKIN)}, or a color such as #dba982")
@@ -33,9 +48,21 @@ def register(commands: Commands) -> None:
 
 
 def init(args: Args) -> None:
+    from lookbook import demo_photos, photo
+
+    if args.demo == "city-boy":
+        photo.check_ready()  # before the folder exists
     folder = edit.create(args.folder, args.demo)
     kind = "the demo closet" if args.demo else "an empty closet"
-    print_result(args, {"closet": str(folder)}, f"Created {kind}: {folder}")
+    text = f"Created {kind}: {folder}"
+    missing: list[str] = []
+    if args.demo == "city-boy":
+        print("Downloading City Boy photos from shops and removing their backgrounds locally.", file=sys.stderr)
+        missing = demo_photos.attach_all()
+        if missing:
+            text += "\nUsing drawings for these pieces because their photos couldn't be added.\n"
+            text += "\n".join(f"  {gid}" for gid in missing)
+    print_result(args, {"closet": str(folder), "without_photo": missing}, text)
 
 
 def set_body(args: Args) -> None:
@@ -50,7 +77,10 @@ def set_body(args: Args) -> None:
     }
     hair = {"style": args.hair, "color": args.hair_color and _parse_color(args.hair_color, body.HAIR_COLORS)}
     given["hair"] = {k: v for k, v in hair.items() if v}
-    if changes := {k: v for k, v in given.items() if v}:
+    changes = {k: v for k, v in given.items() if v}
+    if args.build or args.shape:  # saved measurements would hide the new build or shape
+        changes = {"chest_in": None, "waist_in": None, "hips_in": None, **changes}
+    if changes:
         edit.settings({"body": changes})
     profile = body.profile()
     print_result(args, profile, "\n".join(f"{k}: {v}" for k, v in profile.items()))

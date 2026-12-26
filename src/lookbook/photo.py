@@ -3,6 +3,7 @@
 Everything runs locally. The first cutout downloads the background model, about 170 MB.
 """
 
+import importlib.util
 import io
 from collections.abc import Iterable
 from pathlib import Path
@@ -18,6 +19,12 @@ MISSING = "Photo cutouts need optional dependencies, so run `lookbook doctor` to
 LONG_SIDE = 900
 MODEL = "isnet-general-use"
 ON_MODEL = "u2net_cloth_seg"
+
+
+def check_ready() -> None:
+    """Raise ClosetError if the dependencies for cutouts are missing."""
+    if not importlib.util.find_spec("rembg"):
+        raise closet.ClosetError(MISSING)
 
 
 def cut(

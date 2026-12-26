@@ -81,11 +81,34 @@
   max-width: 200px;
   cursor: pointer;
 }
-.measures > div {
+/* One box, because a build or shape sets the measurements below it. */
+.body {
+  display: grid;
+  gap: 20px;
+  padding: 20px;
+  border: 1px solid var(--line);
+}
+.body > legend {
+  float: left; /* keeps the title inside the border */
+}
+.body > .figures {
+  clear: both;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px 40px;
+}
+.body .choices legend,
+.body .measures label {
+  font-weight: 400;
+}
+.measures {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 160px));
   gap: 0 24px;
-  margin-top: 14px;
+}
+.measures ::placeholder {
+  color: var(--ink); /* these sizes are in use */
+  opacity: 1;
 }
 
 .avatar-save {

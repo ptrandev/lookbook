@@ -9,7 +9,8 @@ from lookbook import body, closet
 from lookbook.edit.log import note
 from lookbook.types import Settings
 
-DEMO = Path(__file__).resolve().parent.parent / "demo"
+PACKAGE = Path(__file__).resolve().parent.parent
+DEMOS = {"drawn": PACKAGE / "demo", "city-boy": PACKAGE / "demos" / "city-boy"}
 # The outfit skill reads this file, and the agent fills it in.
 PROFILE = """# Style and sizes
 
@@ -28,14 +29,14 @@ GITIGNORE = ".lock\n.cache/\n.*.tmp\n.DS_Store\n"
 GITATTRIBUTES = "activity.jsonl merge=union\n"
 
 
-def create(folder: str | Path, demo: bool = False) -> Path:
-    """Create a closet folder, empty or with the demo clothes."""
+def create(folder: str | Path, demo: str | None = None) -> Path:
+    """Create a closet folder, empty or with the clothes of a demo in DEMOS."""
     folder = Path(folder).expanduser().resolve()
     if (folder / "wardrobe.json").exists():
         raise closet.ClosetError(f"{folder} already has a closet, so choose another folder")
     folder.mkdir(parents=True, exist_ok=True)
     if demo:
-        shutil.copytree(DEMO, folder, dirs_exist_ok=True)
+        shutil.copytree(DEMOS[demo], folder, dirs_exist_ok=True, ignore=shutil.ignore_patterns("photos.json"))
     closet.use(folder)
     if not demo:
         for part, empty in closet.EMPTY.items():

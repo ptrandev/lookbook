@@ -63,23 +63,27 @@ function nested(tops: Piece[]): Piece[] {
   }, []);
 }
 
-const coversOf = (layers: Piece[]): Cover[] =>
+/** Where the tops hold in a skirt or dress. The tucked side of a front or half tuck ends just below the waistband. */
+const coversOf = (layers: Piece[], waist: number): Cover[] =>
   layers
     .filter((it) => !isTucked(it))
-    .map((it) => ({
-      hem: hem(it) - 10,
-      half: 54 + ease(it) + (isJacket(it) ? hang(it).flare : 0),
-      leftOnly: it.tuck === 'half',
-    }));
+    .flatMap((it) => {
+      const half = 54 + ease(it) + (isJacket(it) ? hang(it).flare : 0);
+      const short = { hem: Math.min(hem(it), waist + 26) - 10, half, leftOnly: false };
+      const long = { hem: hem(it) - 10, half, leftOnly: it.tuck === 'half' };
+      if (it.tuck === 'front') return [short];
+      return it.tuck === 'half' ? [short, long] : [long];
+    });
 
 function worn(it: Piece, waist: number, { tie, bottom, belt }: Extra): Piece {
   const apart = it.open === true || it.tuck === 'ralph';
-  const soft = bottom?.k === 'skirt';
+  // A half tuck of a shorter top looks the same on both sides.
+  const hangs = hem(it) > waist + 20;
   return {
     ...it,
     apart,
     tied: Boolean(tie) && it.k === 'shirt' && !apart,
-    front: it.tuck === 'front' || it.tuck === 'half' ? { style: it.tuck, y: waist, soft } : undefined,
+    front: it.tuck === 'front' || it.tuck === 'half' ? { style: hangs ? it.tuck : 'front', y: waist } : undefined,
     belted: it.k === 'dress' && Boolean(belt) && !bottom,
     ...(it.tuck === 'roll' && { rolledHem: Math.min(hem(it), waist + 13), hem: 'straight' }),
   };
@@ -95,11 +99,10 @@ export function arrange(items: Piece[], tucks: Tucks, empty?: Empty): Layers {
 
   const tops = nested((empty ? given : basics(given, extra.tie)).map((it) => worn(it, waist, extra)));
   const covered = tops.map((it, i) => {
-    const over = tops.slice(i + 1);
-    if (it.k === 'dress') return { ...it, covers: coversOf(over) };
-    return { ...it, underHalf: isTucked(it) && over.some((layer) => layer.tuck === 'half') };
+    if (it.k === 'dress') return { ...it, covers: coversOf(tops.slice(i + 1), waist) };
+    return { ...it, covered: isTucked(it) && i < tops.length - 1 };
   });
-  const skirt = bottom?.k === 'skirt' ? { ...bottom, covers: coversOf(tops) } : undefined;
+  const skirt = bottom?.k === 'skirt' ? { ...bottom, covers: coversOf(tops, waist) } : undefined;
   const bareLegs = Boolean(skirt) || (Boolean(dress) && !bottom);
   return {
     ...extra,
