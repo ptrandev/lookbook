@@ -1,0 +1,52 @@
+#!/usr/bin/env bash
+# Run the checks that CI runs, except the container build. Prints the output of the checks that fail.
+set -uo pipefail
+cd "$(dirname "$0")/.." || exit 1
+
+logs=$(mktemp -d)
+trap 'rm -rf "$logs"' EXIT
+failed=0
+
+run() {
+    local start=$SECONDS
+    if bash -c "set -e; $2" >"$logs/$1" 2>&1; then
+        printf 'ok      %-12s %3ss\n' "$1" $((SECONDS - start))
+    else
+        printf 'FAILED  %-12s %3ss\n' "$1" $((SECONDS - start))
+        touch "$logs/$1.failed"
+    fi
+}
+
+uv sync --quiet || exit 1
+
+# The tests read the built page, so build it first.
+if [ -d web/node_modules ]; then
+    run build 'cd web && npm run types && npm run build'
+fi
+
+run ruff 'uv run ruff check && uv run ruff format --check' &
+run mypy 'uv run mypy' &
+run pytest 'uv run pytest -q -n auto --cov' &
+run style 'uv run python scripts/check_style.py' &
+run private-data 'uv run python scripts/check_public.py' &
+if [ -d web/node_modules ]; then
+    run eslint 'cd web && npm run format:check && npm run lint' &
+    run typescript 'cd web && npm run typecheck' &
+    if command -v fallow >/dev/null; then
+        run vitest+fallow 'cd web && npm run coverage && fallow' &
+    else
+        echo 'skipped fallow: install it from https://github.com/fallow-rs/fallow'
+        run vitest 'cd web && npm run coverage' &
+    fi
+else
+    echo "skipped the page checks: run 'npm ci' in web/ first"
+fi
+wait
+
+for marker in "$logs"/*.failed; do
+    [ -e "$marker" ] || continue
+    failed=1
+    printf '\n%s\n' "$(basename "${marker%.failed}") failed:"
+    cat "${marker%.failed}"
+done
+exit $failed

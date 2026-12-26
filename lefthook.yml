@@ -1,0 +1,32 @@
+# Install the hooks with `uv run lefthook install`. The page checks are skipped until you run `npm ci` in web/.
+pre-commit:
+  parallel: true
+  commands:
+    private-data:
+      run: uv run python scripts/check_public.py --staged
+    style:
+      run: uv run python scripts/check_style.py
+    ruff:
+      glob: "*.py"
+      run: uv run ruff check --force-exclude {staged_files} && uv run ruff format --check --force-exclude {staged_files}
+    mypy:
+      glob: ["src/**/*.py", "scripts/*.py"]
+      run: uv run mypy
+    eslint:
+      root: web/
+      glob: "*.{js,ts,tsx}"
+      skip:
+        - run: test ! -d web/node_modules
+      run: npx eslint --max-warnings 0 --no-warn-ignored {staged_files}
+    prettier:
+      root: web/
+      glob: "*.{js,ts,tsx,css,html,json}"
+      skip:
+        - run: test ! -d web/node_modules
+      run: npx prettier --check --ignore-unknown {staged_files}
+    typescript:
+      root: web/
+      glob: "*.{ts,tsx}"
+      skip:
+        - run: test ! -d web/node_modules
+      run: npm run --silent typecheck

@@ -1,0 +1,98 @@
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  height: var(--head);
+  background: var(--white);
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  gap: var(--gap);
+  padding: 0 var(--gap);
+}
+.views {
+  display: flex;
+  gap: 22px;
+}
+.search {
+  margin-left: auto;
+  width: min(280px, 30vw);
+}
+.unsaved {
+  color: var(--soft);
+}
+.only-small {
+  display: none;
+}
+/* Error bar for a lost connection or an expired login. */
+.notice {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 6;
+  background: var(--ink);
+  color: var(--white);
+  padding: 8px var(--gap);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 22px;
+}
+.notice :is(a, button) {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+.notice :focus-visible {
+  outline-color: var(--white);
+}
+@media (max-width: 1080px) {
+  .header {
+    height: auto;
+    flex-wrap: wrap;
+    gap: 0 20px;
+    padding-top: 8px;
+  }
+  .search {
+    width: 100%;
+    margin: 0 0 10px;
+    order: 3;
+  }
+  .log-out {
+    margin-left: auto;
+  }
+  .only-small {
+    display: inline-flex;
+  }
+}
+@media (max-width: 700px) {
+  .views {
+    order: 2;
+    width: 100%;
+    gap: 8px;
+    justify-content: space-between;
+  }
+  /* There's no room for the other counts. */
+  .views .n {
+    display: none;
+  }
+  .views .only-small .n {
+    display: inline;
+  }
+  .views .unsaved {
+    display: block;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--ink);
+    font-size: 0;
+  }
+}
+@media (max-width: 380px) {
+  .views .only-small .n {
+    display: none;
+  }
+}

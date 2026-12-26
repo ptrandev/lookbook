@@ -1,0 +1,19 @@
+.login {
+  max-width: 360px;
+  margin: 0 auto;
+  padding: min(22vh, 180px) 24px 60px;
+}
+.login h1 {
+  margin-bottom: 34px;
+}
+.login label {
+  display: block;
+}
+.login .solid {
+  width: 100%;
+  margin-top: 20px;
+  text-align: center;
+}
+.login .message {
+  margin-top: 14px;
+}

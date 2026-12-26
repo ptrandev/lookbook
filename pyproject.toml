@@ -1,0 +1,66 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "lookbook-closet"
+version = "0.1.0"
+description = "A private closet your AI agent keeps up to date, with a browser page where you can try on outfits."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "ptrandev" }]
+requires-python = ">=3.11,<3.15" # onnxruntime, which the photos extra needs, has no build for 3.15
+dependencies = ["fastapi>=0.132", "mini-racer>=0.12", "pillow>=10.1", "resvg-py>=0.2", "uvicorn>=0.40"]
+
+[project.optional-dependencies]
+photos = ["rembg[cpu]>=2.0.60", "numpy", "scipy"]
+
+[project.scripts]
+lookbook = "lookbook.cli:main"
+
+[project.urls]
+Repository = "https://github.com/ptrandev/lookbook"
+
+[dependency-groups]
+dev = ["lefthook>=2.3", "mypy>=1.18", "numpy", "pytest>=8", "pytest-cov>=7", "pytest-xdist", "ruff>=0.14", "scipy"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/lookbook"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["scripts"]
+
+[tool.coverage.run]
+source = ["lookbook"]
+branch = true
+patch = ["subprocess"]
+
+[tool.coverage.report]
+fail_under = 85
+skip_covered = true
+show_missing = true
+exclude_also = ["if TYPE_CHECKING:", "@overload"]
+
+[tool.mypy]
+strict = true
+files = ["src/lookbook", "scripts"]
+python_version = "3.11"
+
+# Untyped, and rembg is in the `photos` extra only.
+[[tool.mypy.overrides]]
+module = ["rembg", "scipy"]
+ignore_missing_imports = true
+
+[tool.ruff]
+line-length = 120
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM", "C4", "RUF", "PTH", "PT", "S", "C90"]
+
+[tool.ruff.lint.mccabe]
+max-complexity = 15
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S101", "S105", "S106", "S603", "S607"]  # tests use assert, demo passwords, and Git with fixed arguments

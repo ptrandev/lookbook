@@ -1,0 +1,42 @@
+{
+  // This file is JSONC: fallow reads these comments, but other JSON tools can refuse them. Run fallow from this folder.
+  "$schema": "https://raw.githubusercontent.com/fallow-rs/fallow/main/schema.json",
+
+  // Python runs these two as bundles of their own. See vite.bundles.config.ts.
+  "entry": ["src/draw/index.ts", "src/lib/settle.ts"],
+
+  // Generated from the models of the server.
+  "ignorePatterns": ["src/lib/api-types.ts"],
+
+  // Report every pair, not only code that stands in many places.
+  "duplicates": { "minOccurrences": 2 },
+
+  // The limits for a function are the usual ones of fallow: cyclomatic 20, cognitive 15, CRAP 30, 60 lines.
+  // Do not raise one to clear a finding. Split the function.
+  // The CRAP score needs the coverage of the tests, so run `npm run coverage` first.
+  // A test file is a list of cases, so its length says nothing. The other checks still read it.
+  "health": {
+    "coverage": "coverage/coverage-final.json",
+    "ignore": ["**/*.test.ts", "**/*.test.tsx", "src/test-utils.tsx"]
+  },
+
+  // Fallow only warns about these. Here they fail too, so nothing stays advice.
+  "rules": {
+    "unused-dev-dependencies": "error",
+    "unused-optional-dependencies": "error",
+    "unused-component-props": "error",
+    "unrendered-components": "error",
+    "css-token-drift": "error",
+    "css-duplicate-block": "error",
+    "css-selector-complexity": "error",
+    "css-dead-surface": "error",
+    "css-broken-reference": "error",
+    "type-only-dependencies": "error",
+    "test-only-dependencies": "error",
+    "dev-dependencies-in-production": "error",
+    "re-export-cycle": "error",
+    "stale-suppressions": "error",
+    "require-suppression-reason": "error",
+    "misplaced-directive": "error"
+  }
+}

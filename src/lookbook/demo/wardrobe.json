@@ -1,0 +1,1434 @@
+{
+  "trousers": [
+    {
+      "id": "chino-navy-pleated",
+      "brand": "Demo",
+      "item": "pleated chinos",
+      "color": "navy",
+      "fabric": "cotton twill",
+      "warmth": 3,
+      "waterproof": false,
+      "windproof": false,
+      "breathable": true,
+      "formality": 2,
+      "easy_off": true,
+      "size": "32",
+      "size_confidence": "high",
+      "look": {
+        "weight": "mid",
+        "cut": "relaxed",
+        "drape": "structured",
+        "texture": "matte",
+        "rise": "high",
+        "seat_thigh": "relaxed",
+        "leg_shape": "wide",
+        "leg_opening": "wide",
+        "length_break": "slight break",
+        "waistband": "belt loops",
+        "pleats": "single"
+      },
+      "on_me": {
+        "fit": "relaxed"
+      },
+      "measurements": {
+        "front_rise": 12.5,
+        "inseam": 29.5,
+        "leg_opening_flat": 9,
+        "type": "garment",
+        "source": "tape measure, laid flat"
+      },
+      "draw": {
+        "k": "chino",
+        "col": "#2b3547",
+        "crease": 1,
+        "pleat": 1
+      }
+    },
+    {
+      "id": "jeans-mid-blue-straight",
+      "brand": "Demo",
+      "item": "straight jeans",
+      "color": "mid blue",
+      "fabric": "cotton denim",
+      "warmth": 3,
+      "waterproof": false,
+      "windproof": false,
+      "breathable": true,
+      "formality": 1,
+      "easy_off": true,
+      "size": "32",
+      "size_confidence": "high",
+      "look": {
+        "weight": "mid",
+        "cut": "regular",
+        "drape": "structured",
+        "texture": "textured",
+        "rise": "mid",
+        "seat_thigh": "regular",
+        "leg_shape": "straight",
+        "leg_opening": "medium",
+        "length_break": "no break",
+        "waistband": "belt loops",
+        "pleats": "none"
+      },
+      "on_me": {
+        "fit": "regular"
+      },
+      "measurements": {
+        "front_rise": 11,
+        "inseam": 30,
+        "leg_opening_flat": 7.75,
+        "type": "garment",
+        "source": "tape measure, laid flat"
+      },
+      "draw": {
+        "k": "jeans",
+        "col": "#4a6785",
+        "pat": "denim"
+      }
+    },
+    {
+      "id": "fatigue-olive",
+      "brand": "Demo",
+      "item": "fatigue trousers",
+      "color": "olive",
+      "fabric": "cotton sateen",
+      "warmth": 3,
+      "waterproof": false,
+      "windproof": false,
+      "breathable": true,
+      "formality": 1,
+      "easy_off": true,
+      "size": "32",
+      "size_confidence": "high",
+      "look": {
+        "weight": "mid",
+        "cut": "relaxed",
+        "drape": "crisp",
+        "texture": "matte",
+        "rise": "high",
+        "seat_thigh": "relaxed",
+        "leg_shape": "straight",
+        "leg_opening": "medium",
+        "length_break": "no break",
+        "waistband": "belt loops",
+        "pleats": "none"
+      },
+      "on_me": {
+        "fit": "relaxed"
+      },
+      "measurements": {
+        "front_rise": 12,
+        "inseam": 29,
+        "leg_opening_flat": 8.5,
+        "type": "garment",
+        "source": "tape measure, laid flat"
+      },
+      "draw": {
+        "k": "fatigue",
+        "col": "#5c5e43"
+      }
+    },
+    {
+      "id": "trousers-charcoal-wool",
+      "brand": "Demo",
+      "item": "tailored wool trousers",
+      "color": "charcoal",
+      "fabric": "wool flannel",
+      "warmth": 4,
+      "waterproof": false,
+      "windproof": false,
+      "breathable": true,
+      "formality": 3,
+      "easy_off": true,
+      "size": "32",
+      "size_confidence": "high",
+      "look": {
+        "weight": "mid",
+        "cut": "regular",
+        "drape": "structured",
+        "texture": "brushed",
+        "rise": "high",
+        "seat_thigh": "regular",
+        "leg_shape": "tapered",
+        "leg_opening": "medium",
+        "length_break": "slight break",
+        "waistband": "side adjusters",
+        "pleats": "single"
+      },
+      "on_me": {
+        "fit": "regular"
+      },
+      "measurements": {
+        "front_rise": 12,
+        "inseam": 30,
+        "leg_opening_flat": 7.5,
+        "type": "garment",
+        "source": "tape measure, laid flat"
+      },
+      "draw": {
+        "k": "chino",
+        "col": "#3a3b40",
+        "pat": "heather",
+        "crease": 1,
+        "adjust": 1
+      }
+    }
+  ],
+  "skirts": [
+    {
+      "id": "skirt-charcoal-pleated",
+      "brand": "Demo",
+      "item": "pleated midi skirt",
+      "color": "charcoal",
+      "fabric": "wool blend",
+      "warmth": 3,
+      "waterproof": false,
+      "windproof": false,
+      "breathable": true,
+      "formality": 2,
+      "easy_off": true,
+      "size": "M",
+      "size_confidence": "high",
+      "look": {
+        "weight": "mid",
+        "cut": "regular",
+        "drape": "fluid",
+        "texture": "matte",
+        "rise": "high",
+        "shape": "pleated",
+        "length": "midi"
+      },
+      "on_me": {
+        "fit": "regular"
+      },
+      "measurements": {
+        "length": 29,
+        "type": "garment",
+        "source": "tape measure, laid flat"
+      },
+      "draw": {
+        "k": "skirt",
+        "col": "#404147"
+      }
+    },
+    {
+      "id": "skirt-camel-a-line",
+      "brand": "Demo",
+      "item": "a-line mini skirt",
+      "color": "camel",
+      "fabric": "cotton corduroy",
+      "warmth": 2,
+      "waterproof": false,
+      "windproof": false,
+      "breathable": true,
+      "formality": 1,
+      "easy_off": true,
+      "size": "M",
+      "size_confidence": "high",
+      "look": {
+        "weight": "mid",
+        "cut": "regular",
+        "drape": "structured",
+        "texture": "ribbed",
+        "rise": "high",
+        "shape": "a-line",
+        "length": "mini"
+      },
+      "on_me": {
+        "fit": "regular"
+      },
+      "measurements": {
+        "length": 17,
+        "type": "garment",
+        "source": "tape measure, laid flat"
+      },
+      "draw": {
+        "k": "skirt",
+        "col": "#b08a5e",
+        "pat": "rib"
+      }
+    },
+    {
+      "id": "skirt-navy-pencil",
+      "brand": "Demo",
+      "item": "pencil skirt",
+      "color": "navy",
+      "fabric": "wool crepe",
+      "warmth": 2,
+      "waterproof": false,
+      "windproof": false,
+      "breathable": true,
+      "formality": 3,
+      "easy_off": true,
+      "size": "M",
+      "size_confidence": "high",
+      "look": {
+        "weight": "mid",
+        "cut": "regular",
+        "drape": "structured",
+        "texture": "smooth",
+        "rise": "high",
+        "shape": "pencil",
+        "length": "knee"
+      },
+      "on_me": {
+        "fit": "regular"
+      },
+      "measurements": {
+        "length": 23,
+        "type": "garment",
+        "source": "tape measure, laid flat"
+      },
+      "draw": {
+        "k": "skirt",
+        "col": "#253149",
+        "pat": "crepe"
+      }
+    }
+  ],
+  "dresses": [
+    {
+      "id": "dress-rust-wrap",
+      "brand": "Demo",
+      "item": "wrap midi dress",
+      "color": "rust",
+      "fabric": "viscose crepe",
+      "warmth": 2,
+      "waterproof": false,
+      "windproof": false,
+      "breathable": true,
+      "formality": 2,
+      "easy_off": false,
+      "size": "M",
+      "size_confidence": "high",
+      "look": {
+        "weight": "light",
+        "cut": "regular",
+        "drape": "fluid",
+        "texture": "matte",
+        "shape": "wrap",
+        "length": "midi",
+        "sleeve": "long fitted",
+        "neckline_collar": "v"
+      },
+      "on_me": {
+        "fit": "regular"
+      },
+      "measurements": {
+        "body_length": 45,
+        "type": "garment",
+        "source": "tape measure, laid flat"
+      },
+      "draw": {
+        "k": "dress",
+        "col": "#9a5138",
+        "pat": "crepe"
+      }
+    },
+    {
+      "id": "dress-navy-fitted",
+      "brand": "Demo",
+      "item": "short-sleeve fitted dress",
+      "color": "navy",
+      "fabric": "cotton jersey",
+      "warmth": 2,
+      "waterproof": false,
+      "windproof": false,
+      "breathable": true,
+      "formality": 2,
+      "easy_off": false,
+      "size": "M",
+      "size_confidence": "high",
+      "look": {
+        "weight": "mid",
+        "cut": "slim",
+        "drape": "soft",
+        "texture": "smooth",
+        "shape": "fitted",
+        "length": "knee",
+        "sleeve": "short",
+        "neckline_collar": "crew"
+      },
+      "on_me": {
+        "fit": "slim"
+      },
+      "measurements": {
+        "body_length": 38,
+        "type": "garment",
+        "source": "tape measure, laid flat"
+      },
+      "draw": {
+        "k": "dress",
+        "col": "#2c3852"
+      }
+    },
+    {
+      "id": "dress-oatmeal-shirt",
+      "brand": "Demo",
+      "item": "shirt dress",
+      "color": "oatmeal",
+      "fabric": "linen",
+      "warmth": 2,
+      "waterproof": false,
+      "windproof": false,
+      "breathable": true,
+      "formality": 2,
+      "easy_off": true,
+      "size": "M",
+      "size_confidence": "high",
+      "look": {
+        "weight": "light",
+        "cut": "relaxed",
+        "drape": "soft",
+        "texture": "slubby",
+        "shape": "a-line",
+        "length": "midi",
+        "sleeve": "long roomy",
+        "neckline_collar": "point"
+      },
+      "on_me": {
+        "fit": "relaxed"
+      },
+      "measurements": {
+        "body_length": 44,
+        "type": "garment",
+        "source": "tape measure, laid flat"
+      },
+      "draw": {
+        "k": "dress",
+        "col": "#cbbda3",
+        "pat": "linen",
+        "btn": "#6b5138"
+      }
+    }
+  ],
+  "shirts": [
+    {
+      "id": "shirt-white-oxford",
+      "brand": "Demo",
+      "item": "oxford button-down shirt",
+      "color": "white",
+      "fabric": "cotton oxford",
+      "warmth": 2,
+      "waterproof": false,
+      "windproof": false,
+      "breathable": true,
+      "formality": 2,
+      "easy_off": true,
+      "size": "M",
+      "size_confidence": "high",
+      "look": {
+        "weight": "mid",
+        "cut": "regular",
+        "drape": "crisp",
+        "texture": "textured",
+        "body_length": "hip",
+        "shoulder": "set-in",
+        "sleeve": "long fitted",
+        "neckline_collar": "button-down",
+        "hem": "curved",
+        "tuck": "either"
+      },
+      "on_me": {
+        "fit": "regular"
+      },
+      "measurements": {
+        "body_length": 29,
+        "chest_flat": 21,
+        "type": "garment",
+        "source": "tape measure, laid flat"
+      },
+      "draw": {
+        "k": "shirt",
+        "col": "#f4f2ec",
+        "pat": "oxford",
+        "pocket": 1
+      }
+    },
+    {
+      "id": "shirt-blue-dress",
+      "brand": "Demo",
+      "item": "dress shirt",
+      "color": "pale blue",
+      "fabric": "cotton poplin",
+      "warmth": 2,
+      "waterproof": false,
+      "windproof": false,
+      "breathable": true,
+      "formality": 3,
+      "easy_off": true,
+      "size": "M",
+      "size_confidence": "high",
+      "look": {
+        "weight": "light",
+        "cut": "slim",
+        "drape": "crisp",
+        "texture": "smooth",
+        "body_length": "long",
+        "shoulder": "set-in",
+        "sleeve": "long fitted",
+        "neckline_collar": "point",
+        "hem": "curved",
+        "tuck": "tuck-only"
+      },
+      "on_me": {
+        "fit": "slim"
+      },
+      "measurements": {
+        "body_length": 30.5,
+        "chest_flat": 20,
+        "type": "garment",
+        "source": "tape measure, laid flat"
+      },
+      "draw": {
+        "k": "shirt",
+        "col": "#c3d3e4"
+      }
+    },
+    {
+      "id": "shirt-sage-camp",
+      "brand": "Demo",
+      "item": "camp-collar shirt",
+      "color": "sage",
+      "fabric": "linen and cotton",
+      "warmth": 1,
+      "waterproof": false,
+      "windproof": false,
+      "breathable": true,
+      "formality": 1,
+      "easy_off": true,
+      "size": "M",
+      "size_confidence": "high",
+      "look": {
+        "weight": "very light",
+        "cut": "boxy",
+        "drape": "fluid",
+        "texture": "slubby",
+        "body_length": "waist",
+        "shoulder": "dropped",
+        "sleeve": "short",
+        "neckline_collar": "camp",
+        "hem": "straight",
+        "tuck": "untucked-only"
+      },
+      "on_me": {
+        "fit": "boxy"
+      },
+      "measurements": {
+        "body_length": 27,
+        "chest_flat": 23,
+        "type": "garment",
+        "source": "tape measure, laid flat"
+      },
+      "draw": {
+        "k": "shirt",
+        "col": "#8e9a83",
+        "pat": "linen"
+      }
+    }
+  ],
+  "tshirts": [
+    {
+      "id": "tee-white-crew",
+      "brand": "Demo",
+      "item": "crew-neck T-shirt",
+      "color": "white",
+      "fabric": "cotton jersey",
+      "warmth": 1,
+      "waterproof": false,
+      "windproof": false,
+      "breathable": true,
+      "formality": 1,
+      "easy_off": false,
+      "size": "M",
+      "size_confidence": "high",
+      "look": {
+        "weight": "light",
+        "cut": "regular",
+        "drape": "soft",
+        "texture": "smooth",
+        "body_length": "hip",
+        "shoulder": "set-in",
+        "sleeve": "short",
+        "neckline_collar": "crew",
+        "hem": "straight",
+        "tuck": "either"
+      },
+      "on_me": {
+        "fit": "regular"
+      },
+      "measurements": {
+        "body_length": 27,
+        "chest_flat": 20,
+        "type": "garment",
+        "source": "tape measure, laid flat"
+      },
+      "draw": {
+        "k": "tee",
+        "col": "#f7f5f0"
+      }
+    },
+    {
+      "id": "tee-navy-sun",
+      "brand": "Demo",
+      "item": "T-shirt with a small sun",
+      "color": "navy",
+      "fabric": "cotton jersey",
+      "warmth": 1,
+      "waterproof": false,
+      "windproof": false,
+      "breathable": true,
+      "formality": 1,
+      "easy_off": false,
+      "size": "M",
+      "size_confidence": "high",
+      "look": {
+        "weight": "mid",
+        "cut": "regular",
+        "drape": "soft",
+        "texture": "matte",
+        "body_length": "hip",
+        "shoulder": "set-in",
+        "sleeve": "short",
+        "neckline_collar": "crew",
+        "hem": "straight",
+        "tuck": "either"
+      },
+      "on_me": {
+        "fit": "regular"
+      },
+      "measurements": {
+        "body_length": 27,
+        "chest_flat": 20.5,
+        "type": "garment",
+        "source": "tape measure, laid flat"
+      },
+      "draw": {
+        "k": "tee",
+        "col": "#2d3a55",
+        "mark": "sun"
+      }
+    },
+    {
+      "id": "tee-charcoal-long-sleeve",
+      "brand": "Demo",
+      "item": "long-sleeve pocket T-shirt",
+      "color": "charcoal",
+      "fabric": "cotton slub jersey",
+      "warmth": 2,
+      "waterproof": false,
+      "windproof": false,
+      "breathable": true,
+      "formality": 1,
+      "easy_off": false,
+      "size": "M",
+      "size_confidence": "high",
+      "look": {
+        "weight": "mid",
+        "cut": "relaxed",
+        "drape": "soft",
+        "texture": "slubby",
+        "body_length": "hip",
+        "shoulder": "dropped",
+        "sleeve": "long roomy",
+        "neckline_collar": "crew",
+        "hem": "straight",
+        "tuck": "either"
+      },
+      "on_me": {
+        "fit": "relaxed"
+      },
+      "measurements": {
+        "body_length": 27.5,
+        "chest_flat": 22,
+        "type": "garment",
+        "source": "tape measure, laid flat"
+      },
+      "draw": {
+        "k": "tee",
+        "col": "#46474c",
+        "pat": "heather",
+        "pocket": 1
+      }
+    }
+  ],
+  "polos": [
+    {
+      "id": "polo-slate-pique",
+      "brand": "Demo",
+      "item": "piqué polo shirt",
+      "color": "slate blue",
+      "fabric": "cotton piqué",
+      "warmth": 1,
+      "waterproof": false,
+      "windproof": false,
+      "breathable": true,
+      "formality": 2,
+      "easy_off": false,
+      "size": "M",
+      "size_confidence": "high",
+      "look": {
+        "weight": "light",
+        "cut": "regular",
+        "drape": "soft",
+        "texture": "piqué",
+        "body_length": "hip",
+        "shoulder": "set-in",
+        "sleeve": "short",
+        "neckline_collar": "polo",
+        "hem": "split",
+        "tuck": "either"
+      },
+      "on_me": {
+        "fit": "regular"
+      },
+      "measurements": {
+        "body_length": 27,
+        "chest_flat": 20,
+        "type": "garment",
+        "source": "tape measure, laid flat"
+      },
+      "draw": {
+        "k": "polo",
+        "col": "#566a80",
+        "pat": "pique"
+      }
+    }
+  ],
+  "underlayers": [
+    {
+      "id": "tank-white-ribbed",
+      "brand": "Demo",
+      "item": "ribbed tank top",
+      "color": "white",
+      "fabric": "cotton rib",
+      "warmth": 1,
+      "waterproof": false,
+      "windproof": false,
+      "breathable": true,
+      "formality": 1,
+      "easy_off": false,
+      "size": "M",
+      "size_confidence": "high",
+      "look": {
+        "weight": "very light",
+        "cut": "slim",
+        "drape": "soft",
+        "texture": "ribbed",
+        "body_length": "hip",
+        "shoulder": "set-in",
+        "sleeve": "sleeveless",
+        "neckline_collar": "scoop",
+        "hem": "straight"
+      },
+      "on_me": {
+        "fit": "slim"
+      },
+      "measurements": {
+        "body_length": 26,
+        "chest_flat": 15,
+        "type": "garment",
+        "source": "tape measure, laid flat"
+      },
+      "draw": {
+        "k": "tank",
+        "col": "#efece5",
+        "pat": "rib"
+      }
+    }
+  ],
+  "knitwear": [
+    {
+      "id": "sweater-oatmeal-crew",
+      "brand": "Demo",
+      "item": "crew-neck lambswool sweater",
+      "color": "oatmeal",
+      "fabric": "lambswool",
+      "warmth": 4,
+      "waterproof": false,
+      "windproof": false,
+      "breathable": true,
+      "formality": 2,
+      "easy_off": false,
+      "size": "M",
+      "size_confidence": "high",
+      "look": {
+        "weight": "mid",
+        "cut": "regular",
+        "drape": "soft",
+        "texture": "matte",
+        "body_length": "hip",
+        "shoulder": "set-in",
+        "sleeve": "long fitted",
+        "neckline_collar": "crew",
+        "hem": "ribbed",
+        "gauge": "mid",
+        "tuck": "either"
+      },
+      "on_me": {
+        "fit": "regular"
+      },
+      "measurements": {
+        "body_length": 26,
+        "chest_flat": 21,
+        "type": "garment",
+        "source": "tape measure, laid flat"
+      },
+      "draw": {
+        "k": "sweater",
+        "col": "#c6b69a",
+        "pat": "knit"
+      }
+    },
+    {
+      "id": "sweater-forest-v-neck",
+      "brand": "Demo",
+      "item": "v-neck merino sweater",
+      "color": "forest green",
+      "fabric": "merino wool",
+      "warmth": 3,
+      "waterproof": false,
+      "windproof": false,
+      "breathable": true,
+      "formality": 2,
+      "easy_off": false,
+      "size": "M",
+      "size_confidence": "high",
+      "look": {
+        "weight": "light",
+        "cut": "slim",
+        "drape": "soft",
+        "texture": "smooth",
+        "body_length": "hip",
+        "shoulder": "set-in",
+        "sleeve": "long fitted",
+        "neckline_collar": "v",
+        "hem": "ribbed",
+        "gauge": "fine",
+        "tuck": "either"
+      },
+      "on_me": {
+        "fit": "slim"
+      },
+      "measurements": {
+        "body_length": 26,
+        "chest_flat": 20,
+        "type": "garment",
+        "source": "tape measure, laid flat"
+      },
+      "draw": {
+        "k": "sweater",
+        "col": "#3c4f41"
+      }
+    },
+    {
+      "id": "cardigan-camel",
+      "brand": "Demo",
+      "item": "lambswool cardigan",
+      "color": "camel",
+      "fabric": "lambswool",
+      "warmth": 3,
+      "waterproof": false,
+      "windproof": false,
+      "breathable": true,
+      "formality": 2,
+      "easy_off": true,
+      "size": "M",
+      "size_confidence": "high",
+      "look": {
+        "weight": "mid",
+        "cut": "relaxed",
+        "drape": "soft",
+        "texture": "brushed",
+        "body_length": "hip",
+        "shoulder": "set-in",
+        "sleeve": "long roomy",
+        "neckline_collar": "v",
+        "hem": "ribbed",
+        "gauge": "mid",
+        "tuck": "either"
+      },
+      "on_me": {
+        "fit": "relaxed"
+      },
+      "measurements": {
+        "body_length": 27,
+        "chest_flat": 22,
+        "type": "garment",
+        "source": "tape measure, laid flat"
+      },
+      "draw": {
+        "k": "cardigan",
+        "col": "#b39166",
+        "btn": "#4a3524",
+        "pocket": 1
+      }
+    },
+    {
+      "id": "cardigan-navy-ribbed",
+      "brand": "Demo",
+      "item": "ribbed cardigan",
+      "color": "navy",
+      "fabric": "cotton",
+      "warmth": 2,
+      "waterproof": false,
+      "windproof": false,
+      "breathable": true,
+      "formality": 2,
+      "easy_off": true,
+      "size": "M",
+      "size_confidence": "high",
+      "look": {
+        "weight": "mid",
+        "cut": "regular",
+        "drape": "soft",
+        "texture": "ribbed",
+        "body_length": "hip",
+        "shoulder": "set-in",
+        "sleeve": "long fitted",
+        "neckline_collar": "v",
+        "hem": "ribbed",
+        "gauge": "mid",
+        "tuck": "either"
+      },
+      "on_me": {
+        "fit": "regular"
+      },
+      "measurements": {
+        "body_length": 26,
+        "chest_flat": 21,
+        "type": "garment",
+        "source": "tape measure, laid flat"
+      },
+      "draw": {
+        "k": "cardigan",
+        "col": "#29334a",
+        "pat": "rib",
+        "btn": "#c9b48f"
+      }
+    }
+  ],
+  "fleece": [
+    {
+      "id": "fleece-stone-crew",
+      "brand": "Demo",
+      "item": "fleece sweatshirt",
+      "color": "stone",
+      "fabric": "recycled polyester fleece",
+      "warmth": 3,
+      "waterproof": false,
+      "windproof": false,
+      "breathable": false,
+      "formality": 1,
+      "easy_off": false,
+      "size": "M",
+      "size_confidence": "high",
+      "look": {
+        "weight": "mid",
+        "cut": "boxy",
+        "drape": "soft",
+        "texture": "brushed",
+        "body_length": "waist",
+        "shoulder": "raglan",
+        "sleeve": "long roomy",
+        "neckline_collar": "crew",
+        "hem": "ribbed"
+      },
+      "on_me": {
+        "fit": "boxy"
+      },
+      "measurements": {
+        "body_length": 26,
+        "chest_flat": 23,
+        "type": "garment",
+        "source": "tape measure, laid flat"
+      },
+      "draw": {
+        "k": "sweater",
+        "col": "#a79f91",
+        "pat": "heather"
+      }
+    }
+  ],
+  "outerwear": [
+    {
+      "id": "jacket-brown-zip",
+      "brand": "Demo",
+      "item": "zip jacket",
+      "color": "dark brown",
+      "fabric": "waxed cotton",
+      "warmth": 3,
+      "waterproof": false,
+      "windproof": true,
+      "breathable": false,
+      "formality": 2,
+      "easy_off": true,
+      "size": "M",
+      "size_confidence": "high",
+      "look": {
+        "weight": "mid",
+        "cut": "regular",
+        "drape": "structured",
+        "texture": "matte",
+        "length": "hip",
+        "bulk": "thin",
+        "closure": "zip",
+        "collar_hood": "fold-down",
+        "shoulder": "set-in",
+        "layering_room": "fits a sweater"
+      },
+      "on_me": {
+        "fit": "regular"
+      },
+      "measurements": {
+        "body_length": 27,
+        "chest_flat": 23,
+        "type": "garment",
+        "source": "tape measure, laid flat"
+      },
+      "draw": {
+        "k": "jacket",
+        "col": "#584536",
+        "zip": "#b9a27a"
+      }
+    },
+    {
+      "id": "bomber-olive",
+      "brand": "Demo",
+      "item": "bomber jacket",
+      "color": "olive",
+      "fabric": "nylon",
+      "warmth": 3,
+      "waterproof": false,
+      "windproof": true,
+      "breathable": false,
+      "formality": 1,
+      "easy_off": true,
+      "size": "M",
+      "size_confidence": "high",
+      "look": {
+        "weight": "light",
+        "cut": "relaxed",
+        "drape": "crisp",
+        "texture": "smooth",
+        "length": "waist",
+        "bulk": "mid",
+        "closure": "zip",
+        "collar_hood": "stand",
+        "shoulder": "set-in",
+        "layering_room": "fits a sweater"
+      },
+      "on_me": {
+        "fit": "relaxed"
+      },
+      "measurements": {
+        "body_length": 25.5,
+        "chest_flat": 24,
+        "type": "garment",
+        "source": "tape measure, laid flat"
+      },
+      "draw": {
+        "k": "bomber",
+        "col": "#565a41",
+        "trim": "#46492f"
+      }
+    },
+    {
+      "id": "parka-charcoal-hood",
+      "brand": "Demo",
+      "item": "hooded parka",
+      "color": "charcoal",
+      "fabric": "cotton and nylon",
+      "warmth": 5,
+      "waterproof": true,
+      "windproof": true,
+      "breathable": false,
+      "formality": 1,
+      "easy_off": true,
+      "size": "M",
+      "size_confidence": "high",
+      "look": {
+        "weight": "heavy",
+        "cut": "relaxed",
+        "drape": "structured",
+        "texture": "matte",
+        "length": "mid-thigh",
+        "bulk": "puffy",
+        "closure": "mixed",
+        "collar_hood": "hood",
+        "shoulder": "set-in",
+        "layering_room": "fits a chunky knit"
+      },
+      "on_me": {
+        "fit": "relaxed"
+      },
+      "measurements": {
+        "body_length": 33,
+        "chest_flat": 25,
+        "type": "garment",
+        "source": "tape measure, laid flat"
+      },
+      "draw": {
+        "k": "parka",
+        "col": "#3b3e44",
+        "hood": 1
+      }
+    },
+    {
+      "id": "blazer-navy-hopsack",
+      "brand": "Demo",
+      "item": "unstructured blazer",
+      "color": "navy",
+      "fabric": "wool hopsack",
+      "warmth": 3,
+      "waterproof": false,
+      "windproof": false,
+      "breathable": true,
+      "formality": 3,
+      "easy_off": true,
+      "size": "M",
+      "size_confidence": "high",
+      "look": {
+        "weight": "mid",
+        "cut": "regular",
+        "drape": "structured",
+        "texture": "textured",
+        "length": "hip",
+        "bulk": "thin",
+        "closure": "button",
+        "collar_hood": "fold-down",
+        "shoulder": "set-in",
+        "layering_room": "fits a sweater"
+      },
+      "on_me": {
+        "fit": "regular"
+      },
+      "measurements": {
+        "body_length": 29,
+        "chest_flat": 21,
+        "type": "garment",
+        "source": "tape measure, laid flat"
+      },
+      "draw": {
+        "k": "blazer",
+        "col": "#2a3650",
+        "pat": "heather"
+      }
+    }
+  ],
+  "footwear": [
+    {
+      "id": "sneakers-cream",
+      "brand": "Demo",
+      "item": "low sneakers",
+      "color": "cream",
+      "fabric": "leather and suede",
+      "warmth": 2,
+      "waterproof": false,
+      "windproof": false,
+      "breathable": true,
+      "formality": 1,
+      "easy_off": true,
+      "size": "9",
+      "size_confidence": "high",
+      "look": {
+        "weight": "light",
+        "cut": "regular",
+        "drape": "structured",
+        "texture": "smooth",
+        "profile": "medium",
+        "toe": "round",
+        "sole": "medium",
+        "shaft": "low",
+        "pairs_with_leg": "any"
+      },
+      "draw": {
+        "k": "runner",
+        "col": "#e4ded1",
+        "sole": "#eee9df",
+        "thick": 11,
+        "lace": "#cfc6b5"
+      }
+    },
+    {
+      "id": "derbies-brown",
+      "brand": "Demo",
+      "item": "derby shoes",
+      "color": "brown",
+      "fabric": "leather",
+      "warmth": 3,
+      "waterproof": false,
+      "windproof": false,
+      "breathable": false,
+      "formality": 3,
+      "easy_off": true,
+      "size": "9",
+      "size_confidence": "high",
+      "look": {
+        "weight": "mid",
+        "cut": "regular",
+        "drape": "structured",
+        "texture": "smooth",
+        "profile": "sleek",
+        "toe": "almond",
+        "sole": "thin",
+        "shaft": "low",
+        "pairs_with_leg": "any"
+      },
+      "draw": {
+        "k": "derby",
+        "col": "#6a472f",
+        "sole": "#3b2a1e"
+      }
+    },
+    {
+      "id": "chelsea-boots-black",
+      "brand": "Demo",
+      "item": "Chelsea boots",
+      "color": "black",
+      "fabric": "leather",
+      "warmth": 4,
+      "waterproof": true,
+      "windproof": false,
+      "breathable": false,
+      "formality": 2,
+      "easy_off": true,
+      "size": "9",
+      "size_confidence": "high",
+      "look": {
+        "weight": "mid",
+        "cut": "regular",
+        "drape": "structured",
+        "texture": "smooth",
+        "profile": "sleek",
+        "toe": "round",
+        "sole": "medium",
+        "shaft": "Chelsea",
+        "pairs_with_leg": "any"
+      },
+      "draw": {
+        "k": "chelsea",
+        "col": "#27262a",
+        "sole": "#1b1a1d"
+      }
+    }
+  ],
+  "hats": [
+    {
+      "id": "cap-navy",
+      "brand": "Demo",
+      "item": "cotton cap",
+      "color": "navy",
+      "fabric": "cotton twill",
+      "warmth": 1,
+      "waterproof": false,
+      "windproof": false,
+      "breathable": true,
+      "formality": 1,
+      "easy_off": true,
+      "look": {
+        "weight": "light",
+        "cut": "regular",
+        "drape": "soft",
+        "texture": "matte",
+        "crown": "mid",
+        "brim": "curved",
+        "structure": "unstructured"
+      },
+      "draw": {
+        "k": "cap",
+        "col": "#2b3650"
+      }
+    },
+    {
+      "id": "beanie-rust",
+      "brand": "Demo",
+      "item": "ribbed beanie",
+      "color": "rust",
+      "fabric": "merino wool",
+      "warmth": 4,
+      "waterproof": false,
+      "windproof": false,
+      "breathable": true,
+      "formality": 1,
+      "easy_off": true,
+      "look": {
+        "weight": "mid",
+        "cut": "regular",
+        "drape": "soft",
+        "texture": "ribbed",
+        "beanie_style": "cuffed",
+        "gauge": "mid"
+      },
+      "draw": {
+        "k": "beanie",
+        "col": "#94503a"
+      }
+    }
+  ],
+  "scarves": [
+    {
+      "id": "scarf-gray-wool",
+      "brand": "Demo",
+      "item": "brushed wool scarf",
+      "color": "light gray",
+      "fabric": "wool",
+      "warmth": 4,
+      "waterproof": false,
+      "windproof": true,
+      "breathable": true,
+      "formality": 2,
+      "easy_off": true,
+      "look": {
+        "weight": "mid",
+        "drape": "soft",
+        "texture": "brushed",
+        "knit_or_weave": "woven",
+        "size": "medium"
+      },
+      "draw": {
+        "k": "scarf",
+        "col": "#b4b1aa",
+        "pat": "heather",
+        "fringe": true
+      }
+    }
+  ],
+  "ties": [
+    {
+      "id": "tie-wine-knit",
+      "brand": "Demo",
+      "item": "knit tie",
+      "color": "wine",
+      "fabric": "silk",
+      "warmth": 0,
+      "waterproof": false,
+      "windproof": false,
+      "breathable": true,
+      "formality": 3,
+      "easy_off": true,
+      "look": {
+        "weight": "mid",
+        "drape": "structured",
+        "texture": "textured",
+        "knit_or_weave": "knit",
+        "width_mm": 65,
+        "end": "square"
+      },
+      "draw": {
+        "k": "tie",
+        "col": "#6b2f37",
+        "pat": "knit"
+      }
+    }
+  ],
+  "belts": [
+    {
+      "id": "belt-brown-leather",
+      "brand": "Demo",
+      "item": "leather belt",
+      "color": "dark brown",
+      "fabric": "leather",
+      "warmth": 0,
+      "waterproof": false,
+      "windproof": false,
+      "breathable": false,
+      "formality": 2,
+      "easy_off": true,
+      "size": "32",
+      "size_confidence": "high",
+      "look": {
+        "weight": "mid",
+        "drape": "structured",
+        "texture": "smooth",
+        "width_mm": 32,
+        "buckle_finish": "brushed brass",
+        "leather_finish": "smooth"
+      },
+      "draw": {
+        "k": "belt",
+        "col": "#4a3323",
+        "metal": "#b39355"
+      }
+    }
+  ],
+  "watches": [
+    {
+      "id": "watch-steel-cream",
+      "brand": "Demo",
+      "item": "steel watch with a leather strap",
+      "color": "cream dial",
+      "fabric": "steel and leather",
+      "warmth": 0,
+      "waterproof": true,
+      "windproof": false,
+      "breathable": true,
+      "formality": 2,
+      "easy_off": true,
+      "look": {
+        "weight": "light",
+        "profile": "sleek"
+      },
+      "measurements": {
+        "case_width_mm": 36,
+        "band_width_mm": 18,
+        "type": "garment",
+        "source": "tape measure, laid flat"
+      },
+      "draw": {
+        "k": "watch",
+        "dial": "#efeade",
+        "strap": "#5a3f2c",
+        "hands": "#2a2a2e"
+      }
+    }
+  ],
+  "eyewear": [
+    {
+      "id": "glasses-thin-steel",
+      "brand": "Demo",
+      "item": "thin metal glasses",
+      "color": "steel",
+      "fabric": "stainless steel",
+      "warmth": 0,
+      "waterproof": false,
+      "windproof": false,
+      "breathable": true,
+      "formality": 2,
+      "easy_off": true,
+      "look": {
+        "weight": "very light",
+        "profile": "thin wire",
+        "shape": "soft rectangle",
+        "rim": "full"
+      },
+      "draw": {
+        "k": "glasses"
+      }
+    },
+    {
+      "id": "glasses-tortoise",
+      "brand": "Demo",
+      "item": "round acetate glasses",
+      "color": "tortoiseshell",
+      "fabric": "acetate",
+      "warmth": 0,
+      "waterproof": false,
+      "windproof": false,
+      "breathable": true,
+      "formality": 1,
+      "easy_off": true,
+      "look": {
+        "weight": "light",
+        "profile": "medium",
+        "shape": "round",
+        "rim": "full"
+      },
+      "draw": {
+        "k": "glasses",
+        "col": "#6e4527"
+      }
+    }
+  ]
+}

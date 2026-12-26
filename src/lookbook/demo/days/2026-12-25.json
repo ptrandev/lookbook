@@ -1,0 +1,32 @@
+{
+  "Casual": {
+    "ids": [
+      "fleece-stone-crew",
+      "jeans-mid-blue-straight",
+      "sneakers-cream",
+      "parka-charcoal-hood",
+      "beanie-rust"
+    ]
+  },
+  "Smart": {
+    "ids": [
+      "shirt-white-oxford",
+      "cardigan-navy-ribbed",
+      "trousers-charcoal-wool",
+      "derbies-brown",
+      "jacket-brown-zip",
+      "scarf-gray-wool"
+    ],
+    "tucked": {
+      "shirt-white-oxford": "full"
+    }
+  },
+  "Dinner": {
+    "ids": [
+      "dress-navy-fitted",
+      "cardigan-camel",
+      "chelsea-boots-black",
+      "watch-steel-cream"
+    ]
+  }
+}

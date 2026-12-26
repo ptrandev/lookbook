@@ -1,0 +1,128 @@
+{
+  "outfits": [
+    {
+      "name": "Office",
+      "ids": [
+        "shirt-blue-dress",
+        "tie-wine-knit",
+        "blazer-navy-hopsack",
+        "trousers-charcoal-wool",
+        "belt-brown-leather",
+        "derbies-brown",
+        "watch-steel-cream",
+        "glasses-thin-steel"
+      ],
+      "tucked": {
+        "shirt-blue-dress": "full",
+        "blazer-navy-hopsack": "open"
+      },
+      "added": "2026-11-14"
+    },
+    {
+      "name": "Weekend",
+      "ids": [
+        "tee-white-crew",
+        "cardigan-camel",
+        "jeans-mid-blue-straight",
+        "sneakers-cream",
+        "glasses-thin-steel"
+      ],
+      "tucked": {
+        "tee-white-crew": "front",
+        "cardigan-camel": "open"
+      },
+      "added": "2026-11-20"
+    },
+    {
+      "name": "Dinner",
+      "ids": [
+        "dress-rust-wrap",
+        "chelsea-boots-black",
+        "watch-steel-cream",
+        "glasses-thin-steel"
+      ],
+      "tucked": {
+        "dress-rust-wrap": "out"
+      },
+      "added": "2026-11-28"
+    },
+    {
+      "name": "Gallery",
+      "ids": [
+        "sweater-oatmeal-crew",
+        "skirt-charcoal-pleated",
+        "chelsea-boots-black",
+        "glasses-thin-steel"
+      ],
+      "tucked": {
+        "sweater-oatmeal-crew": "full"
+      },
+      "added": "2026-12-02"
+    },
+    {
+      "name": "Cold walk",
+      "ids": [
+        "shirt-white-oxford",
+        "sweater-forest-v-neck",
+        "parka-charcoal-hood",
+        "scarf-gray-wool",
+        "beanie-rust",
+        "fatigue-olive",
+        "chelsea-boots-black",
+        "glasses-thin-steel"
+      ],
+      "tucked": {
+        "shirt-white-oxford": "full",
+        "sweater-forest-v-neck": "out",
+        "parka-charcoal-hood": "open"
+      },
+      "added": "2026-12-09"
+    },
+    {
+      "name": "Smart casual",
+      "ids": [
+        "shirt-white-oxford",
+        "chino-navy-pleated",
+        "belt-brown-leather",
+        "derbies-brown",
+        "watch-steel-cream",
+        "glasses-thin-steel"
+      ],
+      "tucked": {
+        "shirt-white-oxford": "full"
+      },
+      "added": "2026-12-12"
+    },
+    {
+      "name": "Errands",
+      "ids": [
+        "tee-navy-sun",
+        "bomber-olive",
+        "jeans-mid-blue-straight",
+        "cap-navy",
+        "sneakers-cream",
+        "glasses-thin-steel"
+      ],
+      "tucked": {
+        "tee-navy-sun": "roll",
+        "bomber-olive": "open"
+      },
+      "added": "2026-12-16"
+    },
+    {
+      "name": "Warm day",
+      "ids": [
+        "tee-white-crew",
+        "shirt-sage-camp",
+        "chino-navy-pleated",
+        "sneakers-cream",
+        "glasses-thin-steel"
+      ],
+      "tucked": {
+        "tee-white-crew": "full",
+        "shirt-sage-camp": "open"
+      },
+      "added": "2026-12-20"
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "items": [
+    {
+      "id": "tee-gray-heather-old",
+      "brand": "Demo",
+      "item": "crew-neck T-shirt",
+      "color": "gray",
+      "fabric": "cotton and polyester",
+      "warmth": 1,
+      "waterproof": false,
+      "windproof": false,
+      "breathable": true,
+      "formality": 1,
+      "easy_off": false,
+      "size": "M",
+      "size_confidence": "high",
+      "look": {
+        "weight": "light",
+        "cut": "slim",
+        "drape": "soft",
+        "texture": "matte",
+        "body_length": "hip",
+        "shoulder": "set-in",
+        "sleeve": "short",
+        "neckline_collar": "crew",
+        "hem": "straight",
+        "tuck": "either"
+      },
+      "on_me": {
+        "fit": "regular"
+      },
+      "measurements": {
+        "body_length": 27,
+        "type": "garment",
+        "source": "tape measure, laid flat"
+      },
+      "category": "tshirts",
+      "retired": "2026-11-08",
+      "draw": {
+        "k": "tee",
+        "col": "#a9a9a7",
+        "pat": "heather"
+      }
+    }
+  ]
+}

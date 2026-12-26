@@ -1,0 +1,82 @@
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(176px, 1fr));
+  gap: 34px 16px;
+}
+.item {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  overflow-wrap: anywhere;
+}
+.item:disabled {
+  cursor: default;
+}
+.shot {
+  background: var(--tile);
+  aspect-ratio: 4/5;
+  padding: 9%;
+  display: grid;
+  place-items: center;
+  position: relative;
+  margin-bottom: 10px;
+  color: var(--soft);
+}
+.shot > img,
+.shot > .art {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  position: absolute;
+  inset: 0;
+  padding: 9%;
+  transition: transform 0.22s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.item:hover:not(:disabled) :is(.shot > img, .shot > .art) {
+  transform: scale(1.035);
+}
+.item[aria-pressed='true'] .shot {
+  box-shadow: inset 0 0 0 2px var(--ink);
+}
+.tag {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  background: var(--ink);
+  color: var(--white);
+  font-size: 13px;
+  padding: 4px 9px;
+  z-index: 1;
+}
+.brand {
+  font-weight: 700;
+}
+.item:hover:not(:disabled) .brand {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.under {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 18px;
+}
+.wrong {
+  color: var(--soft);
+  margin-bottom: 18px;
+}
+/* A drawing fills its box. */
+.art {
+  display: flex;
+  justify-content: center;
+}
+.art svg {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+}
+@media (max-width: 1080px) {
+  .grid {
+    grid-template-columns: repeat(auto-fill, minmax(148px, 1fr));
+    gap: 26px 12px;
+  }
+}

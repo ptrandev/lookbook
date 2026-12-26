@@ -1,0 +1,95 @@
+{
+  "items": [
+    {
+      "id": "wish-overshirt-tan",
+      "category": "shirts",
+      "item": "wool overshirt",
+      "status": "hunting",
+      "priority": 1,
+      "target": {
+        "color": "tan",
+        "size": "M",
+        "material": "wool blend",
+        "price_ceiling_cad": 140
+      },
+      "style_rationale": "Fills the gap between a shirt and a jacket, and goes with both pairs of blue trousers.",
+      "added": "2026-12-01",
+      "look": {
+        "weight": "mid",
+        "cut": "relaxed",
+        "drape": "structured",
+        "texture": "brushed",
+        "body_length": "hip",
+        "shoulder": "set-in",
+        "sleeve": "long roomy",
+        "neckline_collar": "point",
+        "hem": "straight",
+        "tuck": "untucked-only"
+      },
+      "draw": {
+        "k": "shirt",
+        "col": "#a9875f",
+        "pat": "heather",
+        "pocket": 1
+      }
+    },
+    {
+      "id": "wish-boots-tan-suede",
+      "category": "footwear",
+      "item": "suede Chelsea boots",
+      "status": "hunting",
+      "priority": 2,
+      "target": {
+        "color": "tan",
+        "size": "9",
+        "material": "suede",
+        "price_ceiling_cad": 220
+      },
+      "style_rationale": "A warmer brown shoe for jeans and olive trousers.",
+      "added": "2026-12-01",
+      "look": {
+        "weight": "mid",
+        "cut": "regular",
+        "drape": "structured",
+        "texture": "brushed",
+        "profile": "sleek",
+        "toe": "almond",
+        "sole": "medium",
+        "shaft": "Chelsea",
+        "pairs_with_leg": "any"
+      },
+      "draw": {
+        "k": "chelsea",
+        "col": "#a37a52",
+        "sole": "#4a3524"
+      }
+    },
+    {
+      "id": "wish-scarf-green",
+      "category": "scarves",
+      "item": "lambswool scarf",
+      "status": "hunting",
+      "priority": 3,
+      "target": {
+        "color": "moss green",
+        "material": "lambswool",
+        "price_ceiling_cad": 60
+      },
+      "style_rationale": "A second color for winter coats.",
+      "added": "2026-12-01",
+      "look": {
+        "weight": "mid",
+        "drape": "soft",
+        "texture": "brushed",
+        "knit_or_weave": "woven",
+        "size": "medium"
+      },
+      "draw": {
+        "k": "scarf",
+        "col": "#6d7254",
+        "pat": "heather",
+        "fringe": true
+      }
+    }
+  ]
+}

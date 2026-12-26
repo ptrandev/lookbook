@@ -1,0 +1,126 @@
+/* The preview is first in the DOM because phones show it above the form. */
+.avatar-preview {
+  grid-area: 1 / 3;
+}
+.avatar-preview .stage {
+  margin: 14px 0;
+}
+.avatar-preview .art {
+  height: min(74vh, 760px);
+  padding: 20px 0;
+}
+.page[data-view='avatar'] .main {
+  grid-row: 1;
+  padding-bottom: 0;
+}
+
+.avatar-form {
+  display: grid;
+  gap: 30px;
+  max-width: 760px;
+}
+.avatar-form legend {
+  padding: 0;
+}
+.avatar-form label[for] {
+  display: block;
+}
+.avatar-form legend,
+.avatar-form label[for] {
+  font-weight: 700;
+}
+.avatar-form .soft {
+  font-weight: 400;
+}
+
+.choices legend {
+  margin-bottom: 10px;
+}
+.choices > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.choice {
+  position: relative;
+  min-width: 64px;
+  min-height: 44px;
+  padding: 8px 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: var(--tile);
+  cursor: pointer;
+}
+.choice:hover {
+  box-shadow: inset 0 0 0 1px var(--ink);
+}
+.choice:is(.chosen, :has(:checked)) {
+  box-shadow: inset 0 0 0 2px var(--ink);
+}
+.choice:has(:focus-visible) {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+.choice .art {
+  width: 84px;
+  height: 100px;
+}
+.swatch {
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  cursor: pointer;
+}
+
+.height .field {
+  margin-bottom: 8px;
+  max-width: 200px;
+  cursor: pointer;
+}
+.measures > div {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 160px));
+  gap: 0 24px;
+  margin-top: 14px;
+}
+
+.avatar-save {
+  position: sticky;
+  bottom: 0;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 22px;
+  padding: 14px 0;
+  background: var(--white);
+  border-top: 1px solid var(--line);
+}
+
+@media (max-width: 1080px) {
+  .header:has(+ .page[data-view='avatar']) .search {
+    display: none;
+  }
+  .avatar-preview {
+    position: sticky;
+    top: 81px; /* the height of the header without the search field */
+    z-index: 2;
+    padding: 10px 0;
+    background: var(--white);
+  }
+  .avatar-preview h2 {
+    display: none;
+  }
+  .avatar-preview .stage {
+    min-height: 0;
+    margin: 0 0 6px;
+  }
+  .avatar-preview .art {
+    height: 30dvh;
+    padding: 8px 0;
+  }
+}

@@ -1,0 +1,34 @@
+# Lookbook. Put two lines in a file named .env next to this one, then run `docker compose up -d`:
+#   LOOKBOOK_CLOSET_DIR=/path/to/your/closet
+#   LOOKBOOK_PASSWORD=a-long-password
+# To use the page without a login, set LOOKBOOK_LOGIN=off instead of the password. Everyone on your network can then see it.
+# LOOKBOOK_HOSTS adds host names for a server without a login, for example closet.example.com.
+# PUID and PGID in .env name the owner of the closet folder (`id -u` and `id -g`). The default is 99 and 100, as on Unraid.
+services:
+  lookbook:
+    image: ghcr.io/ptrandev/lookbook:latest
+    build: .
+    container_name: lookbook
+    restart: unless-stopped
+    ports:
+      - "8765:8765"
+    volumes:
+      - "${LOOKBOOK_CLOSET_DIR:-./closet}:/closet"
+    environment:
+      LOOKBOOK_PASSWORD: "${LOOKBOOK_PASSWORD:-}"
+      LOOKBOOK_LOGIN: "${LOOKBOOK_LOGIN:-on}"
+      LOOKBOOK_HOSTS: "${LOOKBOOK_HOSTS:-}"
+      PUID: "${PUID:-99}"
+      PGID: "${PGID:-100}"
+    read_only: true
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    cap_add:
+      # The start script uses these to become PUID:PGID, and to give an empty new closet folder to that user.
+      - SETUID
+      - SETGID
+      - CHOWN
