@@ -1,4 +1,4 @@
-import { screen } from '@testing-library/react';
+import { screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { applyStoredTheme, THEME_KEY, type Theme } from '../lib/theme.ts';
@@ -30,7 +30,7 @@ describe('ThemeMenu', () => {
   it('follows the device until the person chooses', async () => {
     renderApp('/closet');
     expect(await menu()).toHaveDisplayValue('System');
-    expect(root).toHaveAttribute('data-theme', 'system');
+    await waitFor(() => expect(root).toHaveAttribute('data-theme', 'system'));
     expect(browserColors()).toEqual(SYSTEM);
   });
   it('applies and keeps a choice', async () => {

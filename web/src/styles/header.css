@@ -18,20 +18,26 @@
   margin-left: auto;
   width: min(280px, 30vw);
 }
+/* Only the icon shows. The menu lies on top of it, invisible, and opens with a click. */
 .theme {
-  display: flex;
-  align-items: center;
-  gap: 4px;
+  position: relative;
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  /* Line up the icon with the edge of the page. */
+  margin-right: -14px;
 }
 .theme:has(:focus-visible) {
   outline: 2px solid var(--ink);
 }
 .theme select {
-  outline: 0;
-  height: 44px;
-  padding: 0 4px;
-  border: 0;
-  background: none;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
   cursor: pointer;
 }
 .unsaved {
@@ -79,7 +85,7 @@
   }
   /* The negative margin keeps the first line as low as the title. */
   .theme {
-    margin: -8px 0 -8px auto;
+    margin: -8px -14px -8px auto;
   }
   .only-small {
     display: inline-flex;

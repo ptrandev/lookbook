@@ -9,7 +9,7 @@ export function ThemeMenu() {
   const [theme, setTheme] = useStoredState<Theme>('localStorage', THEME_KEY, 'system', isTheme);
   useEffect(() => applyTheme(theme), [theme]);
   return (
-    <label className="theme">
+    <label className="theme" title="Theme">
       <span className="sr">Theme</span>
       <Icon name="theme" />
       <select
