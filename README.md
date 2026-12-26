@@ -2,7 +2,7 @@
 
 Lookbook is a private closet your AI agent keeps up to date, with a page where you can try on outfits.
 
-<img src="docs/images/hero.png" width="760" alt="Two people of different builds, with each outfit shown as its pieces on the left and on a figure on the right.">
+<img src="docs/images/hero.png" width="760" alt="Two people with different builds, drawn beside photos of the clothes they're wearing.">
 
 I built Lookbook because agents are good at keeping records and have a harder time showing you what an outfit looks like. You can send your agent a photo or product link to add a piece. Then you can see the pieces together on the page.
 
@@ -14,7 +14,7 @@ Send this to [OpenClaw](https://openclaw.ai/), [Claude Code](https://code.claude
 
 ## What it looks like
 
-These screenshots show the drawn demo.
+These pictures show the City Boy demo. On the left of each outfit are shop photos with their backgrounds removed. The figure on the right is a drawing.
 
 <img src="docs/images/closet.png" width="620" alt="Closet grid next to the outfit panel, with selected pieces and a preview."><br>
 In Closet, pick the pieces you want to wear together and save the outfit.
@@ -31,7 +31,7 @@ In Avatar, set the height, build, skin tone, and hair of the figure.
 <img src="docs/images/phone.png" width="260" alt="Lookbook on a phone with a separate Outfit tab."><br>
 On a phone, tap Outfit to see the pieces you've picked.
 
-<img src="docs/images/tucks.png" width="620" alt="Six views of the same shirt with different tucks and ways to wear it."><br>
+<img src="docs/images/tucks.png" width="620" alt="Six drawn views of a blue oxford shirt with khaki trousers, showing different tucks and ways to wear the shirt."><br>
 In the outfit panel, change the tuck or open the front of a shirt.
 
 ## What you can ask your agent
@@ -45,13 +45,7 @@ In the outfit panel, change the tuck or open the front of a shirt.
 
 ## Try the demo
 
-Install Lookbook with [uv](https://docs.astral.sh/uv/), a Python package manager. Once Lookbook is installed, the drawn demo needs no downloads. Both demos open at `http://127.0.0.1:8765`.
-
-```sh
-uv tool install "lookbook-closet @ git+https://github.com/ptrandev/lookbook"
-lookbook init ~/lookbook-demo --demo
-lookbook --closet ~/lookbook-demo serve
-```
+Install Lookbook with [uv](https://docs.astral.sh/uv/), a Python package manager. Both demos open at `http://127.0.0.1:8765`.
 
 The City Boy demo has 35 real pieces and 15 outfits inspired by Japanese City Boy style. With the `[photos]` install, Lookbook can download 34 product photos from shops and remove their backgrounds on your computer. That took under two minutes in our test, plus a one-time 170 MB model download. If a shop has taken a photo down, you'll see a drawing for that piece. The tie always appears as a drawing.
 
@@ -59,6 +53,14 @@ The City Boy demo has 35 real pieces and 15 outfits inspired by Japanese City Bo
 uv tool install "lookbook-closet[photos] @ git+https://github.com/ptrandev/lookbook"
 lookbook init ~/lookbook-city-boy --demo city-boy
 lookbook --closet ~/lookbook-city-boy serve
+```
+
+For a quick look without photo downloads, try the drawn demo.
+
+```sh
+uv tool install "lookbook-closet @ git+https://github.com/ptrandev/lookbook"
+lookbook init ~/lookbook-demo --demo
+lookbook --closet ~/lookbook-demo serve
 ```
 
 ## Direct or Docker
@@ -76,7 +78,7 @@ I'd run Lookbook on the same machine as your agent, unless you need to host the 
 
 Your closet is a folder of plain files, usually `~/lookbook-closet`. Keep it outside any fork of Lookbook, and use a private [Git](https://git-scm.com/) repository if you back it up.
 
-Lookbook removes photo backgrounds on your machine. Installing Lookbook uses [GitHub](https://github.com/) and [PyPI](https://pypi.org/), and the first model download comes from the [rembg release page](https://github.com/danielgatis/rembg/releases). Running `lookbook init <folder> --demo city-boy` contacts shops for the product photos. Those photos belong to the shops, and the repository stores only their URLs.
+Lookbook removes photo backgrounds on your machine. Installing Lookbook uses [GitHub](https://github.com/) and [PyPI](https://pypi.org/), and the first model download comes from the [rembg release page](https://github.com/danielgatis/rembg/releases). The City Boy demo stores only photo URLs and downloads the photos from the shops when you run `lookbook init <folder> --demo city-boy`. Some of those photos appear in this README and still belong to the shops.
 
 `lookbook city` sends the city name to [Open-Meteo](https://open-meteo.com/), the forecast service. `lookbook weather` sends rounded coordinates and can look up a city by name.
 

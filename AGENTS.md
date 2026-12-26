@@ -50,6 +50,7 @@ The command starts in `src/lookbook/cli.py`. The command and server share the re
 
 1. Keep personal data, brand logos, and photos of products or people out of this repository.
    Use the demo closets. Store only the shop photo URLs in `src/lookbook/demos/city-boy/photos.json`.
+   The owner allowed one exception: the README pictures in `docs/images/` show the City Boy demo with shop photos.
 2. Route garment changes through the command. Limit page writes to saved outfits and the avatar.
 3. Give each rule one source. Define available styles in `src/lookbook/flatlay/rules.py`. Keep its
    `settle` rules and `web/src/lib/settle.ts` in sync. `tests/test_settle.py` compares them.

@@ -8,6 +8,7 @@
   background: var(--tile);
   min-height: 340px;
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   align-content: center;
   justify-items: center;
   margin: 4px 0 2px;
@@ -17,20 +18,27 @@
   text-align: center;
   padding: 30px;
 }
-/* The column ratio matches the widths of the two images (330 and 292), so both have the same scale. */
+/* Both images shrink by the same factor from 17 pixels per inch, so they keep one scale, also when wide sleeves widen the photo. */
 .pair {
   margin: 0 auto;
   width: min(100%, calc(min(62vh, 700px) * 0.82));
   padding: 14px 6px;
-  display: grid;
-  grid-template-columns: 330fr 292fr;
-  align-items: start;
+  display: flex;
+  align-items: flex-start;
 }
 .pair img {
-  width: 100%;
+  flex: 0 1 auto;
+  min-width: 0;
   height: auto;
-  aspect-ratio: 330/762;
   transition: opacity 0.18s;
+}
+.pair .art {
+  flex: 0 1 496px;
+  min-width: 0;
+}
+.pair.empty img {
+  flex-basis: 561px;
+  aspect-ratio: 330/762;
 }
 .pair[aria-busy='true'] img {
   opacity: 0.45;

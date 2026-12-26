@@ -151,7 +151,21 @@ def make(folder, photos=True, body=None, clothes=CLOTHES, **parts):
 
 
 def outfit(*ids, tuck=None, **options):
-    return flatlay.spread(*flatlay.choose(ids, tuck, **options))
+    """Return the middle of an outfit's picture at the usual width, so that positions don't depend on the sleeves."""
+    im = flatlay.spread(*flatlay.choose(ids, tuck, **options))
+    side = (im.width - flatlay.WIDE * PPI) // 2
+    return im.crop((side, 0, im.width - side, im.height))
+
+
+@pytest.mark.parametrize("style", ["out", "front", "full"])
+def test_wide_sleeves_fit_in_the_picture(tmp_path, style):
+    wide = Image.new("RGBA", (44 * K, 26 * K), "navy")
+    make(tmp_path, clothes=[(piece("smock", "shirts", "navy", measurements={"body_length": 26}), wide), *CLOTHES])
+    im = flatlay.spread(*flatlay.choose(["smock", "trousers"], {"smock": style}))
+    box = im.getchannel("A").point(lambda a: 255 if a > 200 else 0).getbbox()
+    assert im.width > 44 * PPI
+    assert box[0] > 0
+    assert im.width - box[2] == pytest.approx(box[0], abs=1)
 
 
 def rows(im, x=MIDDLE):

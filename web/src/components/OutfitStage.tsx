@@ -18,8 +18,9 @@ function OutfitPair() {
     showMessage('The outfit photo didn’t load. Pick a piece to try again.', true);
     void refresh();
   };
+  const isEmpty = !loaded || photos === failed;
   return (
-    <figure className="pair" aria-busy={photos !== loaded && photos !== failed}>
+    <figure className={isEmpty ? 'pair empty' : 'pair'} aria-busy={photos !== loaded && photos !== failed}>
       {/* No key here, so the old image stays visible until the new one loads. */}
       <img
         src={photos === failed ? undefined : photos}
