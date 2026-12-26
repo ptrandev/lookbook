@@ -2,9 +2,11 @@
 
 Lookbook is a private closet your AI agent keeps up to date, with a page where you can try on outfits.
 
-<img src="docs/images/hero.png" width="760" alt="Two people with different builds, drawn beside photos of the clothes they're wearing.">
+https://github.com/user-attachments/assets/2390714d-dcf6-4602-aeec-3d4ac8363b61
 
 I built Lookbook because agents are good at keeping records and have a harder time showing you what an outfit looks like. You can send your agent a photo or product link to add a piece. Then you can see the pieces together on the page.
+
+<img src="docs/images/hero.png" width="760" alt="Two people with different builds, drawn beside photos of the clothes they're wearing.">
 
 ## Set it up
 
