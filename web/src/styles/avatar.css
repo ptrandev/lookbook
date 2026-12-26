@@ -67,8 +67,10 @@
 .choice .art {
   width: 84px;
   height: 100px;
+  background: var(--stage);
 }
 .swatch {
+  outline: 1px solid var(--sample-line);
   width: 40px;
   height: 40px;
   padding: 0;
@@ -120,7 +122,7 @@
   align-items: center;
   gap: 0 22px;
   padding: 14px 0;
-  background: var(--white);
+  background: var(--page);
   border-top: 1px solid var(--line);
 }
 
@@ -133,7 +135,7 @@
     top: 81px; /* the height of the header without the search field */
     z-index: 2;
     padding: 10px 0;
-    background: var(--white);
+    background: var(--page);
   }
   .avatar-preview h2 {
     display: none;

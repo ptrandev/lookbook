@@ -32,7 +32,7 @@ export function useAvatar(): AvatarValue {
 
 export function AvatarProvider({ children }: { children: ReactNode }) {
   const { state, applyState } = useCloset();
-  const [draft, setDraft] = useStoredState<AvatarDraft>(localStorage, 'avatar-draft', {}, isAvatarDraft);
+  const [draft, setDraft] = useStoredState<AvatarDraft>('localStorage', 'avatar-draft', {}, isAvatarDraft);
   const value = useMemo(() => {
     const saved = savedLook(state.avatar);
     const changes = withoutSaved(draft, saved);

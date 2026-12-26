@@ -2,9 +2,12 @@ import { NavLink, useLocation, useNavigate } from 'react-router';
 import { useFilters } from '../hooks/useFilters.ts';
 import { logout } from '../lib/api.ts';
 import { withFilter } from '../lib/filters.ts';
+import { clearStored } from '../lib/storage.ts';
+import { THEME_KEY } from '../lib/theme.ts';
 import { useAvatar } from '../store/AvatarContext.tsx';
 import { useCloset } from '../store/ClosetContext.tsx';
 import { useOutfit } from '../store/OutfitContext.tsx';
+import { ThemeMenu } from './ThemeMenu.tsx';
 
 const LIST_VIEWS = ['/closet', '/wishlist'];
 
@@ -77,8 +80,8 @@ function LogOut() {
   const leave = async () => {
     try {
       await logout();
-      sessionStorage.clear();
-      localStorage.clear();
+      clearStored('sessionStorage');
+      clearStored('localStorage', THEME_KEY); // the theme belongs to the browser, not to the closet
       void navigate('/login');
     } catch {
       showMessage('Couldn’t log out. Check your connection and try again.', true);
@@ -98,6 +101,7 @@ export function Header() {
       <h1>Lookbook</h1>
       <ViewLinks />
       <SearchField />
+      <ThemeMenu />
       {state.login && <LogOut />}
     </header>
   );

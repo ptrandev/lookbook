@@ -2,8 +2,10 @@
   // This file is JSONC: fallow reads these comments, but other JSON tools can refuse them. Run fallow from this folder.
   "$schema": "https://raw.githubusercontent.com/fallow-rs/fallow/main/schema.json",
 
-  // Python runs these two as bundles of their own. See vite.bundles.config.ts.
-  "entry": ["src/draw/index.ts", "src/lib/settle.ts"],
+  // Bundles of their own. See vite.bundles.config.ts.
+  "entry": ["src/draw/index.ts", "src/lib/settle.ts", "src/theme.ts"],
+  // The build makes this script from src/theme.ts, and the server serves it.
+  "ignoreUnresolvedImports": ["/theme.js"],
 
   // Generated from the models of the server.
   "ignorePatterns": ["src/lib/api-types.ts"],

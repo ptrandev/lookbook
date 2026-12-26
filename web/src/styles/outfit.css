@@ -5,7 +5,7 @@
   margin: -12px 0 0;
 }
 .stage {
-  background: var(--tile);
+  background: var(--stage);
   min-height: 340px;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -14,6 +14,7 @@
   margin: 4px 0 2px;
 }
 .stage p {
+  color: var(--stage-text);
   max-width: 30ch;
   text-align: center;
   padding: 30px;
@@ -74,6 +75,7 @@
   width: 48px;
   height: 56px;
   object-fit: contain;
+  background: var(--mat);
 }
 .what {
   display: flex;

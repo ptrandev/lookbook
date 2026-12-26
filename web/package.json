@@ -10,9 +10,10 @@
   },
   "scripts": {
     "dev": "vite",
-    "build": "vite build && npm run build:settle && npm run build:draw",
+    "build": "vite build && npm run build:settle && npm run build:draw && npm run build:theme",
     "build:settle": "vite build --config vite.bundles.config.ts --mode settle",
     "build:draw": "vite build --config vite.bundles.config.ts --mode draw",
+    "build:theme": "vite build --config vite.bundles.config.ts --mode theme",
     "test": "vitest run",
     "coverage": "vitest run --coverage",
     "lint": "eslint . --max-warnings 0",

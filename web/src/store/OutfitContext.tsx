@@ -50,7 +50,7 @@ const isSmallScreen = () => window.matchMedia('(max-width: 1080px)').matches;
 export function OutfitProvider({ children }: { children: ReactNode }) {
   const { pieces: closet } = useCloset();
   const navigate = useNavigate();
-  const [outfit, setOutfit] = useStoredState<Outfit>(sessionStorage, 'outfit', EMPTY, isOutfit);
+  const [outfit, setOutfit] = useStoredState<Outfit>('sessionStorage', 'outfit', EMPTY, isOutfit);
   const [name, setName] = useState('');
   const [message, setMessage] = useState<Message>({ text: '', isBad: false });
 

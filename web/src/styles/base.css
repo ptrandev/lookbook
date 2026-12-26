@@ -1,11 +1,23 @@
+/* The colors of the light and the dark theme. */
 :root {
-  --ink: #111;
-  --soft: #595959;
-  --line: #dcdcdc;
-  --tile: #f6f6f6;
-  --white: #fff;
-  --bad: #a11212;
-  --off: #767676;
+  color-scheme: light dark;
+  --page: light-dark(#fff, #141414);
+  --raised: light-dark(#fff, #1c1c1c);
+  --shade: light-dark(rgb(17 17 17 / 0.45), rgb(0 0 0 / 0.65));
+  --ink: light-dark(#111, #ededed);
+  --soft: light-dark(#595959, #a6a6a6);
+  --off: light-dark(#767676, #8a8a8a);
+  --bad: light-dark(#a11212, #f28b82);
+  --line: light-dark(#dcdcdc, #333);
+  --tile: light-dark(#f6f6f6, #262626);
+  --scroll: #8a8a8a;
+  /* The surface behind clothes. A middle gray keeps black and white clothes visible on a dark page. */
+  --stage: light-dark(#f6f6f6, #787878);
+  --stage-text: light-dark(#595959, #000);
+  --stage-line: light-dark(#dcdcdc, #5e5e5e);
+  /* Behind small pictures and around color samples, where the light page needs nothing. */
+  --mat: light-dark(transparent, var(--stage));
+  --sample-line: light-dark(transparent, #767676);
   --head: 64px;
   --gap: 28px;
 }
@@ -14,15 +26,26 @@
     --gap: 18px;
   }
 }
+[data-theme='light'] {
+  color-scheme: light;
+}
+[data-theme='dark'] {
+  color-scheme: dark;
+}
+@media print {
+  :root {
+    color-scheme: light;
+  }
+}
 * {
   box-sizing: border-box;
 }
 html {
-  scrollbar-color: #8a8a8a transparent;
+  scrollbar-color: var(--scroll) transparent;
 }
 body {
   margin: 0;
-  background: var(--white);
+  background: var(--page);
   color: var(--ink);
   font:
     15px/1.45 'Helvetica Neue',
@@ -33,7 +56,7 @@ body {
 }
 ::selection {
   background: var(--ink);
-  color: var(--white);
+  color: var(--page);
 }
 h1,
 h2,
@@ -98,7 +121,7 @@ a {
 .skip:focus {
   left: 16px;
   top: 14px;
-  background: var(--white);
+  background: var(--page);
   padding: 8px 12px;
   z-index: 9;
 }
@@ -175,20 +198,20 @@ a.quiet {
 }
 .solid {
   background: var(--ink);
-  color: var(--white);
+  color: var(--page);
   min-height: 44px;
   padding: 0 20px;
   flex: none;
   border: 1px solid var(--ink);
 }
 .solid:hover {
-  background: var(--white);
+  background: var(--page);
   color: var(--ink);
 }
 .solid:disabled {
   background: var(--off);
   border-color: var(--off);
-  color: var(--white);
+  color: var(--page);
   cursor: default;
 }
 .acts {
@@ -222,6 +245,22 @@ a.quiet {
   color: var(--bad);
 }
 
+/* High contrast replaces the colors of the page, but clothes and color samples keep theirs. */
+@media (forced-colors: active) {
+  .stage,
+  .shot,
+  .thumb,
+  .spec-pictures,
+  .swatch,
+  .choice .art,
+  .row > :is(img, .art),
+  .worn-piece > :is(img, .art) {
+    forced-color-adjust: none;
+  }
+  .choice:is(.chosen, :has(:checked)) {
+    outline: 2px solid Highlight;
+  }
+}
 @media (prefers-reduced-motion: reduce) {
   * {
     transition: none !important;

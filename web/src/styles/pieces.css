@@ -13,7 +13,7 @@
   cursor: default;
 }
 .shot {
-  background: var(--tile);
+  background: var(--stage);
   aspect-ratio: 4/5;
   padding: 9%;
   display: grid;
@@ -43,7 +43,7 @@
   left: 0;
   bottom: 0;
   background: var(--ink);
-  color: var(--white);
+  color: var(--page);
   font-size: 13px;
   padding: 4px 9px;
   z-index: 1;

@@ -30,7 +30,7 @@
   width: 64px;
   height: 76px;
   padding: 7px;
-  background: var(--tile);
+  background: var(--stage);
   display: grid;
   place-items: center;
 }
@@ -44,6 +44,7 @@
   object-fit: contain;
 }
 .thumb.more {
+  background: var(--tile);
   width: auto;
   padding: 0 14px;
 }

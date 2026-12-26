@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { isUnit, type Unit } from '../lib/units.ts';
 import { useStoredState } from './useStoredState.ts';
 
-const render = () => renderHook(() => useStoredState<Unit>(localStorage, 'unit', 'in', isUnit));
+const render = () => renderHook(() => useStoredState<Unit>('localStorage', 'unit', 'in', isUnit));
 
 describe('useStoredState', () => {
   it('stores each change', () => {

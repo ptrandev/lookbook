@@ -32,6 +32,7 @@
   width: 30px;
   height: 36px;
   object-fit: contain;
+  background: var(--mat);
 }
 .worn-piece :is(.t, .soft) {
   display: block;

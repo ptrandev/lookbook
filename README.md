@@ -34,6 +34,8 @@ On a phone, tap Outfit to see the pieces you've picked.
 <img src="docs/images/tucks.png" width="620" alt="Six drawn views of a blue oxford shirt with khaki trousers, showing different tucks and ways to wear the shirt."><br>
 In the outfit panel, change the tuck or open the front of a shirt.
 
+Choose System, Light, or Dark from the menu at the top right. Each browser remembers your choice.
+
 ## What you can ask your agent
 
 - “I bought this blue shirt. Add it to my closet.” Attach a photo or link.

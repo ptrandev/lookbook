@@ -1,21 +1,19 @@
 import { useEffect, useState } from 'react';
-
-function read(storage: Storage, key: string): unknown {
-  try {
-    return JSON.parse(storage.getItem(key) ?? 'null');
-  } catch {
-    return null;
-  }
-}
+import { readStored, store, type StorageName } from '../lib/storage.ts';
 
 /** useState with a copy in the browser storage. An older version of the page can leave data that `isValid` rejects. */
-export function useStoredState<T>(storage: Storage, key: string, initial: T, isValid: (value: unknown) => value is T) {
+export function useStoredState<T>(
+  storage: StorageName,
+  key: string,
+  initial: T,
+  isValid: (value: unknown) => value is T,
+) {
   const [value, setValue] = useState<T>(() => {
-    const stored = read(storage, key);
+    const stored = readStored(storage, key);
     return isValid(stored) ? stored : initial;
   });
   useEffect(() => {
-    storage.setItem(key, JSON.stringify(value));
+    store(storage, key, value);
   }, [storage, key, value]);
   return [value, setValue] as const;
 }

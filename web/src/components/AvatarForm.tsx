@@ -146,7 +146,7 @@ function SaveBar({ isSaving, message, onUndo }: SaveBarProps) {
 export function AvatarForm({ frame }: { frame: Frame }) {
   const { choices } = useCloset().state.avatar;
   const { look, isUnsaved, change, save, undo } = useAvatar();
-  const [unit, setUnit] = useStoredState<Unit>(localStorage, 'unit', 'in', isUnit);
+  const [unit, setUnit] = useStoredState<Unit>('localStorage', 'unit', 'in', isUnit);
   const [isSaving, setIsSaving] = useState(false);
   const [undoCount, setUndoCount] = useState(0);
   const [result, setResult] = useState({ text: '', isBad: false });
