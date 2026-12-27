@@ -21,7 +21,7 @@
 | `web/` | React page and TypeScript drawing engine | Public |
 | `src/lookbook/web/` | Built page and drawing bundle | Public |
 | `tests/` | Python tests and the built `settle` bundle for parity tests | Public |
-| `scripts/` | Local checks | Public |
+| `scripts/` | Local checks, and the generator of the drawn demo closet in `scripts/demos/` | Public |
 | `video/` | [Source of the demo video](video/README.md) | Public |
 | `.github/workflows/` | CI and image publishing | Public |
 | Closet folder, usually `~/lookbook-closet` | [Closet files](docs/closet.md), photos, and preferences | Private. The owner controls file and page access |
@@ -78,6 +78,9 @@ Set up the development tools with [Contributing](CONTRIBUTING.md).
 | `scripts/check` | Repository root | Runs local CI checks apart from the container job. Install web dependencies and put Fallow on PATH for the full page checks |
 | `uv run pytest` | Repository root | Command, closet, rendering, server, and `settle` parity |
 | `uv run ruff check` | Repository root | Python lint |
+| `uv run python scripts/verify_cli.py` | Repository root | The commands in the guides and skills, with disposable closets |
+| `uv run python scripts/verify_api.py` | Repository root | API access rules and startup options |
+| `uv run python scripts/attack.py` | Repository root | Attacks on a running server, with and without a password. Takes about 40 seconds |
 | `npm run types` | `web/` | Regenerates TypeScript types from the FastAPI schema |
 | `npm run build` | `web/` | Builds the page and the drawing and `settle` bundles |
 | `npm run coverage` | `web/` | Runs page tests and writes coverage for Fallow |
