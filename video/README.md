@@ -47,6 +47,6 @@ uv run video/film.py times
 1. Watch the video with sound, and once without.
 2. Attach it to the GitHub release: `gh release upload v1.2.3 video/build/lookbook-demo.mp4`.
 3. Drop the video into the description of the pull request on GitHub. GitHub gives it an address.
-4. Replace the old address in the main README. The address opens without a login only after you save the description.
+4. Replace the old address in the main README. Then make sure that the video plays on the rendered page.
 
 Do not commit the video, the recordings, or the shop photos. Git ignores `build/`.
