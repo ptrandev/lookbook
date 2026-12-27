@@ -13,7 +13,10 @@ def register(commands: Commands) -> None:
     c.add_argument("-o", "--out", required=True)
     c.add_argument("--outfit", help="name of a saved outfit")
     c.add_argument("--title", default="")
-    styles = "full, front, half, ralph, roll, open, mid, out. Add +collar for an open collar"
+    styles = (
+        "full, front, half, ralph, roll, open, mid, out. Add +collar for an open collar, +sleeves for rolled sleeves, "
+        "or +bottom1, +bottom2 or +middle for a partly buttoned cardigan"
+    )
     c.add_argument("--tuck", nargs="*", metavar="ID:STYLE", help=styles)
     c.add_argument("--closed", action="store_true", help="close the jacket or the outer shirt")
     c.add_argument("--as-listed", action="store_true", help="layer the tops in this order, from the skin outward")

@@ -1,6 +1,16 @@
 import { describe, expect, it } from 'vitest';
 import { cardigan, dress, jacket, shirt, tee, tie } from '../test-utils.tsx';
-import { hasOpenCollar, hemOf, settle, withCollar } from './settle.ts';
+import {
+  buttoningOf,
+  hasOpenCollar,
+  hasRolledSleeves,
+  hemOf,
+  settle,
+  withButtoning,
+  withCollar,
+  withHem,
+  withSleeves,
+} from './settle.ts';
 
 describe('settle', () => {
   it('leaves a single top untucked', () => {
@@ -31,7 +41,33 @@ describe('settle', () => {
   });
 });
 
+describe('sleeves and buttons', () => {
+  it('rolls the long sleeves under rolled ones', () => {
+    expect(settle([tee, shirt, cardigan], { cardigan: 'out+sleeves' })).toEqual({
+      tee: 'out',
+      shirt: 'out+sleeves',
+      cardigan: 'out+sleeves',
+    });
+    expect(settle([shirt, jacket], { shirt: 'out+sleeves' })).toEqual({ shirt: 'out+sleeves', jacket: 'open' });
+    expect(settle([tee], { tee: 'out+sleeves' })).toEqual({ tee: 'out' });
+  });
+  it('opens the buttons of a cardigan that hangs out', () => {
+    expect(settle([cardigan], { cardigan: 'out+bottom2' })).toEqual({ cardigan: 'out+bottom2' });
+    expect(settle([cardigan], { cardigan: 'full+bottom2' })).toEqual({ cardigan: 'full' });
+    expect(settle([shirt], { shirt: 'out+bottom2' })).toEqual({ shirt: 'out' });
+  });
+});
+
 describe('style names', () => {
+  it('changes one part and keeps the others', () => {
+    const style = 'out+sleeves+bottom1';
+    expect([hasRolledSleeves(style), buttoningOf(style), hasOpenCollar(style)]).toEqual([true, 'bottom1', false]);
+    expect(withHem(style, 'full')).toBe('full+sleeves+bottom1');
+    expect(withCollar(style, true)).toBe('out+collar+sleeves+bottom1');
+    expect(withSleeves(style, false)).toBe('out+bottom1');
+    expect(withButtoning(style, 'middle')).toBe('out+sleeves+middle');
+    expect(withButtoning(style)).toBe('out+sleeves');
+  });
   it('splits and joins the collar suffix', () => {
     expect(hemOf('full+collar')).toBe('full');
     expect(hasOpenCollar('full+collar')).toBe(true);

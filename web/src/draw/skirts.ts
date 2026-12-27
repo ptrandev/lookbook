@@ -5,7 +5,7 @@ import { CENTER, WAIST, along, at, both, curve, fixed, left, path, ramp, repeat,
 import { ease, hem, waistY } from './measure.ts';
 import { blob, dot, line } from './svg.ts';
 import type { Cover, Piece, Point, Width, Word } from './types.ts';
-import { waistband } from './waistband.ts';
+import { underBand, waistband } from './waistband.ts';
 
 /** Half width at the hips, and growth per unit of length below them. */
 const FLARE: Record<Word<'shape'>, readonly [hip: number, growth: number]> = {
@@ -247,7 +247,7 @@ export function skirt(it: Piece): string {
     drapes(it, width, y(12), hemY) + (it.shape === 'pencil' ? darts : '') + pockets(it, y) + closure(it, y, hemY);
   const hasButton = !it.elastic && (Boolean(it.btn) || jeans);
   return (
-    panel(it, `M${left(WAIST - 3)} ${top}${skirtEdge(it, width, top, hemY)}Z`, { inner }) +
+    panel(it, `M${left(WAIST - 3)} ${top}${skirtEdge(it, width, top, hemY)}${underBand(top)}Z`, { inner }) +
     waistband(it, top, jeans) +
     (hasButton ? dot(CENTER, y(8.5), 2.7, it.btn ?? STEEL) : '')
   );

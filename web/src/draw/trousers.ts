@@ -31,7 +31,7 @@ function legSizes(it: Piece): Legs {
 
 function outline({ it, x, y, hip, th, kn, ki, ho, hi, hemY }: Leg): string {
   const half = WAIST - 3;
-  return path`M180 ${y(0)}L${x(half)} ${y(0)}C${x(half + 6)} ${y(20)} ${x(hip - 3)} ${(y(0) + 385) / 2 + 8} ${x(hip)} 385
+  return path`M180 ${y(6.7)}C${x(12)} ${y(6.7)} ${x(30)} ${y(4)} ${x(half)} ${y(0)}C${x(half + 6)} ${y(20)} ${x(hip - 3)} ${(y(0) + 385) / 2 + 8} ${x(hip)} 385
     C${x(th - 1)} 412 ${x(th)} 430 ${x(th)} 452C${x(th)} 492 ${x(kn)} 524 ${x(kn)} 562
     C${x(kn)} 610 ${x(ho)} 650 ${x(ho)} ${hemY}
     C${x((ho * 2 + hi) / 3)} ${hemY + 5} ${x((ho + hi * 2) / 3)} ${hemY + 5} ${x(hi)} ${hemY - 1}

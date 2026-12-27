@@ -31,6 +31,8 @@ export function makeItem(id: string, category: string, changes: Partial<Item> = 
     rank: null,
     tuck: null,
     collar: false,
+    sleeves: false,
+    buttons: false,
     tuck_rule: null,
     styles: [],
     ...changes,
@@ -43,6 +45,7 @@ export const shirt = makeItem('shirt', 'shirts', {
   styles: SHIRT_STYLES,
   tuck_rule: 'either',
   collar: true,
+  sleeves: true,
   formality: 2,
   part: { id: 'shirt', slot: 'top', k: 'shirt', col: '#eeeeee' },
 });
@@ -51,11 +54,14 @@ export const cardigan = makeItem('cardigan', 'knitwear', {
   styles: SHIRT_STYLES,
   tuck_rule: 'either',
   warmth: 4,
+  sleeves: true,
+  buttons: true,
   part: { id: 'cardigan', slot: 'top', k: 'cardigan', col: '#aa7744' },
 });
 export const jacket = makeItem('jacket', 'outerwear', {
   rank: 4,
   styles: ['open', 'mid', 'out'],
+  sleeves: true,
   part: { id: 'jacket', slot: 'outer', k: 'bomber', col: '#445522' },
 });
 export const dress = makeItem('dress', 'dresses', {

@@ -30,6 +30,16 @@ describe('OutfitPanel', () => {
     await userEvent.selectOptions(panel().getByLabelText('Collar style for Demo shirt'), 'Collar open');
     expect(panel().getByText('Demo shirt: open collar.')).toBeVisible();
   });
+  it('rolls the sleeves and opens the buttons of a cardigan', async () => {
+    await renderOutfit(['cardigan', 'jeans']);
+    await userEvent.selectOptions(panel().getByLabelText('Buttons of Demo cardigan'), 'Bottom 2 open');
+    expect(panel().getByText('Demo cardigan: bottom 2 open.')).toBeVisible();
+    await userEvent.selectOptions(panel().getByLabelText('Sleeves of Demo cardigan'), 'Sleeves rolled');
+    expect(panel().getByText('Demo cardigan: sleeves rolled.')).toBeVisible();
+    await userEvent.selectOptions(panel().getByLabelText('How to wear Demo cardigan'), 'Full tuck');
+    expect(panel().queryByLabelText('Buttons of Demo cardigan')).not.toBeInTheDocument();
+    expect(panel().getByLabelText('Sleeves of Demo cardigan')).toHaveDisplayValue('Sleeves rolled');
+  });
   it('changes the layer order', async () => {
     await renderOutfit(['tee', 'shirt']);
     expect(panel().getByRole('button', { name: 'Move Demo shirt outward' })).toBeDisabled();

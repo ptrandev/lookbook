@@ -93,11 +93,12 @@ def test_scarf_is_removed_with_the_jacket():
         assert not contains(without_jacket["svg"], gid)
 
 
-def test_tucked_shirt_is_drawn_before_trousers(garments):
+def test_only_an_outer_tuck_hangs_over_the_trousers(garments):
     shirt, trousers = garments[SHIRT]["draw"]["col"], garments[CHINO]["draw"]["col"]
-    tucked, untucked = draw_svg(SHIRT, CHINO, tucked={SHIRT: "full"}), draw_svg(SHIRT, CHINO)
-    assert tucked.index(shirt) < tucked.index(trousers)
-    assert untucked.index(shirt) > untucked.index(trousers)
+    covered = draw_svg(SHIRT, JACKET, CHINO, tucked={SHIRT: "full"})
+    shown = [draw_svg(SHIRT, CHINO, tucked={SHIRT: style}) for style in ("full", "out")]
+    assert covered.index(shirt) < covered.index(trousers)
+    assert all(svg.index(shirt) > svg.index(trousers) for svg in shown)
 
 
 def test_closed_jacket():

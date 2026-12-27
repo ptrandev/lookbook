@@ -3,7 +3,9 @@ import { cardigan, chinos, closet, dress, glasses, jacket, jeans, shirt, tee } f
 import {
   addLayer,
   movePiece,
+  buttonUp,
   openCollar,
+  rollSleeves,
   openSaved,
   outfitOfPhoto,
   removePiece,
@@ -66,7 +68,7 @@ describe('wearStyle', () => {
   const layers = { picked: ['tee', 'shirt'], tucked: { shirt: 'full+collar' } };
   it('untucks the layers over an untucked one', () => {
     expect(wearStyle(layers, tee, 'out', 'Untucked', closet)).toMatchObject({
-      tucked: { tee: 'out', shirt: 'out' },
+      tucked: { tee: 'out', shirt: 'out+collar' },
       message: 'Demo tee: untucked.',
     });
   });
@@ -89,6 +91,34 @@ describe('openCollar', () => {
       message: 'Demo shirt: open collar.',
     });
     expect(openCollar(outfit, shirt, false, closet).message).toBe('Demo shirt: buttoned collar.');
+  });
+});
+
+describe('rollSleeves', () => {
+  const layers = { picked: ['tee', 'shirt', 'cardigan'], tucked: { cardigan: 'out+sleeves+bottom1' } };
+  it('rolls the sleeves of one top', () => {
+    expect(rollSleeves(outfit, shirt, true, closet).message).toBe('Demo shirt: sleeves rolled.');
+  });
+  it('lets the sleeves of the layers over it down too', () => {
+    expect(rollSleeves(layers, shirt, false, closet)).toMatchObject({
+      tucked: { shirt: 'out', cardigan: 'out+bottom1' },
+      message: 'Demo shirt: sleeves down.',
+    });
+  });
+});
+
+describe('buttonUp', () => {
+  const layers = { picked: ['tee', 'cardigan'], tucked: { cardigan: 'out+sleeves' } };
+  it('opens and closes buttons and keeps the sleeves', () => {
+    const open = buttonUp(layers, cardigan, 'bottom2', closet);
+    expect(open).toMatchObject({
+      tucked: { cardigan: 'out+sleeves+bottom2' },
+      message: 'Demo cardigan: bottom 2 open.',
+    });
+    expect(buttonUp(open, cardigan, '', closet)).toMatchObject({
+      tucked: { cardigan: 'out+sleeves' },
+      message: 'Demo cardigan: all buttoned.',
+    });
   });
 });
 

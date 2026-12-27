@@ -1,3 +1,5 @@
+import type { Buttoning } from './buttonings.ts';
+
 /** [x, y], or [y, value] in a profile. */
 export type Point = readonly [number, number];
 /** Map a distance from the center line, at height y, to a new distance. */
@@ -174,6 +176,10 @@ export interface Piece {
   open?: boolean;
   /** Top buttons open. */
   undone?: boolean;
+  /** Long sleeves rolled to just below the elbow. */
+  rolled?: boolean;
+  /** Which buttons of a closed cardigan are open. */
+  buttoning?: Buttoning;
   tied?: boolean;
   /** The collar lies open. */
   apart?: boolean;

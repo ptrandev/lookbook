@@ -4,7 +4,7 @@ import { CENTER, at, beside, both, left, path, repeat, right, through } from './
 import { ease, hem } from './measure.ts';
 import { person } from './person.ts';
 import { blob, dot, line } from './svg.ts';
-import { tuckEdge } from './torso.ts';
+import { slackEdge, tuckEdge } from './torso.ts';
 import type { PartTuck, Piece, Point } from './types.ts';
 
 export const armhole = (e: number, color: string) =>
@@ -27,34 +27,37 @@ export const bust = (color: string) =>
       )
     : '';
 
-/** Folds from the armholes and above the hem. A front tuck has its own folds above the hem. */
+/** Folds from the armholes and above the hem. A tuck has its own folds above the hem. */
 export function folds(it: Piece, tuck: number, e = ease(it)): string {
   const y = tuck || hem(it);
   const side = (s: number) => {
     const x = (v: number) => at(s, v);
     const chest = person.curved ? '' : `M${x(50)} 212C${x(44)} 226 ${x(34)} 232 ${x(26)} 234`;
-    const low = it.front ? '' : `M${x(54.5 + e)} ${y - 40}C${x(46)} ${y - 52} ${x(38)} ${y - 58} ${x(30)} ${y - 74}`;
+    const low =
+      it.front || tuck ? '' : `M${x(54.5 + e)} ${y - 40}C${x(46)} ${y - 52} ${x(38)} ${y - 58} ${x(30)} ${y - 74}`;
     return line(`M${x(54.5 + e)} 262C${x(44)} 276 ${x(36)} 282 ${x(24)} 284${low}${chest}`, crease(it.col), 1.6, 0.4);
   };
   return both(side) + bust(it.col);
 }
 
-/** Folds above the waistband of a full tuck. */
+/** Folds above the waistband of a full tuck, where the slack of the cloth hangs over. */
 export const gathers = (y: number, color: string) =>
   line(
-    path`M${left(40)} ${y + 6}C${left(38)} ${y - 8} ${left(34)} ${y - 16} ${left(28)} ${y - 24}
-    M${right(36)} ${y + 6}C${right(35)} ${y - 8} ${right(31)} ${y - 14} ${right(26)} ${y - 22}M${left(16)} ${y + 6}
-    L${left(14)} ${y - 14}M${right(18)} ${y + 6}L${right(17)} ${y - 12}`,
+    path`M${left(47)} ${y + 1}C${left(50)} ${y - 9} ${left(48)} ${y - 18} ${left(41)} ${y - 27}
+    M${left(29)} ${y + 5}C${left(32)} ${y - 4} ${left(30)} ${y - 13} ${left(24)} ${y - 21}
+    M${left(14)} ${y + 2}C${left(15)} ${y - 4} ${left(14)} ${y - 9} ${left(12)} ${y - 13}
+    M${right(16)} ${y + 2}C${right(18)} ${y - 6} ${right(17)} ${y - 12} ${right(14)} ${y - 18}
+    M${right(34)} ${y + 5}C${right(38)} ${y - 6} ${right(36)} ${y - 16} ${right(29)} ${y - 25}
+    M${right(50)} ${y + 1}C${right(53)} ${y - 6} ${right(52)} ${y - 13} ${right(47)} ${y - 20}`,
     crease(color),
     1.5,
-    0.6,
+    0.55,
   );
 
 type Pleat = readonly [number, number, number, number, number, number];
 
-/** A strip along the edge of a front or half tuck. It gets thinner toward both ends and the gathered spot. */
-function alongEdge(it: Piece, tuck: PartTuck, width: number, side: number): string {
-  const edge = tuckEdge(tuck, ease(it), hem(it));
+/** A strip along the edge of a tuck. It gets thinner toward both ends and the gathered spot. */
+function alongEdge(edge: Point[], width: number, side: number): string {
   const last = edge.length - 1;
   const strip = edge.map((point, i): [Point, number] => [
     point,
@@ -85,14 +88,20 @@ const pleat = (s: number, y: number, [x1, y1, x2, y2, x3, y3]: Pleat) =>
 /** Folds that spread out from a front or half tuck, and the shade of the cloth that rolls under at its edge. */
 export function spread(it: Piece, tuck: PartTuck): string {
   const { y } = tuck;
+  const edge = tuckEdge(tuck, ease(it), hem(it));
   const pleats = PLEATS.left.map((p) => pleat(-1, y, p)).join('') + PLEATS.right.map((p) => pleat(1, y, p)).join('');
-  return (
-    blob(alongEdge(it, tuck, 5, 1), crease(it.col), 'opacity=".22"') + blob(pleats, crease(it.col), 'opacity=".5"')
-  );
+  return blob(alongEdge(edge, 5, 1), crease(it.col), 'opacity=".22"') + blob(pleats, crease(it.col), 'opacity=".5"');
 }
 
 /** Shadow on the bottom. It ends at the corners, which can hang out beside the bottom. */
-export const tuckShadow = (it: Piece, tuck: PartTuck) => blob(alongEdge(it, tuck, 6, -1), '#0b1020', 'opacity=".16"');
+const shadowBelow = (edge: Point[], width: number) => blob(alongEdge(edge, width, -1), '#0b1020', 'opacity=".16"');
+export const tuckShadow = (it: Piece, tuck: PartTuck) => shadowBelow(tuckEdge(tuck, ease(it), hem(it)), 6);
+
+/** Put a shadow below the slack of a full tuck, and shade the cloth where it rolls under. */
+export function withSlack(it: Piece, y: number, drawing: string): string {
+  const edge = slackEdge(ease(it), y);
+  return shadowBelow(edge, 4) + drawing + blob(alongEdge(edge, 4, 1), crease(it.col), 'opacity=".22"');
+}
 
 /** A row of buttons down the center. */
 export const buttons = (from: number, to: number, count: number, color: string, radius = 2.1) =>
@@ -105,6 +114,18 @@ export const ribBand = (e: number, hemY: number, height: number, color: string) 
     C${right(30)} ${hemY + 8} ${left(30)} ${hemY + 8} ${left(54.5 + e)} ${hemY + 3}Z`,
     color,
   );
+
+/** Ribbed hem of one half of an open front. */
+export function splitRib(side: number, e: number, y: number, gap: number, color: string): string {
+  const x = (v: number) => at(side, v);
+  const outer = 58.5 + e;
+  const top = y - 14;
+  return rib(
+    path`M${x(outer)} ${top}C${x(60)} ${top + 5} ${x(gap + 14)} ${top + 5} ${x(gap)} ${top + 3}
+    V${y + 3}C${x(gap + 14)} ${y + 6} ${x(60)} ${y + 6} ${x(outer - 3)} ${y + 1}Z`,
+    color,
+  );
+}
 
 export function rolledEdge(it: Piece): string {
   const e = ease(it);

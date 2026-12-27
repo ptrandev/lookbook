@@ -1,12 +1,12 @@
 import { panel, shape } from './cloth.ts';
 import { crease } from './color.ts';
 import { armhole, buttons, chestPocket, crewRib, folds, gathers, ribBand } from './details.ts';
-import { CENTER, WAIST, at, both, left, path, right } from './geometry.ts';
+import { CENTER, at, both, left, path, right } from './geometry.ts';
 import { emblem } from './marks.ts';
 import { ease, hem, neckline } from './measure.ts';
 import { ralphTuck } from './ralph.ts';
 import { blob, dot, line } from './svg.ts';
-import { hemEdge, roundNeck, torso, vNeck } from './torso.ts';
+import { hemEdge, roundNeck, torso, tuckedHem, vNeck } from './torso.ts';
 import type { Piece } from './types.ts';
 
 // `tuck` is the y of the waistband when the whole hem is tucked in, otherwise 0.
@@ -15,11 +15,8 @@ export function tank(it: Piece, tuck: number): string {
   const e = ease(it);
   const y = hem(it);
   const stitch = crease(it.col);
-  const side = (it.covered ? 48 : 56.5) + e; // see tuckedHem
-  const end = it.covered ? WAIST - 6 : WAIST;
   const bottom = tuck
-    ? path`C${left(side)} ${tuck - 42} ${left(side)} ${tuck - 18} ${left(end)} ${tuck + 8}
-      L${right(end)} ${tuck + 8}C${right(side)} ${tuck - 18} ${right(side)} ${tuck - 42} ${right(56.5 + e)} 244`
+    ? tuckedHem(e - 2, tuck, it.covered, 244)
     : path`C${left(54.5 + e)} 290 ${left(54.5 + e)} ${y - 50} ${left(55.5 + e)} ${y}
       C${left(30)} ${y + 5} ${right(30)} ${y + 5} ${right(55.5 + e)} ${y}
       C${right(54.5 + e)} ${y - 50} ${right(54.5 + e)} 290 ${right(56.5 + e)} 244`;

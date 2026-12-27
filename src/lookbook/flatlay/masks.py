@@ -16,6 +16,11 @@ from lookbook.types import Garment
 Mask: TypeAlias = Image.Image
 Size: TypeAlias = tuple[int, int]
 
+ARMPIT = 11  # inches below the neck point
+CENTER = 3  # inches from the center line that are always part of the body
+SHORTEST = 6  # inches from the center line to the side of a narrow body
+USUAL_SIDE = 9.6  # the same for a body that the sleeves cover
+
 
 def opaque_mask(im: Picture, above: int = 128) -> Mask:
     """Return a mask of the pixels with alpha above the threshold."""
@@ -47,6 +52,33 @@ def body_spans(im: Picture) -> list[tuple[int, int]]:
         gap = row.find(b"\0", middle)
         out.append((row.rfind(b"\0", 0, middle) + 1, (gap if gap >= 0 else w) - 1))
     return out
+
+
+def body_side(im: Picture, side: int, long: bool) -> list[float]:
+    """Return the distance from the center line to the side of the body for each row, without the sleeve.
+
+    Where a long sleeve touches the body, this uses the closest row with a gap between them.
+    Rows below the hem have the distance 0, or a short one beside a curved hem.
+    """
+    data, w, middle = opaque_mask(im, 40).tobytes(), im.width, im.width // 2
+    reaches, gaps = [], []
+    for y in range(im.height):
+        row = data[y * w + middle : (y + 1) * w] if side > 0 else data[y * w : y * w + middle + 1][::-1]
+        end = row.find(b"\0", CENTER * PPI)
+        reaches.append(len(row) if end < 0 else 0 if end == CENTER * PPI else end)
+        beside = row.count(b"\xff", reaches[y]) > PPI / 2
+        if y > ARMPIT * PPI and reaches[y] > SHORTEST * PPI and beside == long:
+            gaps.append(y)
+    usual = min(USUAL_SIDE * PPI, 0.8 * max(reaches))
+    first, last = (gaps[0], gaps[-1]) if gaps else (0, 0)
+
+    def side_at(y: int) -> float:
+        if reaches[y] < SHORTEST * PPI or not gaps:
+            return min(reaches[y], usual)
+        # A short sleeve ends above the last row of the body.
+        return min(reaches[y], reaches[min(last, max(first, y))] if long else reaches[last] + PPI / 2)
+
+    return [side_at(y) for y in range(im.height)]
 
 
 def body_mask(g: Garment, im: Picture) -> Mask | None:

@@ -344,6 +344,8 @@ export interface components {
       always_worn: boolean;
       /** Brand */
       brand: string;
+      /** Buttons */
+      buttons: boolean;
       /** Category */
       category: string;
       /** Collar */
@@ -374,6 +376,8 @@ export interface components {
       retired: boolean;
       /** Shop */
       shop: string | null;
+      /** Sleeves */
+      sleeves: boolean;
       /** Specs */
       specs: [string, [string, string][]][];
       /** Stamp */

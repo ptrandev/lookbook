@@ -37,7 +37,7 @@ describe('drawings match the stored hashes', () => {
 
   it.each(['chino', 'skirt'])('tuck styles over the %s', (name) => {
     const bottom = name === 'skirt' ? SKIRT : CHINO;
-    const styles = ['out', 'full', 'front', 'half', 'roll', 'ralph', 'open', 'full+undone'];
+    const styles = ['out', 'full', 'front', 'half', 'roll', 'ralph', 'open', 'full+collar'];
     const drawn = styles.map((style) => [
       style,
       ...[TEE, SHIRT, SWEATER, sample.CARDIGAN].map((it) => check(draw([it, bottom], { [it.id]: style }))),

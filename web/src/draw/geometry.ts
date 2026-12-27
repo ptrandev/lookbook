@@ -52,6 +52,25 @@ export function along(first: Point, ...rest: Point[]): (y: number) => number {
   };
 }
 
+type Cubic = readonly [number, number, number, number];
+
+const cubic = (t: number, [a, b, c, d]: Cubic) => {
+  const u = 1 - t;
+  return u * u * u * a + 3 * u * u * t * b + 3 * u * t * t * c + t * t * t * d;
+};
+
+/** Distance from the center at height y of a cubic curve that runs downward. */
+export function curveAt(y: number, heights: Cubic, distances: Cubic): number {
+  let low = 0;
+  let high = 1;
+  for (let i = 0; i < 20; i++) {
+    const middle = (low + high) / 2;
+    if (cubic(middle, heights) < y) low = middle;
+    else high = middle;
+  }
+  return cubic(low, distances);
+}
+
 export const lerp = (a: Point, b: Point, t: number): Point => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
 
 /** Smooth curve through the points. The path has to be at the first point already. */

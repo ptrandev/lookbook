@@ -1,7 +1,8 @@
 // Pure functions that change the current outfit. Each returns the new outfit with a status message.
 
+import type { Buttoning } from '../draw/buttonings.ts';
 import { fullName, isBottom, isDress, isTop, label, sortLayers, piecesOf, type Closet } from './pieces.ts';
-import { hasOpenCollar, hemOf, isLoose, settle, withCollar } from './settle.ts';
+import { hasRolledSleeves, hemOf, isLoose, settle, withButtoning, withCollar, withHem, withSleeves } from './settle.ts';
 import { isSameSlot } from './slots.ts';
 import type { Item, SavedOutfit, Tucks, WornPhoto } from './types.ts';
 
@@ -96,9 +97,9 @@ export function wearStyle(outfit: Outfit, piece: Item, style: string, styleName:
   const tops = piecesOf(picked, closet).filter(isTop);
   const now = settle(piecesOf(picked, closet), tucked);
   const at = tops.indexOf(piece);
-  const next = { ...tucked, [piece.id]: withCollar(style, hasOpenCollar(now[piece.id])) };
+  const next = { ...tucked, [piece.id]: withHem(now[piece.id] ?? '', style) };
   if (isLoose(style) && piece.category !== 'outerwear') {
-    for (const { id } of tops.slice(at + 1)) if (!isLoose(now[id] ?? '')) next[id] = 'out';
+    for (const { id } of tops.slice(at + 1)) if (!isLoose(now[id] ?? '')) next[id] = withHem(now[id] ?? '', 'out');
   }
   const along = !isLoose(style) && at > 0 ? ', with the layers under it tucked in' : '';
   return { picked, tucked: next, message: `${label(piece)}: ${styleName.toLowerCase()}${along}.` };
@@ -110,6 +111,35 @@ export function openCollar({ picked, tucked }: Outfit, piece: Item, open: boolea
     picked,
     tucked: { ...tucked, [piece.id]: withCollar(now, open) },
     message: `${label(piece)}: ${open ? 'open' : 'buttoned'} collar.`,
+  };
+}
+
+/** Rolls the sleeves of a top up or down. If they go down, the sleeves of the layers over it go down too. */
+export function rollSleeves({ picked, tucked }: Outfit, piece: Item, rolled: boolean, closet: Closet): Change {
+  const pieces = piecesOf(picked, closet);
+  const now = settle(pieces, tucked);
+  const tops = pieces.filter(isTop);
+  const next = { ...tucked, [piece.id]: withSleeves(now[piece.id] ?? '', rolled) };
+  for (const { id } of rolled ? [] : tops.slice(tops.indexOf(piece) + 1)) {
+    if (hasRolledSleeves(now[id])) next[id] = withSleeves(now[id] ?? '', false);
+  }
+  return { picked, tucked: next, message: `${label(piece)}: sleeves ${rolled ? 'rolled' : 'down'}.` };
+}
+
+/** Names for the ways to button a cardigan. '' closes all buttons. */
+export const BUTTONING_NAMES: Record<Buttoning | '', string> = {
+  '': 'All buttoned',
+  bottom1: 'Bottom 1 open',
+  bottom2: 'Bottom 2 open',
+  middle: 'Middle only',
+};
+
+export function buttonUp({ picked, tucked }: Outfit, piece: Item, buttoning: Buttoning | '', closet: Closet): Change {
+  const now = settle(piecesOf(picked, closet), tucked)[piece.id] ?? '';
+  return {
+    picked,
+    tucked: { ...tucked, [piece.id]: withButtoning(now, buttoning || undefined) },
+    message: `${label(piece)}: ${BUTTONING_NAMES[buttoning].toLowerCase()}.`,
   };
 }
 
