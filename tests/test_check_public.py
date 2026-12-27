@@ -49,6 +49,9 @@ def test_images_belong_in_docs_images():
     assert len(find_reasons("", "docs/page.png")) == 1
     assert len(find_reasons("", "src/lookbook/demo/photos/a.JPG")) == 1
     assert len(find_reasons("\0\1", "docs/images/notes.txt")) == 1
+    assert find_reasons("\0\1", "video/voice/open0.flac") == []
+    assert len(find_reasons("\0\1", "video/voice/photo.jpg")) == 1
+    assert len(find_reasons("\0\1", "video/cardigan.jpg")) == 1
 
 
 def test_reports_terms_from_the_closet(tmp_path, monkeypatch):
