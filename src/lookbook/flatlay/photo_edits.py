@@ -3,14 +3,16 @@
 Cutouts show a closed garment laid flat, with the neck point at the top center.
 """
 
+import math
 from collections.abc import Callable
 
 from PIL import Image, ImageChops, ImageDraw, ImageEnhance, ImageFilter
 
 from lookbook.flatlay.front_tuck import tuck_front
-from lookbook.flatlay.masks import half_width
+from lookbook.flatlay.full_tuck import tuck_with_slack
+from lookbook.flatlay.masks import body_side, half_width
 from lookbook.flatlay.pieces import Picture, Waist
-from lookbook.flatlay.rules import sleeve
+from lookbook.flatlay.rules import has_long_sleeves, sleeve
 from lookbook.flatlay.sizes import PPI
 from lookbook.types import Garment
 
@@ -71,6 +73,34 @@ def v_neck_gap(neck: tuple[float, float], opening: Callable[[float], float]) -> 
     return gap
 
 
+def button_heights(neck: float, hem: float, count: int) -> list[float]:
+    """Return the heights of a cardigan's buttons in inches. The drawing spaces them in the same way."""
+    first, last = neck + 1, hem - 1.6
+    return [first + (last - first) * i / (count - 1) for i in range(count)]
+
+
+def closed_buttons(buttoning: str, count: int) -> tuple[int, int]:
+    """Return the first and last closed button. At least one stays closed."""
+    last = count - 1
+    if buttoning == "middle":
+        first = min(1, last - 1)
+        return first, max(first, last - 2)
+    return 0, max(0, last - (1 if buttoning == "bottom1" else 2))
+
+
+def parted_gap(button: float, hem: float) -> Callable[[float], float]:
+    """Return a function for half the gap below the last closed button, which is at `button` inches."""
+    start = button + 0.5
+    wide = min(2, 0.3 + (hem - button) * 0.17)
+
+    def gap(t: float) -> float:
+        share: float = min(1, max(0, (t - start) / (hem - start)))
+        width: float = wide * share**0.9
+        return width
+
+    return gap
+
+
 def open_front(im: Picture, gap_at: Callable[[float], float]) -> Picture:
     """Move the front edges apart by `gap_at` and leave the sides and sleeves in place."""
     fine = 4  # supersample horizontally to smooth the slanted edges
@@ -111,37 +141,26 @@ def apply_tuck(im: Picture, g: Garment, style: str, waist: Waist | None) -> None
     """Apply a tuck style to a closed top, in place."""
     half, height = waist or USUAL_WAIST
     if style in ("full", "ralph"):
-        tuck_in(im, g, (half, height))
+        long = has_long_sleeves(g)
+        tuck_with_slack(im, (half, height), {side: body_side(im, side, long) for side in (-1, 1)})
     elif style == "roll":
-        roll_hem(im, g, (half, height))
+        roll_hem(im, g, height)
     elif style in ("front", "half"):
         rows = range(im.height)
         edges = {side: body_edges(im, g, rows, side) for side in (-1, 1)}
         tuck_front(im, g, (half, height), edges, half=style == "half")
 
 
-def tuck_in(im: Picture, g: Garment, waist: Waist, narrow: bool = True) -> None:
-    """Narrow the body into the waistband and remove what is below it, in place. Sleeves are kept.
-
-    The body keeps its width if `narrow` is false.
-    """
-    half, height = waist
-    middle, alpha = im.width // 2, im.getchannel("A")
-    start, belt = int((height - 3.2) * PPI), int(height * PPI)
-    rows = range(max(0, start), im.height)
+def cut_below(im: Picture, g: Garment, height: float) -> None:
+    """Remove the body below this height in inches, in place. Sleeves are kept."""
+    middle, end = im.width // 2, int(height * PPI)
+    rows = range(min(im.height, math.ceil(end + 0.5 * PPI)), im.height)
     mask = Image.new("L", im.size, 255)
     d = ImageDraw.Draw(mask)
     for side in (-1, 1):
         for y, edge in zip(rows, body_edges(im, g, rows, side), strict=True):
-            inner = 0.0
-            if y < belt + (0.6 if narrow else 0.5) * PPI:
-                t = min(1, max(0, (y - start) / (belt - start)))
-                inner = half + max(0, 1 - t * t) ** 0.5 * 2.4 * PPI if narrow else im.width
-            if edge > inner:
-                d.line((middle + side * inner, y, middle + side * edge, y), fill=0)
-    if narrow:
-        im.paste(blend_shadow(im, waistband_shadow(im, half, belt)), (0, 0))
-    im.putalpha(ImageChops.multiply(alpha, mask.filter(ImageFilter.GaussianBlur(0.8))))
+            d.line((middle, y, middle + side * edge, y), fill=0)
+    im.putalpha(ImageChops.multiply(im.getchannel("A"), mask.filter(ImageFilter.GaussianBlur(0.8))))
 
 
 def body_edges(im: Picture, g: Garment, rows: range, side: int) -> list[float]:
@@ -170,22 +189,11 @@ def body_edges(im: Picture, g: Garment, rows: range, side: int) -> list[float]:
     ]
 
 
-def waistband_shadow(im: Picture, half: float, belt: int) -> Image.Image:
-    """Return a mask for the shadow just above the waistband."""
-    middle, shade = im.width // 2, Image.new("L", im.size, 0)
-    d = ImageDraw.Draw(shade)
-    for y in range(max(0, int(belt - 1.2 * PPI)), min(im.height, int(belt + PPI) + 1)):
-        depth: float = min(1, max(0, 1 - (belt - y) / (1.2 * PPI))) ** 1.5
-        d.line((middle - half + 0.7 * PPI, y, middle + half - 0.7 * PPI, y), fill=round(60 * depth))
-    return shade.filter(ImageFilter.GaussianBlur(0.35 * PPI))
-
-
-def roll_hem(im: Picture, g: Garment, waist: Waist) -> None:
-    """Roll the hem up to just below the waistband, in place."""
-    half, height = waist
+def roll_hem(im: Picture, g: Garment, height: float) -> None:
+    """Roll the hem up to just below the waistband at `height` inches, in place."""
     before, middle, low = im.getchannel("A"), im.width / 2, (height + 1.1) * PPI
     side = min(half_width(im, at / 100) for at in range(60, 86, 5))
-    tuck_in(im, g, (half, height + 0.7), narrow=False)
+    cut_below(im, g, height + 0.7)
     round_off = Image.new("L", im.size, 255)
     corner, d = 0.9 * PPI, ImageDraw.Draw(round_off)
     for s in (-1, 1):  # round the corners unless a sleeve touches them

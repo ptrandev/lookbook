@@ -1,12 +1,12 @@
 import { panel, rib } from './cloth.ts';
 import { crease, mix } from './color.ts';
-import { MOCK_NECK, armhole, buttons, crewRib, folds, gathers, raglan, ribBand, vRib } from './details.ts';
-import { CENTER, at, both, left, path, right } from './geometry.ts';
+import { MOCK_NECK, armhole, buttons, crewRib, folds, gathers, raglan, ribBand, splitRib, vRib } from './details.ts';
+import { CENTER, at, both, curveAt, left, path, right } from './geometry.ts';
 import { emblem } from './marks.ts';
 import { ease, hem, neckline } from './measure.ts';
 import { ralphTuck } from './ralph.ts';
 import { blob, dot, line } from './svg.ts';
-import { hemEdge, roundNeck, torso, vNeck } from './torso.ts';
+import { hemEdge, roundNeck, torso, vNeck, type Parting } from './torso.ts';
 import type { Piece } from './types.ts';
 
 function neckRib(it: Piece, n: number): string {
@@ -101,7 +101,7 @@ const ralphCardigan = (it: Piece, tuck: number, v: number, trim: string) =>
     radius: 3,
   });
 
-/** The band and buttons of a cardigan with a front or half tuck, down to the waistband at `waist`. */
+/** The band and buttons of a tucked cardigan, down to the waistband at `waist`. */
 function tuckedBand(it: Piece, v: number, trim: string, waist: number): string {
   const shown = buttonHeights(it, v).filter((height) => height < waist - 6);
   return (
@@ -111,23 +111,80 @@ function tuckedBand(it: Piece, v: number, trim: string, waist: number): string {
   );
 }
 
+/** The first and last closed button of a cardigan with this many buttons. At least one stays closed. */
+function closedButtons({ buttoning }: Piece, count: number): [number, number] {
+  const last = count - 1;
+  if (buttoning === 'bottom1') return [0, Math.max(0, last - 1)];
+  if (buttoning === 'bottom2') return [0, Math.max(0, last - 2)];
+  return buttoning === 'middle' ? [Math.min(1, last - 1), Math.max(Math.min(1, last - 1), last - 2)] : [0, last];
+}
+
+/** The V and the lower opening of a cardigan that is only partly buttoned. */
+interface Buttoned {
+  /** Heights of all buttons, and of the first and last closed one. */
+  heights: number[];
+  first: number;
+  last: number;
+  /** y where the neckline ends. */
+  v: number;
+  parting: Parting | undefined;
+}
+
+function buttoned(it: Piece): Buttoned {
+  const own = it.v ?? 238;
+  const y = hem(it);
+  const heights = buttonHeights(it, own);
+  const [from, to] = closedButtons(it, heights.length);
+  const [first = own, last = y] = [heights[from], heights[to]];
+  const parting = it.buttoning && { from: last + 5, gap: Math.min(20, 3 + (y - last) * 0.17) };
+  return { heights, first, last, v: from ? first - 10 : own, parting };
+}
+
+/** The rib, the button band and the buttons of a cardigan whose lower buttons are open. */
+function partedFront(it: Piece, { heights, first, last, v }: Buttoned, { from, gap }: Parting, trim: string): string {
+  const y = hem(it);
+  const reach = y - from;
+  const strip = (s: number) => {
+    const x = (distance: number) => at(s, distance);
+    return rib(
+      path`M${x(0)} ${from}C${x(2)} ${from + reach * 0.3} ${x(gap)} ${y - reach * 0.35} ${x(gap)} ${y + 4}H${x(gap + 10)}
+        C${x(gap + 10)} ${y - reach * 0.35} ${x(11)} ${from + reach * 0.3} ${x(6)} ${from - 4}H${x(0)}Z`,
+      trim,
+    );
+  };
+  const edge = (height: number) => {
+    if (height > last) {
+      return 5 + curveAt(height, [from, from + reach * 0.3, y - reach * 0.35, y + 4], [0, 2, gap, gap]);
+    }
+    return height < first ? 3.5 + curveAt(height, [150, 188, v - 29, v + 1], [20, 15, 9, -2]) : 0;
+  };
+  return (
+    both((s) => splitRib(s, ease(it) - 2.5, y, gap, it.col) + strip(s)) +
+    closedBand(trim, v, last + 7) +
+    heights.map((height) => dot(left(edge(height)), height, 3, buttonColor(it))).join('')
+  );
+}
+
 export function cardigan(it: Piece, tuck: number): string {
   const e = ease(it);
   const y = hem(it);
-  const v = it.v ?? 238;
+  const closing = buttoned(it);
+  const { v, parting } = closing;
   const trim = it.trim ?? mix(it.col, 0.05);
   if (it.tuck === 'ralph') return ralphCardigan(it, tuck, v, trim);
   const rolled = it.tuck === 'roll';
+  const waist = it.front?.y ?? tuck;
   const d = path`M${left(25)} 150C${left(44)} 159 ${left(58.5 + e)} 166 ${left(77 + e * 0.6)} 183
-    C${left(72 + e * 0.6)} 206 ${left(61.5 + e)} 226 ${left(58.5 + e)} 246${hemEdge(it, e, y, 0)}
+    C${left(72 + e * 0.6)} 206 ${left(61.5 + e)} 226 ${left(58.5 + e)} 246${hemEdge(it, e, y, tuck, false, parting)}
     C${right(61.5 + e)} 226 ${right(72 + e * 0.6)} 206 ${right(77 + e * 0.6)} 183
     C${right(58.5 + e)} 166 ${right(44)} 159 ${right(25)} 150C${right(20)} 188 ${right(10)} ${v - 26} 180 ${v}
     C${left(10)} ${v - 26} ${left(20)} 188 ${left(25)} 150Z`;
   const inner =
-    folds(it, 0) +
+    folds(it, tuck) +
     armhole(e, it.col) +
     (it.pocket && !it.front ? both((s) => patchPocket(it, s, y, 18, 52)) : '') +
-    (it.front ? tuckedBand(it, v, trim, it.front.y) : '');
+    (waist ? tuckedBand(it, v, trim, waist) : '') +
+    (tuck ? gathers(tuck, it.col) : '');
   const neckBand = (s: number) => {
     const x = (distance: number) => at(s, distance);
     return rib(
@@ -140,8 +197,9 @@ export function cardigan(it: Piece, tuck: number): string {
     closedBand(trim, v, y + (rolled ? 2 : 7)) + buttons(v + 10, y - 6, it.nb ?? 5, buttonColor(it), 3);
   return (
     panel(it, d, { pat: it.pat || 'knit', inner }) +
-    (rolled || it.front ? '' : ribBand(e, y, 15, it.col)) +
+    (rolled || waist || parting ? '' : ribBand(e, y, 15, it.col)) +
     both(neckBand) +
-    (it.front ? '' : front())
+    (parting ? partedFront(it, closing, parting, trim) : '') +
+    (waist || parting ? '' : front())
   );
 }

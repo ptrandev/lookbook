@@ -1,11 +1,13 @@
 // Turn a list of garments into the layers of a figure.
 
+import { BUTTONINGS } from './buttonings.ts';
 import { garments } from './clean.ts';
 import { ease, hang, hem, isJacket, waistY } from './measure.ts';
 import { person } from './person.ts';
 import type { Cover, Piece, Slot } from './types.ts';
 
-/** How each top is worn, by id: 'out', 'full', 'front', 'half', 'roll', 'ralph', 'open' or 'mid'. '+undone' opens the top buttons. */
+/** How each top is worn, by id: 'out', 'full', 'front', 'half', 'roll', 'ralph', 'open' or 'mid'. '+collar' opens the top buttons,
+ *  '+sleeves' rolls the sleeves, and '+bottom1', '+bottom2' or '+middle' opens some buttons of a cardigan. */
 export type Tucks = Partial<Record<string, string>>;
 
 type Extra = Partial<Record<Exclude<Slot, 'top'>, Piece>>;
@@ -43,8 +45,15 @@ const plainShirt = () =>
   plain({ slot: 'top', k: 'shirt', len: 29, cut: 'regular', neck: 'point', long: true }, { tuck: 'full' });
 
 function withTuck(it: Piece, tucks: Tucks): Piece {
-  const [tuck, undone] = (tucks[it.id] ?? 'out').split('+');
-  return { ...it, tuck, undone: Boolean(undone), open: tuck === 'open' };
+  const [tuck, ...more] = (tucks[it.id] ?? 'out').split('+');
+  return {
+    ...it,
+    tuck,
+    open: tuck === 'open',
+    undone: more.includes('collar'),
+    rolled: it.long === true && more.includes('sleeves'),
+    buttoning: tuck === 'out' ? BUTTONINGS.find((name) => more.includes(name)) : undefined,
+  };
 }
 
 /** Add a plain top if there is none, or a tank below an open front on a curved body. */

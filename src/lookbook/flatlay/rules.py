@@ -39,6 +39,8 @@ STYLES = {
     "ralph": "Ralph tuck",
     "roll": "Rolled hem",
 }
+# Ways to button a cardigan part of the way: the last button open, the last two, or only the middle ones closed
+BUTTONING = ("bottom1", "bottom2", "middle")
 TUCKS = ("full", "front", "half", "ralph")  # styles that need a waistband
 # Defaults for garments without `look.sleeve`
 SLEEVES = {"tshirts": "short", "polos": "short", "underlayers": "sleeveless", "dresses": "sleeveless"}
@@ -81,6 +83,24 @@ def has_open_collar(g: Garment) -> bool:
     return g["category"] not in ("outerwear", "dresses") and neckline(g) in ("point", "spread", "button-down", "polo")
 
 
+def has_long_sleeves(g: Garment) -> bool:
+    """Return whether the garment has sleeves that can be rolled."""
+    return sleeve(g).startswith("long")
+
+
+def has_open_buttons(g: Garment) -> bool:
+    """Return whether some of the buttons can stay open. That applies to cardigans without a zip."""
+    closure = get_look(g).get("closure") or "button"
+    return g["category"] == "knitwear" and opens(g) and draw_kind(g) != "vest" and "zip" not in closure
+
+
+def extras(g: Garment) -> list[str]:
+    """Return what can follow a tuck style after a `+`, in the order that `settle` writes them."""
+    buttoning = BUTTONING if has_open_buttons(g) else ()
+    allowed = (("collar", has_open_collar(g)), ("sleeves", has_long_sleeves(g)))
+    return [*(name for name, fits in allowed if fits), *buttoning]
+
+
 def rank(g: Garment) -> float:
     """Return the sort key for layering, from the skin outward."""
     over = g["category"] == "dresses" or (g["category"] == "knitwear" and opens(g))
@@ -112,12 +132,12 @@ def tuck_style(top: Garment, tuck: Tuck) -> str | None:
     return "full" if usual or named or (rule == "either" and tuck is True) else None
 
 
-def parse_style(g: Garment, value: str) -> tuple[str, bool]:
-    """Split a style such as `full+collar` into (style, open collar) and validate it."""
-    style, _, more = value.partition("+")
-    if style in styles(g) and (not more or (more == "collar" and has_open_collar(g))):
-        return style, bool(more)
-    hint = ". Add +collar for an open collar" if has_open_collar(g) else ""
+def parse_style(g: Garment, value: str) -> tuple[str, list[str]]:
+    """Split a style such as `full+collar+sleeves` into the tuck style and its extras, and validate it."""
+    style, *more = value.split("+")
+    if style in styles(g) and all(name in extras(g) for name in more) and sum(name in BUTTONING for name in more) < 2:
+        return style, more
+    hint = f". You can add {', '.join(f'+{name}' for name in extras(g))}" if extras(g) else ""
     raise closet.ClosetError(f"Replace tuck style {value!r} for {g['id']} with one of {', '.join(styles(g))}{hint}")
 
 
@@ -128,21 +148,28 @@ def settle(tops: Sequence[Garment], tuck: Tuck, closed: bool = False, tie: bool 
     - Tucking a layer also tucks the layers under it.
     - A top over a dress can't be tucked.
     - `+collar` is dropped for open fronts, ralph tucks, and shirts worn with a tie.
+    - Rolling the sleeves of a layer also rolls the long sleeves under it.
+    - Open buttons, such as `+bottom1`, only apply to a closed cardigan that hangs out.
     """
     out: Tucked = {}
-    over = False  # whether a layer above is tucked in
+    over = rolled = False  # whether a layer above is tucked in, or has its sleeves rolled
     for n, g in reversed(list(enumerate(tops))):
         shirt, jacket = g["category"] == "shirts", g["category"] == "outerwear"
         hangs = jacket or (shirt and n == len(tops) - 1 and not tie)
         usual = "open" if hangs and n and not closed and "open" in styles(g) else "out"
-        style, collar = parse_style(g, tuck_style(g, tuck) or usual)
+        style, more = parse_style(g, tuck_style(g, tuck) or usual)
         if style in TUCKS and any(t["category"] == "dresses" for t in tops[:n]):
             style = "out"
         if over and not jacket:
             style = "full"
         over = over or style in TUCKS
-        undone = collar and style not in ("open", "ralph") and not (tie and shirt)
-        out[g["id"]] = f"{style}+collar" if undone else style
+        rolled = rolled or "sleeves" in more
+        keeps = {
+            "collar": "collar" in more and style not in ("open", "ralph") and not (tie and shirt),
+            "sleeves": rolled,
+            **{name: name in more and style == "out" for name in BUTTONING},
+        }
+        out[g["id"]] = "+".join([style, *(name for name in extras(g) if keeps[name])])
     return dict(reversed(out.items()))
 
 

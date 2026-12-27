@@ -12,6 +12,8 @@ from PIL import Image, ImageChops, ImageDraw
 import lookbook
 from lookbook import closet, flatlay
 from lookbook.flatlay import layout
+from lookbook.flatlay.full_tuck import FRONT_BAND, slack_drop
+from lookbook.flatlay.rules import BUTTONING
 
 DEMO = Path(lookbook.__file__).resolve().parent / "demo"
 TANK, TEE, NAVY_TEE, LONG_TEE = "tank-white-ribbed", "tee-white-crew", "tee-navy-sun", "tee-charcoal-long-sleeve"
@@ -188,7 +190,7 @@ class Flatlay(Photos):
     def test_ralph_tuck(self):
         def shirt_at(style, x, y):
             im, tucked = flatlay.dressed([self.G[TEE], self.G[SHIRT]], {TEE: "full", SHIRT: style}, WAIST)[1]
-            assert tucked
+            assert not tucked  # the slack hangs over the trousers
             return solid(im, x, y)
 
         assert [shirt_at("ralph", x, y) for x, y in ((0, 5), (0, 11), (0, 16.2), (-4, 5), (4, 5))] == [
@@ -255,6 +257,36 @@ class Flatlay(Photos):
             with pytest.raises(ValueError, match="Replace tuck style"):
                 style(gid, value)
 
+    def test_rolled_sleeves(self):
+        def styles(*ids, tuck):
+            return flatlay.choose(ids, tuck)[2]
+
+        assert styles(SHIRT, tuck={SHIRT: "full+collar+sleeves"}) == {SHIRT: "full+collar+sleeves"}
+        assert styles(SHIRT, tuck={SHIRT: "full+sleeves+collar"}) == {SHIRT: "full+collar+sleeves"}
+        assert styles(TEE, SHIRT, SWEATER, tuck={SWEATER: "out+sleeves"}) == {
+            TEE: "out",
+            SHIRT: "out+sleeves",
+            SWEATER: "out+sleeves",
+        }
+        assert styles(SHIRT, JACKET, tuck={SHIRT: "out+sleeves"}) == {SHIRT: "out+sleeves", JACKET: "open"}
+        with pytest.raises(ValueError, match="Replace tuck style 'out\\+sleeves'"):
+            styles(TEE, tuck={TEE: "out+sleeves"})
+
+    def test_partly_buttoned_cardigan(self):
+        def style(value, gid=CARDIGAN):
+            return flatlay.choose([TEE, gid], {gid: value})[2][gid]
+
+        for name in BUTTONING:
+            assert style(f"out+{name}") == f"out+{name}"
+            assert style(f"out+sleeves+{name}") == f"out+sleeves+{name}"
+            assert style(f"full+{name}") == "full"
+            with pytest.raises(ValueError, match="Replace tuck style"):
+                style(f"out+{name}", SHIRT)
+        with pytest.raises(ValueError, match="You can add \\+sleeves, \\+bottom1"):
+            style("out+bottom1+middle")
+        cardigan = self.G[CARDIGAN]
+        assert not flatlay.has_open_buttons({**cardigan, "look": {**cardigan["look"], "closure": "zip"}})
+
     def test_partial_openings(self):
         for gid, style, opens, closed in (
             (JACKET, "mid", 8, 16),
@@ -298,9 +330,10 @@ class Flatlay(Photos):
             with self.subTest(g["id"]):
                 ((im, tucked),) = flatlay.dressed([g], {g["id"]}, WAIST)
                 alpha, middle = im.getchannel("A"), im.width // 2
-                assert tucked
+                assert not tucked
+                low = belt + round(1.4 * px)
                 assert (
-                    alpha.crop((middle - 4 * px, belt + px, middle + 4 * px, im.height))
+                    alpha.crop((middle - 4 * px, low, middle + 4 * px, im.height))
                     .point(lambda a: a > 40 and 255)
                     .getbbox()
                     is None
@@ -346,7 +379,7 @@ class Flatlay(Photos):
                 .crop((im.width // 2 - 5, 0, im.width // 2 + 5, im.height))
                 .point(lambda a: a > 90 and 255)
             )
-            assert middle.getbbox()[3] / flatlay.PPI == pytest.approx(height + 0.5, abs=0.2)
+            assert middle.getbbox()[3] / flatlay.PPI == pytest.approx(height + FRONT_BAND + slack_drop(0), abs=0.2)
 
     def test_inches_uses_body_length(self):
         assert flatlay.inches(self.G[TEE]) == (27, "length")

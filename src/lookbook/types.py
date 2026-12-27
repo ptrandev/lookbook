@@ -142,7 +142,7 @@ class Garment(TypedDict, total=False):
 Shelves: TypeAlias = dict[str, list[Garment]]
 
 
-Tucked: TypeAlias = dict[str, str]  # style by garment id, such as "full" or "open+collar"
+Tucked: TypeAlias = dict[str, str]  # style by garment id, such as "full" or "out+collar+sleeves"
 
 
 class Outfit(TypedDict):

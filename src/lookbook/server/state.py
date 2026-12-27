@@ -72,6 +72,8 @@ def build_item(garment: Garment, context: str) -> models.Item:
         tuck_rule=(garment.get("look") or {}).get("tuck"),
         styles=flatlay.styles(garment) if is_top else [],
         collar=is_top and flatlay.has_open_collar(garment),
+        sleeves=is_top and flatlay.has_long_sleeves(garment),
+        buttons=is_top and flatlay.has_open_buttons(garment),
     )
 
 

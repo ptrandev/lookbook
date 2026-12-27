@@ -11,6 +11,7 @@ import pytest
 
 from lookbook import figure
 from lookbook.flatlay import choose
+from lookbook.flatlay.rules import BUTTONING
 from lookbook.server.state import build_state
 
 BUNDLE = Path(__file__).with_name("settle.js")
@@ -52,7 +53,10 @@ def settle_on_page():
 
 def styles_of(top: str) -> list[str]:
     item = next(item for item in build_state(login_needed=False).items if item.id == top)
-    return [*item.styles, *(f"{style}+collar" for style in item.styles if item.collar)]
+    extras = [name for name, fits in (("collar", item.collar), ("sleeves", item.sleeves)) if fits]
+    both = ["+".join(extras)] if len(extras) > 1 else []
+    more = [*extras, *both, *(BUTTONING if item.buttons else ())]
+    return [*item.styles, *(f"{style}+{name}" for style in item.styles for name in more)]
 
 
 def assert_same(settle_on_page, outfits: list[Outfit]):

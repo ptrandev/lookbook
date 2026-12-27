@@ -8,7 +8,7 @@ from pydantic import BaseModel, ConfigDict, Field, StrictFloat, StrictInt, Stric
 
 MAX_GARMENTS = 40
 
-Tucked = dict[str, str]  # garment id -> tuck style, such as "full" or "open+collar"
+Tucked = dict[str, str]  # garment id -> tuck style, such as "full" or "out+collar+sleeves"
 Number = StrictInt | StrictFloat  # keeps integers as integers and rejects booleans
 
 
@@ -63,6 +63,8 @@ class Item(BaseModel):
     tuck_rule: str | None
     styles: list[str]
     collar: bool
+    sleeves: bool
+    buttons: bool
 
 
 class Outfit(BaseModel):

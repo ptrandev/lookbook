@@ -254,14 +254,19 @@ const blazer: Jacket = {
     );
   },
   front: (it, { chest }) => {
-    const [closeX, closeY, roll] = chest ? [13, 270, 20] : [0, 286, 14];
+    // A lapel is the front folded back, so its inner edge follows the edge of `halfFront` down to the top button.
+    const roll = (x: Half['x']) =>
+      chest
+        ? `C${x(23)} 160 ${x(chest - 0.5)} 215 ${x(chest)} 262V272C${x(chest + 7)} 250`
+        : `C${x(27)} 166 ${x(14)} 220 ${x(0)} 286C${x(26)} 246`;
     const lapels = both((s) => {
       const x = (v: number) => at(s, v);
-      const d = path`M${x(22.5)} 141C${x(27)} 166 ${x(roll)} 220 ${x(closeX)} ${closeY}
-        C${x(26)} 246 ${x(42)} 216 ${x(48)} 198L${x(38)} 190L${x(46)} 181C${x(42)} 166 ${x(33)} 145 ${x(22.5)} 141Z`;
-      return panel(it, d, { color: mix(it.col, 0.04) }) + line(`M${x(26)} 176L${x(38)} 190`, crease(it.col), 1.3, 0.9);
+      const d = path`M${x(22.5)} 141${roll(x)} ${x(42)} 216 ${x(48)} 198L${x(38)} 190L${x(46)} 181
+        C${x(42)} 166 ${x(33)} 145 ${x(22.5)} 141Z`;
+      const seam = line(`M${x(18)} 166.7L${x(38)} 190`, crease(it.col), 1.3, 0.9);
+      return panel(it, d, { color: mix(it.col, 0.04), inner: seam });
     });
-    const button = (y: number) => dot(chest ? left(20) : CENTER, chest ? y : y + 6, 3, it.btn ?? '#2a2320');
+    const button = (y: number) => dot(chest ? left(chest + 6) : CENTER, chest ? y : y + 6, 3, it.btn ?? '#2a2320');
     return lapels + button(286) + button(322);
   },
 };

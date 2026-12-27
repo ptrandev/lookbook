@@ -1,7 +1,7 @@
 """Stack tops on the body, from the skin outward. All layers share one size, with the neck point at the top center."""
 
 import functools
-from collections.abc import Sequence
+from collections.abc import Callable, Sequence
 from dataclasses import dataclass, field
 
 from PIL import Image, ImageChops, ImageDraw, ImageFilter
@@ -12,6 +12,7 @@ from lookbook.flatlay.masks import (
     body_mask,
     fill_neckline,
     half_width,
+    hem_row,
     mask_below_shoulders,
     mask_under_sleeveless,
     masks_under_sleeves,
@@ -23,14 +24,29 @@ from lookbook.flatlay.photo_edits import (
     add_shadow,
     apply_tuck,
     back_lining,
+    button_heights,
+    closed_buttons,
     open_front,
     open_gap,
+    parted_gap,
     ralph_v,
     v_gap,
     v_neck_gap,
 )
 from lookbook.flatlay.pieces import Picture, Waist, draw_style, has_cutout, short_sleeved, split_at_neck
-from lookbook.flatlay.rules import TUCKS, Tuck, draw_kind, has_collar, neckline, opens, settle, sleeve
+from lookbook.flatlay.rolled_sleeves import roll_sleeves
+from lookbook.flatlay.rules import (
+    BUTTONING,
+    TUCKS,
+    Tuck,
+    draw_kind,
+    has_collar,
+    has_long_sleeves,
+    neckline,
+    opens,
+    settle,
+    sleeve,
+)
 from lookbook.flatlay.sizes import PPI
 from lookbook.types import Garment, Tucked
 
@@ -58,8 +74,21 @@ class Layer:
     @property
     def opening(self) -> str | None:
         """The key in OPENINGS for a partly open front."""
-        opening = "collar" if "+" in self.tuck else self.style
+        opening = "collar" if "collar" in self.extras else self.style
         return opening if opening in OPENINGS else None
+
+    @property
+    def extras(self) -> list[str]:
+        return self.tuck.split("+")[1:]
+
+    @property
+    def rolled(self) -> bool:
+        return "sleeves" in self.extras
+
+    @property
+    def buttoning(self) -> str | None:
+        """The way a cardigan is partly buttoned."""
+        return next((name for name in self.extras if name in BUTTONING), None)
 
     @property
     def is_open(self) -> bool:
@@ -75,11 +104,15 @@ class Layer:
 
 
 def dressed(tops: Sequence[Garment], tuck: Tuck, waist: Waist | None = None) -> list[tuple[Picture, bool]]:
-    """Return (image, tucked) for each top, masked to its visible parts."""
+    """Return (image, tucked) for each top, masked to its visible parts.
+
+    `tucked` tops go under the trousers. The outermost of them doesn't, because its slack hangs over the waistband.
+    """
     layers = build_layers(tops, settle(tops, tuck), waist)
     pictures = [im for layer in layers for im in (layer.closed, layer.worn)]
     size = max(im.width for im in pictures) + 2, max(im.height for im in pictures)
     under: Mask | None = None  # combined alpha of the layers below
+    outermost = max((n for n, layer in enumerate(layers) if layer.style in TUCKS), default=-1)
     for n, layer in enumerate(layers):
         below = layers[:n]
         draw_front(layer, below, under, size, waist, last=n == len(layers) - 1)
@@ -87,12 +120,14 @@ def dressed(tops: Sequence[Garment], tuck: Tuck, waist: Waist | None = None) -> 
             under = mask_layers_below(layer, below, under, size)
             cut_neckline(layer, below[-1], under, size)
         tuck_layer(layer, below, size, waist)
-        if layer.opening and below:
+        if layer.rolled and layer.has_photo:
+            roll_sleeves(layer.image, layer.closed)
+        if (layer.opening or layer.buttoning) and below:
             edge = layer.image.getchannel("A").filter(ImageFilter.GaussianBlur(0.3 * PPI))
             add_shadow(below[-1].image, edge.point(lambda a: a * 80 // 255))
         alpha = layer.image.getchannel("A")
         under = ImageChops.lighter(under, alpha) if under else alpha
-    return [(layer.image, layer.tucked) for layer in layers]
+    return [(layer.image, layer.tucked and n < outermost) for n, layer in enumerate(layers)]
 
 
 def build_layers(tops: Sequence[Garment], styles: Tucked, waist: Waist | None) -> list[Layer]:
@@ -116,16 +151,19 @@ def draw_front(
 ) -> None:
     """Draw the layer with its front open or closed."""
     full, middle, im = Image.new("RGBA", size, (0, 0, 0, 0)), size[0] / 2, layer.worn
-    parted = layer.is_open or layer.opening
+    parted = layer.is_open or layer.opening or layer.buttoning
     v: Mask | None = None
     if layer.has_photo and parted:
         end = {"ralph": (waist or USUAL_WAIST)[1] - 1.6, "collar": 7.6, "mid": 12.5}.get(layer.opening or "", 0)
         # a narrower gap keeps both edges visible under a jacket
         gap = v_gap(layer.opening, end) if layer.opening else open_gap(1 if last else 0.5)
-        if neck := v_neck(layer.g):
+        neck = v_neck(layer.g)
+        if neck:
             v = v_mask(im.size, neck)
             im = masked(im, ImageChops.invert(v))
             gap = v_neck_gap(neck, ralph_v(neck[0], end) if layer.opening else gap)
+        if layer.buttoning:
+            gap = partly_buttoned(layer, layer.buttoning, neck)
         im = open_front(im, gap)
     if parted and layer.has_photo and not under:
         full.alpha_composite(back_lining(layer.closed, waist), (round(middle - im.width / 2), 0))
@@ -139,6 +177,19 @@ def draw_front(
         full.putalpha(ImageChops.multiply(full.getchannel("A"), ImageChops.invert(under)))
     full.alpha_composite(im, (round(middle - im.width / 2), 0))
     layer.image = full
+
+
+def partly_buttoned(layer: Layer, buttoning: str, neck: tuple[float, float] | None) -> Callable[[float], float]:
+    """Return a function for half the gap of a cardigan with some open buttons, in inches, at a given height."""
+    hem = hem_row(layer.closed) / PPI
+    count = (layer.g.get("draw") or {}).get("nb")
+    heights = button_heights(neck[1] if neck else 1.5, hem, count if isinstance(count, int) and count > 1 else 5)
+    first, last = closed_buttons(buttoning, len(heights))
+    below = parted_gap(heights[last], hem)
+    if not neck or not first:
+        return below
+    above = v_neck_gap(neck, ralph_v(neck[0], heights[first] - 0.5))
+    return lambda t: above(t) + below(t)
 
 
 def masked(im: Picture, mask: Mask) -> Picture:
@@ -174,13 +225,24 @@ def mask_layers_below(layer: Layer, below: Sequence[Layer], under: Mask, size: S
         masks = [mask_below_shoulders(layer.closed, size)] * len(below)
     else:
         loose = [b.g["category"] == "dresses" and not layer.has_photo and not b.has_photo for b in below]
-        outer = layer.closed if layer.has_photo else fill_neckline(layer.closed)
+        outer = covering(layer)
         masks = masks_under_sleeves(
             outer, size, [b.half_width for b in [*below, layer]], [b.body_mask for b in below], loose
         )
     for b, mask in zip(below, masks, strict=True):
         b.apply_mask(mask)
     return ImageChops.multiply(under, functools.reduce(ImageChops.lighter, masks))
+
+
+def covering(layer: Layer) -> Picture:
+    """Return the closed garment as it covers the layers below. Rolled sleeves cover less."""
+    if not layer.rolled:
+        return layer.closed if layer.has_photo else fill_neckline(layer.closed)
+    if not layer.has_photo:
+        return fill_neckline(split_at_neck(layer.g, draw_style("out+sleeves", None))[1])
+    out = layer.closed.copy()
+    roll_sleeves(out, layer.closed)
+    return out
 
 
 def neckline_size(outer: Garment, inner: Garment) -> tuple[float, float] | None:
@@ -208,7 +270,8 @@ def cut_neckline(layer: Layer, inner: Layer, under: Mask, size: Size) -> None:
     crew = neckline(layer.g) == "crew"
     hole = neckline_size(layer.g, inner.g) if layer.has_photo or crew else None
     open_crew = layer.is_open and layer.g["category"] == "knitwear" and crew
-    if not hole or (not open_crew and (layer.is_open or layer.opening)):
+    parted = layer.is_open or layer.opening or (layer.buttoning and not crew)
+    if not hole or (not open_crew and parted):
         return
     if crew:
         middle, w, h = size[0] / 2, hole[0] * PPI / 2, hole[1] * PPI
@@ -220,10 +283,6 @@ def cut_neckline(layer: Layer, inner: Layer, under: Mask, size: Size) -> None:
     layer.apply_mask(ImageChops.invert(ImageChops.multiply(mask, under)))
 
 
-def is_long_sleeved(g: Garment) -> bool:
-    return sleeve(g).startswith("long")
-
-
 def tuck_layer(layer: Layer, below: Sequence[Layer], size: Size, waist: Waist | None) -> None:
     """Apply the tuck style and hide lower layers that stick out below the waistband."""
     if layer.style in ("out", "open") or not (waist or layer.style == "roll"):
@@ -231,7 +290,7 @@ def tuck_layer(layer: Layer, below: Sequence[Layer], size: Size, waist: Waist | 
     if layer.has_photo:
         apply_tuck(layer.image, layer.g, layer.style, waist)
     # long sleeves under a shorter sleeve hang below the waistband
-    arms_show = not is_long_sleeved(layer.g) and any(is_long_sleeved(b.g) for b in below)
+    arms_show = not has_long_sleeves(layer.g) and any(has_long_sleeves(b.g) for b in below)
     if waist and below and layer.style in TUCKS and not arms_show:
         middle, height = size[0] / 2, waist[1]
         mask = opaque_mask(layer.image)

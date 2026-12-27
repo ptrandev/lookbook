@@ -41,7 +41,7 @@ describe('basics', () => {
 
 describe('tuck styles', () => {
   it('splits the style and the open buttons', () => {
-    expect(layers([SHIRT], { shirt: 'full+undone' }).tops).toMatchObject([{ tuck: 'full', undone: true, open: false }]);
+    expect(layers([SHIRT], { shirt: 'full+collar' }).tops).toMatchObject([{ tuck: 'full', undone: true, open: false }]);
   });
 
   it('draws the half tuck of a short top as a front tuck', () => {

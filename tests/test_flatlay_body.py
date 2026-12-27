@@ -9,6 +9,7 @@ from PIL import Image, ImageChops, ImageDraw
 
 from lookbook import closet, figure, flatlay
 from lookbook.flatlay.front_tuck import BACK_BAND, edge_drop
+from lookbook.flatlay.full_tuck import FRONT_BAND, slack_drop
 
 K = 12  # cutout pixels per inch
 PPI, NECK = flatlay.PPI, -flatlay.TOP * flatlay.PPI
@@ -464,6 +465,63 @@ def test_front_tuck_edge(tmp_path, gid):
         assert lowest(im, x) == pytest.approx(17 + BACK_BAND + edge_drop(x), abs=0.25), x
     assert edge_drop(0) < 0.2
     assert 2 < edge_drop(7) < 4
+
+
+@pytest.mark.parametrize("gid", ["tee", "shirt", "sweater", "cardigan"])
+def test_full_tuck_has_slack(tmp_path, gid):
+    make(tmp_path / "c", body={"height_in": 68})
+    im = worn(gid, "full")
+    for x in (-5, -3, 0, 3, 5):
+        assert lowest(im, x) == pytest.approx(17 + FRONT_BAND + slack_drop(x), abs=0.25), x
+    assert slack_drop(0) < 0.2 < 0.6 < slack_drop(5) < edge_drop(5)
+
+
+def reach(im, y):
+    """Return how far a top reaches from the center line on the left and right, in inches."""
+    box = im.crop((0, round(y * PPI), im.width, round(y * PPI) + 1)).getchannel("A").point(lambda a: 255 * (a > 128))
+    left, _, right, _ = box.getbbox()
+    return (im.width / 2 - left) / PPI, (right - im.width / 2) / PPI
+
+
+@pytest.mark.parametrize("gid", ["shirt", "sweater", "cardigan"])
+def test_rolled_sleeves_end_below_the_elbow(tmp_path, gid):
+    make(tmp_path / "c", body={"height_in": 68})
+    out, rolled = worn(gid, "out"), worn(gid, "out+sleeves")
+    assert min(reach(out, 22)) > 13 > 10 > max(reach(rolled, 22))
+    assert reach(rolled, 12) == pytest.approx(reach(out, 12), abs=0.1)
+    assert lowest(rolled, 0) == pytest.approx(lowest(out, 0), abs=0.1)
+
+
+def test_rolled_sleeve_that_was_folded_over_the_body(tmp_path):
+    """The photo of the other sleeve replaces the folded one."""
+    folded = top(25, "long", "#808080")
+    ImageDraw.Draw(folded).rectangle((28 * K, 14 * K, 34 * K, 25 * K), fill=(0, 0, 0, 0))
+    make(
+        tmp_path / "c",
+        body={"height_in": 68},
+        clothes=[(entry, folded if entry[1]["id"] == "sweater" else im) for entry, im in CLOTHES],
+    )
+    left, right = reach(worn("sweater", "out+sleeves"), 15)
+    assert left == pytest.approx(right, abs=0.2)
+
+
+def test_rolled_sweater_hides_no_more_than_its_sleeves(tmp_path):
+    make(tmp_path / "c", body={"height_in": 68})
+    im = outfit("shirt", "sweater", "trousers", tuck={"shirt": "full", "sweater": "out+sleeves"})
+    assert color(im, 14, 22)[3] < 128  # no shirt sleeve below the rolled one
+    assert close(color(im, 0, 12), "sweater")
+
+
+@pytest.mark.parametrize(
+    ("buttoning", "open_at"), [("bottom1", (24.5,)), ("bottom2", (22, 24.5)), ("middle", (22, 24.5))]
+)
+def test_open_buttons_of_a_cardigan(tmp_path, buttoning, open_at):
+    make(tmp_path / "c", body={"height_in": 68})
+    im = outfit("tee", "cardigan", "trousers", tuck={"cardigan": f"out+{buttoning}"})
+    assert close(color(im, 0, 15), "cardigan")
+    for y in open_at:
+        assert close(color(im, 0, y), "tee"), y
+    assert close(color(im, 0, 11), "tee") == (buttoning == "middle")
 
 
 def test_half_tuck_edge(tmp_path):

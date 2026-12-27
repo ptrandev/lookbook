@@ -33,15 +33,14 @@ BELT = {"id": "belt", "slot": "belt", "k": "belt", "col": "#4a2f1e"}
 CAP = {"id": "cap", "slot": "hat", "k": "cap", "col": "#2f4a6b"}
 BEANIE = {**CAP, "id": "beanie", "k": "beanie", "col": "#a5453a"}
 GLASSES = {"id": "glasses", "slot": "eyewear", "k": "glasses"}
-# Fingerprints of the first version of draw.js, which knew only the reference body.
-# `half` is newer: it no longer shows skin beside the waistband.
+# Fingerprints of drawings on the reference body. After an intended change, look at the drawings and update them.
 STORED = {
-    "tee": ([TEE, CHINO], {}, "0cf0763dea16cbfd"),
-    "full": ([SHIRT, CHINO, BELT], {"shirt": "full"}, "953511f320cd9936"),
-    "ralph": ([SHIRT, CHINO], {"shirt": "ralph"}, "a061905925f270b8"),
-    "half": ([SWEATER, CHINO], {"sweater": "half"}, "cc438413c96dd01b"),
-    "layers": ([SHIRT, SWEATER, JACKET, CHINO, CAP], {"jacket": "open"}, "718b7e77bc2c7a9c"),
-    "beanie": ([SWEATER, CHINO, BEANIE], {"sweater": "roll"}, "7390c9baaf56a119"),
+    "tee": ([TEE, CHINO], {}, "b2aff4e6e07bd9fe"),
+    "full": ([SHIRT, CHINO, BELT], {"shirt": "full"}, "c7b76b08a7eddcca"),
+    "ralph": ([SHIRT, CHINO], {"shirt": "ralph"}, "5b80c65b09c156b0"),
+    "half": ([SWEATER, CHINO], {"sweater": "half"}, "53385b188494afaf"),
+    "layers": ([SHIRT, SWEATER, JACKET, CHINO, CAP], {"jacket": "open"}, "b444478ed8546596"),
+    "beanie": ([SWEATER, CHINO, BEANIE], {"sweater": "roll"}, "bbb7aba08a45b792"),
 }
 
 

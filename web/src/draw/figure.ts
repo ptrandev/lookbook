@@ -1,6 +1,6 @@
 import { hat, scarf, tieBlade, tieKnot, watch } from './accessories.ts';
 import { collar, insideBack, insideNeck, nape } from './collars.ts';
-import { rolledEdge, spread, tuckShadow } from './details.ts';
+import { rolledEdge, spread, tuckShadow, withSlack } from './details.ts';
 import { dress } from './dresses.ts';
 import { alongArm, alongLegs, atFeet, bend, overBody, overTrunk } from './fit.ts';
 import { openCardigan, openShirt } from './fronts.ts';
@@ -40,7 +40,7 @@ const poseOf = ({ empty, bareLegs }: Layers, side: number): Pose => (empty || ba
 const hasSleeves = (it: Piece) => !it.sleeveless && it.k !== 'tank' && it.k !== 'vest';
 
 const arms = (layers: Layers) => {
-  const bare = !layers.tops.some((it) => it.long && hasSleeves(it));
+  const bare = !layers.tops.some((it) => it.long && !it.rolled && hasSleeves(it));
   return both((s) => {
     const pose = poseOf(layers, s);
     return bend((bare ? arm : hand)(s, pose), alongArm(pose));
@@ -54,7 +54,8 @@ const ground = () =>
 /** Everything behind the neck: the inside of open fronts, hoods and collars. */
 function backs({ tops, empty }: Layers): string {
   const back = empty ? empty.back : true;
-  const isOpen = (it: Piece) => it.open === true || (Boolean(empty) && isJacket(it) && hang(it).v > 0);
+  const isOpen = (it: Piece) =>
+    it.open === true || (Boolean(empty) && (Boolean(it.buttoning) || (isJacket(it) && hang(it).v > 0)));
   const insides = tops.filter(isOpen).map((it) => bend(insideBack(it, ease(it), hem(it)), overTrunk(it)));
   const hoods = tops.map((it) => (it.hood ? hood(it.col) : ''));
   const napes = back === null ? [] : tops.toReversed().map((it) => nape(it, !back));
@@ -117,9 +118,10 @@ function closedTop(it: Piece, under: Piece | undefined, layers: Layers): string 
   const fit = overTrunk(it, tuck);
   const tied = it.tied ? tie : undefined;
   const { front } = it;
-  const drawing = (TOPS[it.k] ?? tee)(it, tuck);
+  const plain = (TOPS[it.k] ?? tee)(it, tuck);
+  const hanging = tuck && !it.covered ? withSlack(it, tuck, plain) : plain;
   return (
-    bend(front ? tuckShadow(it, front) + drawing + spread(it, front) : drawing, fit) +
+    bend(front ? tuckShadow(it, front) + plain + spread(it, front) : hanging, fit) +
     (it.belted ? beltOf(layers) : '') +
     (tied ? tieBlade(tied, waist - 2) : '') +
     (it.tuck === 'roll' ? bend(rolledEdge(it), fit) : '') +
@@ -143,10 +145,13 @@ function top(layers: Layers, i: number, it: Piece): string {
   return layers.tops.slice(i + 1).some(isClosedDress) ? clippedAt(248, drawing) : drawing;
 }
 
-/** Tops from the skin outward, with the bottom drawn before the first one that hangs over it. */
+/**
+ * Tops from the skin outward, with the bottom drawn before the first one that hangs over it.
+ * The outer top of a full tuck has some slack that hangs over the waistband too.
+ */
 function clothes(layers: Layers): string {
   const { tops } = layers;
-  const firstOut = tops.findIndex((it) => !isTucked(it));
+  const firstOut = tops.findIndex((it) => !isTucked(it) || !it.covered);
   const split = firstOut < 0 ? tops.length : firstOut;
   const draw = (it: Piece, i: number) => top(layers, i, it);
   const tucked = tops.map((it, i) => (i < split ? draw(it, i) : ''));
@@ -166,16 +171,19 @@ function sleeves(layers: Layers): string {
   const lastLong = sleeved.findLastIndex((it) => it.long);
   const shown = sleeved.slice(lastLong < 0 ? -1 : lastLong);
   const below = lastLong > 0 ? sleeved[lastLong - 1] : undefined;
+  const outer = shown[0];
   const drawn = both((s) => {
     const pose = poseOf(layers, s);
     return bend(
       (layers.watch && s > 0 ? watch(layers.watch) : '') +
-        (below?.long && hasCollar(below) ? shownCuff(below, s, pose) : '') +
+        (below?.long && hasCollar(below) && (outer?.rolled || !below.rolled) ? shownCuff(below, s, pose) : '') +
         shown.map((it) => sleeve(it, s, pose)).join(''),
       alongArm(pose),
     );
   });
-  return drawn + shown.map((it) => printed(it, it.arm)).join('');
+  // Rolled sleeves cover the marks below the elbow.
+  const print = (it: Piece) => (it.rolled ? clippedAt(294, printed(it, it.arm)) : printed(it, it.arm));
+  return drawn + shown.map((it) => (it.arm ? print(it) : '')).join('');
 }
 
 export function figure(layers: Layers): string {

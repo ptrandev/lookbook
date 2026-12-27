@@ -1,7 +1,7 @@
 import { panel, rib } from './cloth.ts';
 import { collar } from './collars.ts';
 import { crease, mix } from './color.ts';
-import { armhole, chestPocket } from './details.ts';
+import { armhole, chestPocket, splitRib } from './details.ts';
 import { at, both, left, path, repeat } from './geometry.ts';
 import { patchPocket } from './knits.ts';
 import { emblem } from './marks.ts';
@@ -23,18 +23,6 @@ export function halfFront(side: number, { ease: e, hem: y, flare, chest, gap, v 
     C${x(56 + e + flare * 0.4)} ${(250 + y) / 2} ${x(bottom)} ${y - 40} ${x(bottom)} ${y}
     C${x(60)} ${y + 5} ${x(gap + 14)} ${y + 5} ${x(gap)} ${y + 3}
     C${x(Math.max(0, gap - 2))} ${(260 + y) / 2} ${v ? lapels : edge}`;
-}
-
-/** Ribbed hem of one half of an open front. */
-function splitRib(side: number, e: number, y: number, gap: number, color: string): string {
-  const x = (v: number) => at(side, v);
-  const outer = 58.5 + e;
-  const top = y - 14;
-  return rib(
-    path`M${x(outer)} ${top}C${x(60)} ${top + 5} ${x(gap + 14)} ${top + 5} ${x(gap)} ${top + 3}
-    V${y + 3}C${x(gap + 14)} ${y + 6} ${x(60)} ${y + 6} ${x(outer - 3)} ${y + 1}Z`,
-    color,
-  );
 }
 
 const moved = (x: number, inner: string) => `<g transform="translate(${x} 0)">${inner}</g>`;

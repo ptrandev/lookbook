@@ -1,7 +1,7 @@
 import { panel } from './cloth.ts';
 import { crease } from './color.ts';
 import { armhole } from './details.ts';
-import { at, both, left, path, right } from './geometry.ts';
+import { at, both, curveAt, left, path, right } from './geometry.ts';
 import { ease } from './measure.ts';
 import { dot, line } from './svg.ts';
 import { chestEdge, openNeck, torso, tuckedHem } from './torso.ts';
@@ -18,30 +18,19 @@ interface Front {
   radius: number;
 }
 
-const cubic = (t: number, [a, b, c, d]: readonly [number, number, number, number]) => {
-  const u = 1 - t;
-  return u * u * u * a + 3 * u * u * t * b + 3 * u * t * t * c + t * t * t * d;
-};
-
 /** Distance of `chestEdge` from the center at height y. */
 function chestEdgeAt(y: number, n: number): number {
   const upper = y < n - 58;
-  const heights = upper ? ([150, 178, 206, n - 58] as const) : ([n - 58, n - 34, n - 14, n] as const);
-  let low = 0;
-  let high = 1;
-  for (let i = 0; i < 20; i++) {
-    const middle = (low + high) / 2;
-    if (cubic(middle, heights) < y) low = middle;
-    else high = middle;
-  }
-  return cubic(low, upper ? [20, 21, 19.5, 15] : [15, 11, 5, 0]);
+  return upper
+    ? curveAt(y, [150, 178, 206, n - 58], [20, 21, 19.5, 15])
+    : curveAt(y, [n - 58, n - 34, n - 14, n], [15, 11, 5, 0]);
 }
 
 /** Outline of a button band. The right one lies over the left one at the closed button. */
 function bandOutline(side: number, n: number, tuck: number): string {
   const x = (v: number) => at(side, v);
   const [inner, outer] = side < 0 ? [0, 9] : [-5, 6];
-  return path`${chestEdge(side, n)}L${x(inner)} ${n + 4}V${tuck + 8}H${x(outer)}V${n + 2}
+  return path`${chestEdge(side, n)}L${x(inner)} ${n + 4}V${tuck + 1.8}H${x(outer)}V${n + 2}
     C${x(13)} ${n - 12} ${x(20)} ${n - 32} ${x(24)} ${n - 56}C${x(28.5)} 206 ${x(30)} 178 ${x(29)} 150Z`;
 }
 
