@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "lookbook-closet"
-version = "0.2.0"
+version = "0.3.0"
 description = "A private closet your AI agent keeps up to date, with a browser page where you can try on outfits."
 readme = "README.md"
 license = "MIT"

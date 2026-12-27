@@ -50,7 +50,7 @@ Done when: The command works in a new agent session. `doctor` names the intended
 
 ## 3. Set the figure
 
-Run `lookbook vocabulary` for the names you can use, and see the [body reference](https://raw.githubusercontent.com/ptrandev/lookbook/main/docs/closet.md#body) for defaults. Use the flags that match the owner's answers. The owner can also set the figure on the Avatar page later.
+Run `lookbook vocabulary` for the names you can use, and see the [body reference](https://raw.githubusercontent.com/ptrandev/lookbook/main/docs/closet.md#body) for defaults. Use the flags that match the owner's answers. The owner can also open Settings on the page and choose Avatar to set the figure later.
 
 ```sh
 lookbook body --height 173cm --build regular --shape straight \

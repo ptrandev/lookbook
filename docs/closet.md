@@ -116,6 +116,18 @@ With a `front` tuck, the front gathers into the waistband at the center and the 
 
 Add `+collar` to open the top buttons where the collar allows it. A tie or an open front takes priority. When you tuck an outer top, the layers under it tuck too. A top over a dress stays out.
 
+Add `+sleeves` to roll the sleeves of any top with long sleeves. The long sleeves under a rolled layer roll too.
+
+A closed cardigan with the `out` style can leave some of its buttons open. Zip cardigans and knitted vests cannot.
+
+| Add | Buttons |
+| --- | --- |
+| `+bottom1` | The bottom button is open |
+| `+bottom2` | The bottom two buttons are open |
+| `+middle` | Only the middle buttons are closed |
+
+You can combine these. For example, `out+sleeves+bottom2` is an untucked cardigan with rolled sleeves and the bottom two buttons open.
+
 ## Daily picks
 
 In a day file, each key is an outfit title and each value is a list of piece IDs or an object like the one below. If you save another set of outfits for the same date, it replaces the file.
@@ -155,7 +167,7 @@ The drawing frame is the coordinate space where you place the mark. One inch equ
 
 ## Body
 
-Set your figure on the Avatar page or with `lookbook body`. A new closet starts with a regular, straight figure that's 68 inches tall, with fair skin and short, dark brown hair. Any setting you leave unset uses a default. Run `lookbook body --json` to see the figure's measurements and colors.
+Set your figure on the Avatar page, which you open from Settings, or with `lookbook body`. A new closet starts with a regular, straight figure that's 68 inches tall, with fair skin and short, dark brown hair. Any setting you leave unset uses a default. Run `lookbook body --json` to see the figure's measurements and colors.
 
 You can enter height in feet and inches, inches, centimeters, or meters. A number on its own is in inches.
 

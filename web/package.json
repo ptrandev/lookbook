@@ -2,7 +2,7 @@
   "name": "lookbook-web",
   "description": "The page of Lookbook, and the engine that draws the clothes.",
   "private": true,
-  "version": "0.2.0",
+  "version": "0.3.0",
   "type": "module",
   "license": "MIT",
   "engines": {
