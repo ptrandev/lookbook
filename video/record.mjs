@@ -2,6 +2,7 @@
 // The takes of a closet depend on each other: the outfit and the avatar carry over from one to the next.
 
 import { execFile, spawn } from 'node:child_process';
+import { createServer } from 'node:net';
 import { promisify } from 'node:util';
 import { openPage, Recorder, sleep } from './recorder.mjs';
 
@@ -13,8 +14,19 @@ const closet = (name) => `${BUILD}/closets/${name}`;
 const lookbook = (name, ...args) =>
   promisify(execFile)('uv', [...LOOKBOOK, closet(name), ...args], { cwd: import.meta.dirname });
 
+/** A port that no other program uses, such as the server of a recording that was interrupted. */
+const freePort = () =>
+  new Promise((resolve, reject) => {
+    const probe = createServer().on('error', reject);
+    probe.listen(0, '127.0.0.1', () => {
+      const { port } = probe.address();
+      probe.close(() => resolve(port));
+    });
+  });
+
 /** Runs `job` with the address of a closet's page, and stops the server afterwards. */
-async function withServer(name, port, job) {
+async function withServer(name, job) {
+  const port = await freePort();
   const url = `http://127.0.0.1:${port}`;
   const server = spawn('uv', [...LOOKBOOK, closet(name), 'serve', '--port', port, '--no-open'], {
     cwd: import.meta.dirname,
@@ -304,13 +316,13 @@ async function rain(app) {
 
 const CLOSETS = {
   before: () =>
-    withServer('before', 8795, async (url) => {
+    withServer('before', async (url) => {
       await withApp({ width: 2000, height: 1250, scale: 2 }, (app) => grid(app, url));
       await withApp(SIZE, (app) => flip(app, url));
       await withApp({ ...SIZE, height: 1010 }, (app) => add(app, url));
     }),
   story: () =>
-    withServer('story', 8796, (url) =>
+    withServer('story', (url) =>
       withApp(SIZE, async (app) => {
         await build(app, url);
         await avatar(app);
