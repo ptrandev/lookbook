@@ -14,7 +14,7 @@ describe('Header', () => {
   });
   it('moves the focus to the new view', async () => {
     renderApp('/closet');
-    await userEvent.click(await screen.findByRole('link', { name: /^Activity/ }));
+    await userEvent.click(await screen.findByRole('link', { name: /^Looks/ }));
     expect(screen.getByRole('main')).toHaveFocus();
     await userEvent.click(link(/^Outfit/));
     expect(screen.getByRole('heading', { name: 'Outfit' })).toHaveFocus();

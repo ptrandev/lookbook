@@ -5,7 +5,11 @@ import { applyStoredTheme, THEME_KEY, type Theme } from '../lib/theme.ts';
 import { renderApp } from '../test-utils.tsx';
 
 const root = document.documentElement;
-const menu = () => screen.findByRole('combobox', { name: 'Theme' });
+const button = () => screen.findByRole('button', { name: /^Settings/ });
+const menu = async () => {
+  if ((await button()).getAttribute('aria-expanded') === 'false') await userEvent.click(await button());
+  return screen.findByRole('combobox', { name: 'Theme' });
+};
 const choose = async (name: string) => userEvent.selectOptions(await menu(), name);
 /** The conditions for the light and the dark browser color. */
 const browserColors = () => [...document.querySelectorAll('meta')].map(({ media }) => media);
@@ -26,7 +30,44 @@ beforeEach(() => {
     '<meta name="theme-color" data-theme="light"><meta name="theme-color" data-theme="dark" media="not all">';
 });
 
-describe('ThemeMenu', () => {
+describe('SettingsMenu', () => {
+  const isOpen = async () => (await button()).getAttribute('aria-expanded') === 'true';
+  it('opens a view and closes', async () => {
+    renderApp('/closet');
+    await userEvent.click(await button());
+    await userEvent.click(screen.getByRole('link', { name: 'Activity' }));
+    expect(screen.getByTestId('url')).toHaveTextContent('/activity');
+    expect(screen.getByRole('main')).toHaveFocus();
+    expect(await isOpen()).toBe(false);
+    await userEvent.click(await button());
+    expect(screen.getByRole('link', { name: 'Activity' })).toHaveAttribute('aria-current', 'page');
+  });
+  it('closes with Escape and returns the focus', async () => {
+    renderApp('/closet');
+    await userEvent.click(await button());
+    await userEvent.tab();
+    await userEvent.keyboard('{Escape}');
+    expect(await isOpen()).toBe(false);
+    expect(await button()).toHaveFocus();
+  });
+  it('closes when the focus or the pointer leaves it', async () => {
+    renderApp('/closet');
+    await userEvent.click(await button());
+    await userEvent.click(screen.getByRole('searchbox'));
+    expect(await isOpen()).toBe(false);
+    await userEvent.click(await button());
+    await userEvent.click(document.body);
+    expect(await isOpen()).toBe(false);
+  });
+  it('marks unsaved changes to the avatar', async () => {
+    localStorage.setItem('avatar-draft', '{"height_in":70}');
+    renderApp('/closet');
+    await userEvent.click(await screen.findByRole('button', { name: 'Settings, unsaved changes' }));
+    expect(screen.getByRole('link', { name: /^Avatar\s*unsaved changes/ })).toBeInTheDocument();
+  });
+});
+
+describe('theme', () => {
   it('follows the device until the person chooses', async () => {
     renderApp('/closet');
     expect(await menu()).toHaveDisplayValue('System');
