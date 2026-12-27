@@ -21,6 +21,7 @@ DEMO = ROOT / "src" / "lookbook" / "demo"
 ALLOW = "check-public: allow"
 
 IMAGE_FOLDER = "docs/images/"
+VOICE_CLIP = re.compile(r"video/voice/\w+\.flac")  # the synthetic voice of the demo video
 MEDIA_SUFFIXES = {
     *(".jpg", ".jpeg", ".png", ".webp", ".gif", ".avif", ".heic", ".heif", ".tif", ".tiff", ".bmp"),
     *(".mov", ".mp4", ".webm", ".pdf", ".psd"),
@@ -99,7 +100,7 @@ def check_files(files: Iterable[tuple[str, bytes]], terms: dict[str, str]) -> li
     for name, data in files:
         found += [(name, 0, reason) for _, _, reason in check_text(name, name, terms)]
         is_media = Path(name).suffix.lower() in MEDIA_SUFFIXES
-        if is_media and name.startswith(IMAGE_FOLDER):
+        if (is_media and name.startswith(IMAGE_FOLDER)) or VOICE_CLIP.fullmatch(name):
             continue
         if is_media or b"\0" in data:
             found.append((name, 0, f"binary file. Screenshots of the demo closet go in {IMAGE_FOLDER}"))

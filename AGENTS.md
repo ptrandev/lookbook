@@ -22,6 +22,7 @@
 | `src/lookbook/web/` | Built page and drawing bundle | Public |
 | `tests/` | Python tests and the built `settle` bundle for parity tests | Public |
 | `scripts/` | Local checks | Public |
+| `video/` | [Source of the demo video](video/README.md) | Public |
 | `.github/workflows/` | CI and image publishing | Public |
 | Closet folder, usually `~/lookbook-closet` | [Closet files](docs/closet.md), photos, and preferences | Private. The owner controls file and page access |
 

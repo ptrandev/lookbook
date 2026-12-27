@@ -1,0 +1,61 @@
+[
+  {
+    "id": "open",
+    "titles": ["Your closet’s packed. How do you style everything you own?", "Try outfits without changing"],
+    "lines": ["You’ve got dinner plans on Friday.", "Lookbook shows how your clothes look on a figure."]
+  },
+  {
+    "id": "add",
+    "titles": ["Add clothes with a photo"],
+    "lines": ["You just bought this cardigan.", "Send your AI agent the picture or link.", "Now it’s ready to try on."],
+    "you": "Add this cardigan, please.",
+    "agent": "It’s in your closet."
+  },
+  {
+    "id": "build",
+    "titles": ["A look for Friday"],
+    "lines": [
+      "See what goes with it.",
+      "Pick pieces and watch the figure wear them.",
+      "Finish the outfit with your new cardigan."
+    ]
+  },
+  {
+    "id": "you",
+    "titles": ["See yourself in it"],
+    "lines": ["Set the build, skin tone, and hair.", "Now the figure looks more like you."]
+  },
+  {
+    "id": "wear",
+    "titles": ["Different ways to wear it"],
+    "lines": ["See how a tuck changes the shape.", "Leave the cardigan open to show your shirt."]
+  },
+  {
+    "id": "surprise",
+    "titles": ["An idea when you’re stuck"],
+    "lines": ["Let Lookbook pick a whole outfit at random.", "Swap the shoes and save your Friday look."]
+  },
+  {
+    "id": "rain",
+    "titles": ["Ready for rain"],
+    "lines": [
+      "Friday’s set. Then the forecast says showers.",
+      "Your agent picks from clothes you already own.",
+      "Wear your wax jacket to keep dry."
+    ],
+    "you": "What can I wear on Friday if it rains?",
+    "agent": "Rain’s likely Friday, so take an umbrella. Wear your wax jacket over the blue shirt and whisky cardigan with brown shoes."
+  },
+  {
+    "id": "private",
+    "titles": ["A private closet"],
+    "lines": ["Free and open source. Your closet is stored only on your computer.", "No Lookbook account required."]
+  },
+  {
+    "id": "end",
+    "titles": ["Send this to your agent"],
+    "lines": ["One message sets up Lookbook.", "Make the most of your closet."],
+    "note": "Works with Claude Code, Codex, OpenClaw, and more",
+    "message": "Set up Lookbook for me. Read\nhttps://raw.githubusercontent.com/ptrandev/\nlookbook/main/docs/setup.md and follow it."
+  }
+]

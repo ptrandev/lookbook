@@ -1,0 +1,23 @@
+{
+  "Casual": {
+    "ids": [
+      "beams-plus-bd-oxford-white",
+      "drakes-brushed-shetland-burgundy",
+      "barbour-os-transport-jacket-light-moss",
+      "ordinary-fits-loose-selvedge-jeans-indigo",
+      "red-wing-classic-moc-black",
+      "beams-plus-cable-watch-cap-wine"
+    ]
+  },
+  "Smart": {
+    "ids": [
+      "beams-plus-bd-oxford-blue",
+      "harley-supersoft-cardigan-whisky",
+      "barbour-os-transport-jacket-light-moss",
+      "beams-plus-pleated-flannel-trousers-grey",
+      "beams-plus-double-ring-belt-brown",
+      "paraboot-michael-brown"
+    ],
+    "tucked": { "beams-plus-bd-oxford-blue": "full" }
+  }
+}
