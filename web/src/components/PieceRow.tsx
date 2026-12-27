@@ -37,8 +37,7 @@ function MoveButtons({ piece }: { piece: Item }) {
   );
 }
 
-/** A piece of the outfit with its controls. A narrow list shows the controls below the name, and does so earlier if there
-    are menus. */
+/** A piece of the outfit with its controls. The controls are below the name if there are menus or the list is narrow. */
 export function PieceRow({ piece, onRemove }: { piece: Item; onRemove: () => void }) {
   const { outfit, change } = useOutfit();
   const remove = () => {
@@ -46,7 +45,7 @@ export function PieceRow({ piece, onRemove }: { piece: Item; onRemove: () => voi
     onRemove();
   };
   return (
-    <li className="grid min-h-17.5 grid-cols-[48px_minmax(0,1fr)_auto] items-center gap-3.5 border-b py-1.5 @max-[621px]:has-[select]:grid-cols-[48px_minmax(0,1fr)] @max-[521px]:grid-cols-[48px_minmax(0,1fr)]">
+    <li className="grid min-h-17.5 grid-cols-[48px_minmax(0,1fr)_auto] items-center gap-3.5 border-b py-1.5 has-[select]:grid-cols-[48px_minmax(0,1fr)] @max-[521px]:grid-cols-[48px_minmax(0,1fr)]">
       <PiecePicture piece={piece} className="h-14 w-12 bg-mat forced-color-adjust-none" />
       <span className="flex flex-col wrap-anywhere">
         <span className="text-muted-foreground">{slotName(piece)}</span>
@@ -55,7 +54,7 @@ export function PieceRow({ piece, onRemove }: { piece: Item; onRemove: () => voi
           {sentence(piece.color, ownershipNote(piece), piece.always_worn && 'always worn')}
         </span>
       </span>
-      <span className="flex items-center gap-0.5 @max-[621px]:has-[select]:col-start-2 @max-[621px]:has-[select]:flex-wrap @max-[521px]:col-start-2">
+      <span className="flex items-center gap-0.5 has-[select]:col-start-2 has-[select]:flex-wrap @max-[521px]:col-start-2">
         {isTop(piece) && <StyleMenus piece={piece} />}
         <span className="flex flex-wrap items-center gap-0.5">
           {isTop(piece) && <MoveButtons piece={piece} />}

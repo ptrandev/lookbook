@@ -5,11 +5,10 @@ import { logout } from '../lib/api.ts';
 import { withFilter } from '../lib/filters.ts';
 import { clearStored } from '../lib/storage.ts';
 import { THEME_KEY } from '../lib/theme.ts';
-import { useAvatar } from '../store/AvatarContext.tsx';
 import { useCloset } from '../store/ClosetContext.tsx';
 import { useOutfit } from '../store/OutfitContext.tsx';
 import { LinkText, TEXT_LINK } from './LinkText.tsx';
-import { ThemeMenu } from './ThemeMenu.tsx';
+import { SettingsMenu } from './SettingsMenu.tsx';
 import { Input } from './ui/input.tsx';
 
 const LIST_VIEWS = ['/closet', '/wishlist'];
@@ -18,12 +17,11 @@ interface ViewLinkProps {
   to: string;
   name: string;
   count?: number;
-  isUnsaved?: boolean;
   /** Large screens show this view next to the others, so they need no link to it. */
   isSmallOnly?: boolean;
 }
 
-function ViewLink({ to, name, count, isUnsaved = false, isSmallOnly = false }: ViewLinkProps) {
+function ViewLink({ to, name, count, isSmallOnly = false }: ViewLinkProps) {
   return (
     <NavLink to={to} className={cn(TEXT_LINK, isSmallOnly && 'lg:hidden')}>
       <LinkText>{name}</LinkText>
@@ -35,12 +33,6 @@ function ViewLink({ to, name, count, isUnsaved = false, isSmallOnly = false }: V
           {count}
         </span>
       )}
-      {isUnsaved && (
-        // A dot on phones. Screen readers still read the text.
-        <span className="text-muted-foreground max-sm:size-1.75 max-sm:rounded-full max-sm:bg-foreground max-sm:text-[0px]">
-          unsaved changes
-        </span>
-      )}
     </NavLink>
   );
 }
@@ -48,7 +40,6 @@ function ViewLink({ to, name, count, isUnsaved = false, isSmallOnly = false }: V
 function ViewLinks() {
   const { state, owned, wanted } = useCloset();
   const { pieces } = useOutfit();
-  const { isUnsaved } = useAvatar();
   const { pathname } = useLocation();
   const { address } = useFilters();
   // Keep the search and the category when switching between the closet and the wishlist.
@@ -62,9 +53,7 @@ function ViewLinks() {
       <ViewLink to={`/closet${query}`} name="Closet" count={owned.length} />
       <ViewLink to={`/wishlist${query}`} name="Wishlist" count={wanted.length} />
       <ViewLink to="/looks" name="Looks" count={state.outfits.length + state.days.length} />
-      <ViewLink to="/activity" name="Activity" />
       <ViewLink to="/outfit" name="Outfit" count={pieces.length} isSmallOnly />
-      <ViewLink to="/avatar" name="Avatar" isUnsaved={isUnsaved} />
     </nav>
   );
 }
@@ -125,7 +114,7 @@ export function Header() {
       <h1>Lookbook</h1>
       <ViewLinks />
       <SearchField />
-      <ThemeMenu />
+      <SettingsMenu />
       {state.login && <LogOut />}
     </header>
   );
