@@ -25,18 +25,18 @@ In Closet, pick the pieces you want to wear together and save the outfit.
 In Looks, open an outfit you saved or one your agent picked for a date.
 
 <img src="docs/images/activity.png" width="560" alt="Activity page with dated entries for changes to clothes and outfits."><br>
-In Activity, you can see what your agent added or changed and when.
+Open Settings at the top right and choose Activity to see what your agent added or changed and when.
 
 <img src="docs/images/avatar.png" width="620" alt="Avatar view with a figure preview and controls for height, build, skin tone, and hair."><br>
-In Avatar, set the height, build, skin tone, and hair of the figure.
+Open Settings and choose Avatar to set the height, build, skin tone, and hair of the figure.
 
 <img src="docs/images/phone.png" width="260" alt="Lookbook on a phone with a separate Outfit tab."><br>
 On a phone, tap Outfit to see the pieces you've picked.
 
-<img src="docs/images/tucks.png" width="620" alt="Six drawn views of a blue oxford shirt with khaki trousers, showing different tucks and ways to wear the shirt."><br>
-In the outfit panel, change the tuck or open the front of a shirt.
+<img src="docs/images/tucks.png" width="620" alt="Seven drawn views of a blue oxford shirt with different tucks and rolled sleeves, and two views of a cardigan with some of its buttons open."><br>
+In the outfit panel, change the tuck, roll long sleeves, or choose which cardigan buttons stay open.
 
-Choose System, Light, or Dark from the menu at the top right. Each browser remembers your choice.
+Settings also holds the theme: System, Light, or Dark. Each browser remembers your choice.
 
 ## What you can ask your agent
 

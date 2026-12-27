@@ -53,6 +53,9 @@ Find its ID with `lookbook list` or `lookbook list --retired`. Read its record w
 Use `--tuck ID:STYLE` for a specific tuck or `--closed` for a closed jacket. Open the outfit PNG before you send it.
 Use shirt styles for a cardigan that opens (`out`, `open`, `full`, `front`, `half`, `ralph`, `roll`).
 Use sweater styles for a knitted vest (`out`, `full`, `front`, `half`, `roll`).
+Add `+sleeves` to roll long sleeves, for example `full+sleeves`.
+For a closed cardigan with buttons, add `+bottom1`, `+bottom2`, or `+middle` to `out`. They open the bottom button, open the
+bottom two, or close only the middle ones.
 
 Use `lookbook remove ID --yes` only after the owner agrees to delete that piece and its photos.
 

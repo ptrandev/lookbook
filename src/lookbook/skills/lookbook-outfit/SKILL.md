@@ -41,6 +41,9 @@ If the closet lacks a piece the weather calls for, tell the owner what they need
 - Follow `look.tuck`. Tuck a `tuck-only` top and leave an `untucked-only` top out.
 - Use shirt styles for a cardigan that opens (`out`, `open`, `full`, `front`, `half`, `ralph`, `roll`).
   Use sweater styles for a knitted vest (`out`, `full`, `front`, `half`, `roll`).
+- Add `+sleeves` to a style to roll long sleeves on a warm day. The long sleeves under that layer roll too.
+- For a closed cardigan with buttons, add `+bottom1`, `+bottom2`, or `+middle` to `out`. They open the bottom button, open the
+  bottom two, or close only the middle ones. Follow the owner's habit in `profile.md`.
 - If you tuck an outer top, tuck the tops under it. If a layer covers a dress, leave it out.
 - Use a dress in place of a top and bottom. Add a middle layer or coat if the weather calls for one.
 - Balance a wide piece with a close cut elsewhere. Use `look.pairs_with_leg` to match shoes to the trouser leg.
