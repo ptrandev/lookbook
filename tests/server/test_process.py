@@ -14,7 +14,7 @@ from client import wait_until
 
 from lookbook import closet, serve
 from lookbook.server import middleware
-from lookbook.server.outfit_images import OutfitImageCache
+from lookbook.server.outfit_images import OutfitImageCache, Rendered
 
 
 def connect(port):
@@ -107,10 +107,10 @@ def test_client_disconnects_during_upload(client, server, capfd):
 def test_slow_response_is_not_cut_off(client, short_timeout, monkeypatch):
     async def slow(*_):
         await asyncio.sleep(0.5)
-        return b"image"
+        return Rendered(b"image", b"card")
 
     monkeypatch.setattr(OutfitImageCache, "get_async", slow)
-    assert client.get("/api/outfit.png?id=tee-navy").body == b"image"
+    assert client.get("/api/outfit/image?id=tee-navy").body == b"image"
 
 
 def test_keep_alive(client):
@@ -255,7 +255,7 @@ def test_stops_quickly_while_rendering(small_closet, signum):
     server = ServeProcess(small_closet, setup)
     idle, busy = connect(server.port), connect(server.port)
     busy.sendall(
-        b"GET /api/outfit.png?id=tee-navy HTTP/1.1\r\nHost: a\r\nAuthorization: Bearer hunter22\r\n\r\n",
+        b"GET /api/outfit/image?id=tee-navy HTTP/1.1\r\nHost: a\r\nAuthorization: Bearer hunter22\r\n\r\n",
     )
     assert server.process.stdout.readline() == "rendering\n"
     code, seconds, _ = server.stop(signum)
@@ -276,7 +276,7 @@ def test_password_and_urls_are_not_logged(small_closet):
     assert request("POST", "/api/login", '{"password": "hunter22"}')[0] == 204
     assert request("POST", "/api/login", '{"password": "hunter2"}')[0] == 401
     assert request("POST", "/api/login", '{"password": ["hunter2"]}')[0] == 400
-    assert request("GET", "/api/outfit.png?id=tee-secret", Authorization="Bearer hunter22")[0] == 400
+    assert request("GET", "/api/outfit/image?id=tee-secret", Authorization="Bearer hunter22")[0] == 400
     assert request("GET", "/api/state", Authorization="Bearer hunter22")[0] == 500
     code, _, output = server.stop()
     assert code == 0

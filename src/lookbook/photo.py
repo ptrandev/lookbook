@@ -133,7 +133,7 @@ def store(picture: Image.Image, folder: str, gid: str, clear: bool) -> str:
     target.parent.mkdir(parents=True, exist_ok=True)
     clean = Image.new("RGBA" if clear else "RGB", picture.size)
     clean.paste(picture.convert(clean.mode))
-    clean.save(target, quality=86)
+    clean.save(target, quality=86, optimize=True, progressive=True)  # PNG only uses `optimize`
     return target.relative_to(closet.home()).as_posix()
 
 

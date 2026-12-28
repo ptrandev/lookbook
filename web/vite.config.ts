@@ -9,7 +9,8 @@ const proxy = Object.fromEntries(
 );
 
 // The build is committed as part of the Python package, so installing Lookbook doesn't need Node.js. The file names
-// have no hash, to keep the diffs small.
+// have a hash of the content, so browsers keep the files until they change. React and the other libraries are in a file
+// of their own, because they change less often than the page.
 export default defineConfig({
   plugins: [react(), tailwindcss()],
   // class-variance-authority imports clsx, and cn has the same function.
@@ -17,15 +18,16 @@ export default defineConfig({
   server: { proxy },
   build: {
     outDir: '../src/lookbook/web',
-    emptyOutDir: false,
-    modulePreload: false,
+    emptyOutDir: true,
+    modulePreload: { polyfill: false },
     assetsInlineLimit: 0,
     license: { fileName: 'assets/licenses.md' },
     rolldownOptions: {
       output: {
-        entryFileNames: 'assets/page.js',
-        chunkFileNames: 'assets/[name].js',
-        assetFileNames: 'assets/page[extname]',
+        entryFileNames: 'assets/page-[hash].js',
+        chunkFileNames: 'assets/[name]-[hash].js',
+        assetFileNames: 'assets/page-[hash][extname]',
+        codeSplitting: { groups: [{ name: 'libraries', test: /node_modules/ }] },
       },
     },
   },

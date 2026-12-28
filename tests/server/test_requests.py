@@ -131,7 +131,9 @@ def test_security_headers_on_all_responses(locked):
     responses = [locked.get(path) for path in ("/", "/closet", "/x.js", "/api/state", "/api/session", "/health")]
     responses += [locked.login("wrong"), locked.login(), locked.request("PUT", "/api/state")]
     responses += [locked.get("/", Origin="null"), locked.post("/api/outfits", b"x" * (MAX_BODY_BYTES + 1))]
-    responses += [locked.get(path) for path in ("/api/state", "/cutouts/tee-navy.webp", "/api/outfit.png?id=tee-navy")]
+    responses += [
+        locked.get(path) for path in ("/api/state", "/cutouts/tee-navy.webp", "/api/outfit/image?id=tee-navy")
+    ]
     for response in responses:
         assert {name: response.headers[name] for name in SECURITY_HEADERS} == SECURITY_HEADERS
         assert "Server" not in response.headers

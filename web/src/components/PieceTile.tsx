@@ -23,7 +23,7 @@ export function PieceTile({ piece }: { piece: Item }) {
         name={brandLine(piece, CATEGORY_NAMES[piece.category] ?? '')}
         picture={
           <>
-            <PiecePicture piece={piece} className={`absolute inset-0 size-full p-[9%] ${TILE_PICTURE}`} />
+            <PiecePicture piece={piece} sizes="200px" className={`absolute inset-0 size-full p-[9%] ${TILE_PICTURE}`} />
             {isWorn && (
               <span className="absolute bottom-0 left-0 z-1 bg-primary px-2.25 py-1 text-sm text-primary-foreground">
                 {piece.always_worn ? 'Always worn' : 'In outfit'}
