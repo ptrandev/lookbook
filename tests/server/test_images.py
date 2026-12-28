@@ -9,7 +9,9 @@ from client import wait_until
 from lookbook import closet, edit
 from lookbook.flatlay import pieces
 from lookbook.server import outfit_images
-from lookbook.server.outfit_images import OutfitImage, OutfitImageCache, load_outfit
+from lookbook.server.outfit_images import OutfitImage, OutfitImageCache, Rendered, load_outfit
+
+IMAGE = Rendered(b"full", b"card")
 
 
 def run_threads(target, args):
@@ -37,7 +39,7 @@ def rendered(monkeypatch):
     def render(outfit):
         calls.append([g["id"] for g in outfit.garments])
         assert calls.release.wait(10)
-        return b"image"
+        return IMAGE
 
     monkeypatch.setattr(OutfitImage, "render", render)
     yield calls
@@ -46,7 +48,7 @@ def rendered(monkeypatch):
 
 def test_rendering_doesnt_block_other_requests(client, rendered):
     ids = ["tee-navy", "shirt-white", "chino-sand", "skirt-gray", "dress-green"]
-    urls = [f"/api/outfit.png?id={a}&id={b}" for a in ids for b in ids if a != b]
+    urls = [f"/api/outfit/image?id={a}&id={b}" for a in ids for b in ids if a != b]
     threads = run_threads(client.get, urls)
     wait_until(lambda: len(rendered) == outfit_images.MAX_CONCURRENT)
     started = time.monotonic()
@@ -67,8 +69,8 @@ def test_concurrent_requests_share_a_render(small_closet, rendered):
     wait_until(lambda: rendered)
     rendered.release.set()
     join(threads)
-    assert results == [b"image"] * 3
-    assert images.get(outfit) == b"image"
+    assert results == [IMAGE] * 3
+    assert images.get(outfit) == IMAGE
     assert len(rendered) == 1
 
 
@@ -95,8 +97,8 @@ def test_failed_render_is_retried(small_closet, monkeypatch):
     monkeypatch.setattr(OutfitImage, "render", lambda _: 1 / 0)
     with pytest.raises(ZeroDivisionError):
         images.get(outfit)
-    monkeypatch.setattr(OutfitImage, "render", lambda _: b"image")
-    assert images.get(outfit) == b"image"
+    monkeypatch.setattr(OutfitImage, "render", lambda _: IMAGE)
+    assert images.get(outfit) == IMAGE
 
 
 def test_prerender(small_closet, rendered):
@@ -164,10 +166,10 @@ def test_concurrent_images_match_single_renders(client):
     images = {}
 
     def fetch(pair):
-        images[tuple(pair)] = client.get(f"/api/outfit.png?id={pair[0]}&id={pair[1]}").body
+        images[tuple(pair)] = client.get(f"/api/outfit/image?id={pair[0]}&id={pair[1]}").body
 
     join(run_threads(fetch, pairs))
     pieces.load_cutout.cache_clear()
     pieces.render_drawing.cache_clear()
     for pair in pairs:
-        assert images[tuple(pair)] == load_outfit(pair, {}).render(), pair
+        assert images[tuple(pair)] == load_outfit(pair, {}, "WEBP").render().full, pair

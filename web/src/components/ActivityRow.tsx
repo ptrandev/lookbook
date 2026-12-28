@@ -27,7 +27,7 @@ function Thumbnails({ pieces }: { pieces: Item[] }) {
             aria-label={`Specs of ${fullName(piece)}`}
             onClick={() => show(piece.id)}
           >
-            <PiecePicture piece={piece} className="h-15.5 w-12.5" />
+            <PiecePicture piece={piece} sizes="50px" className="h-15.5 w-12.5" />
           </button>
         </li>
       ))}

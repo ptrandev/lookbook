@@ -4,14 +4,21 @@ build-backend = "hatchling.build"
 
 [project]
 name = "lookbook-closet"
-version = "0.3.0"
+version = "0.3.1"
 description = "A private closet your AI agent keeps up to date, with a browser page where you can try on outfits."
 readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE"]
 authors = [{ name = "ptrandev" }]
 requires-python = ">=3.11,<3.15" # onnxruntime, which the photos extra needs, has no build for 3.15
-dependencies = ["fastapi>=0.132", "mini-racer>=0.12", "pillow>=10.1", "resvg-py>=0.2", "uvicorn>=0.40"]
+dependencies = [
+    "brotli>=1.1",
+    "fastapi>=0.132",
+    "mini-racer>=0.12",
+    "pillow>=11.3",
+    "resvg-py>=0.2",
+    "uvicorn>=0.40",
+]
 
 [project.optional-dependencies]
 photos = ["rembg[cpu]>=2.0.60", "numpy", "scipy"]
@@ -27,6 +34,10 @@ dev = ["lefthook>=2.3", "mypy>=1.18", "numpy", "pytest>=8", "pytest-cov>=7", "py
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/lookbook"]
+
+# Without this, the source archive also gets local files, such as the videos in video/build.
+[tool.hatch.build.targets.sdist]
+only-include = ["src/lookbook", "README.md", "LICENSE"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
@@ -48,9 +59,9 @@ strict = true
 files = ["src/lookbook", "scripts"]
 python_version = "3.11"
 
-# Untyped, and rembg is in the `photos` extra only.
+# Untyped. rembg is in the `photos` extra only.
 [[tool.mypy.overrides]]
-module = ["rembg", "scipy"]
+module = ["brotli", "rembg", "scipy"]
 ignore_missing_imports = true
 
 [tool.ruff]

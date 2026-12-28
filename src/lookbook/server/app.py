@@ -9,6 +9,7 @@ from starlette.exceptions import HTTPException
 from lookbook import closet
 from lookbook.server import files, routes
 from lookbook.server.auth import Auth
+from lookbook.server.compression import CompressionMiddleware
 from lookbook.server.hosts import HostCheck, check_local_host, private_host_check
 from lookbook.server.middleware import SecurityMiddleware, error_response
 from lookbook.server.outfit_images import OutfitImageCache
@@ -42,6 +43,7 @@ def host_check(password: str | None, open_access: bool, extra_hosts: Collection[
 def create_api(auth: Auth | None = None, images: OutfitImageCache | None = None) -> FastAPI:
     """Return the FastAPI app without the security middleware."""
     app = FastAPI(title="Lookbook", openapi_url=None, docs_url=None, redoc_url=None, redirect_slashes=False)
+    app.add_middleware(CompressionMiddleware)
     app.state.auth = auth
     app.state.images = images or OutfitImageCache()
     app.include_router(routes.router)

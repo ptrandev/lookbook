@@ -46,7 +46,7 @@ export function PieceRow({ piece, onRemove }: { piece: Item; onRemove: () => voi
   };
   return (
     <li className="grid min-h-17.5 grid-cols-[48px_minmax(0,1fr)_auto] items-center gap-3.5 border-b py-1.5 has-[select]:grid-cols-[48px_minmax(0,1fr)] @max-[521px]:grid-cols-[48px_minmax(0,1fr)]">
-      <PiecePicture piece={piece} className="h-14 w-12 bg-mat forced-color-adjust-none" />
+      <PiecePicture piece={piece} sizes="48px" className="h-14 w-12 bg-mat forced-color-adjust-none" />
       <span className="flex flex-col wrap-anywhere">
         <span className="text-muted-foreground">{slotName(piece)}</span>
         <span>{label(piece)}</span>

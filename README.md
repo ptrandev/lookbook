@@ -6,7 +6,7 @@ https://github.com/user-attachments/assets/360cd1b5-877d-4cf5-955a-7aeb25d535ba
 
 I built Lookbook because agents are good at keeping records and have a harder time showing you what an outfit looks like. You can send your agent a photo or product link to add a piece. Then you can see the pieces together on the page.
 
-<img src="docs/images/hero.png" width="760" alt="Two people with different builds, drawn beside photos of the clothes they're wearing.">
+<img src="docs/images/hero.webp" width="760" alt="Two people with different builds, drawn beside photos of the clothes they're wearing.">
 
 ## Set it up
 
@@ -18,22 +18,22 @@ Send this to [OpenClaw](https://openclaw.ai/), [Claude Code](https://code.claude
 
 These pictures show the City Boy demo. On the left of each outfit are shop photos with their backgrounds removed. The figure on the right is a drawing.
 
-<img src="docs/images/closet.png" width="620" alt="Closet grid next to the outfit panel, with selected pieces and a preview."><br>
+<img src="docs/images/closet.webp" width="620" alt="Closet grid next to the outfit panel, with selected pieces and a preview."><br>
 In Closet, pick the pieces you want to wear together and save the outfit.
 
-<img src="docs/images/outfits.png" width="620" alt="Looks page with sections for saved outfits and daily picks."><br>
+<img src="docs/images/outfits.webp" width="620" alt="Looks page with sections for saved outfits and daily picks."><br>
 In Looks, open an outfit you saved or one your agent picked for a date.
 
-<img src="docs/images/activity.png" width="560" alt="Activity page with dated entries for changes to clothes and outfits."><br>
+<img src="docs/images/activity.webp" width="560" alt="Activity page with dated entries for changes to clothes and outfits."><br>
 Open Settings at the top right and choose Activity to see what your agent added or changed and when.
 
-<img src="docs/images/avatar.png" width="620" alt="Avatar view with a figure preview and controls for height, build, skin tone, and hair."><br>
+<img src="docs/images/avatar.webp" width="620" alt="Avatar view with a figure preview and controls for height, build, skin tone, and hair."><br>
 Open Settings and choose Avatar to set the height, build, skin tone, and hair of the figure.
 
-<img src="docs/images/phone.png" width="260" alt="Lookbook on a phone with a separate Outfit tab."><br>
+<img src="docs/images/phone.webp" width="260" alt="Lookbook on a phone with a separate Outfit tab."><br>
 On a phone, tap Outfit to see the pieces you've picked.
 
-<img src="docs/images/tucks.png" width="620" alt="Seven drawn views of a blue oxford shirt with different tucks and rolled sleeves, and two views of a cardigan with some of its buttons open."><br>
+<img src="docs/images/tucks.webp" width="620" alt="Seven drawn views of a blue oxford shirt with different tucks and rolled sleeves, and two views of a cardigan with some of its buttons open."><br>
 In the outfit panel, change the tuck, roll long sleeves, or choose which cardigan buttons stay open.
 
 Settings also holds the theme: System, Light, or Dark. Each browser remembers your choice.

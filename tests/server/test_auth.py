@@ -40,13 +40,13 @@ def test_private_routes_require_login(locked, method, path):
 
 
 def test_private_route_list_is_complete():
-    assert len(PRIVATE_ROUTES) == 10
+    assert len(PRIVATE_ROUTES) == 11
 
 
 def test_unauthenticated_errors_are_identical(locked, small_closet):
     (small_closet / "outfits.json").write_text("{", encoding="utf-8")
     paths = ["/api/state", "/api/nothing", "/api", "/photos", "/photos/x.png", "/cutouts/tee-navy.webp"]
-    responses = [locked.get(path) for path in [*paths, "/api/outfit.png?id=none"]]
+    responses = [locked.get(path) for path in [*paths, "/api/outfit/image?id=none"]]
     assert {r.status for r in responses} == {401}
     assert len({r.body for r in responses}) == 1
     assert str(small_closet) not in responses[0].json["error"]

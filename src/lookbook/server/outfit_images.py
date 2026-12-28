@@ -1,24 +1,34 @@
-"""Renders outfit photos as PNG, with a cache and background rendering of the saved outfits.
+"""Renders outfit photos, with a cache and background rendering of the saved outfits.
 
 A new image takes up to a second to render, and the Looks view loads all of them together."""
 
 import contextlib
-import io
 import threading
 from collections import OrderedDict
 from concurrent.futures import Future
 from dataclasses import dataclass
+from typing import NamedTuple
 
 import anyio
 import anyio.to_thread
+from PIL import Image
 
 from lookbook import flatlay
 from lookbook.server import state
+from lookbook.server.thumbnails import BEST_FORMAT, save
 from lookbook.server.versioning import checksum, drawing_context, garment_version
 from lookbook.types import Garment, Tucked
 
 MAX_CONCURRENT = 4
-MAX_CACHED = 64  # about 250 KB each
+MAX_CACHED = 64  # about 100 KB each
+CARD_WIDTH = 320  # pixels, enough for a card in the Looks view on a phone with 3 pixels per CSS pixel
+
+
+class Rendered(NamedTuple):
+    """An outfit photo in both sizes. They're made together, because the full size shows after a click on the card."""
+
+    full: bytes
+    card: bytes
 
 
 @dataclass(frozen=True)
@@ -28,20 +38,22 @@ class OutfitImage:
     garments: list[Garment]
     tops: list[Garment]
     tucked: Tucked
+    format: str
     etag: str
 
-    def render(self) -> bytes:
-        png = io.BytesIO()
-        flatlay.spread(self.garments, self.tops, self.tucked).save(png, "PNG")
-        return png.getvalue()
+    def render(self) -> Rendered:
+        full = flatlay.spread(self.garments, self.tops, self.tucked)
+        size = CARD_WIDTH, round(full.height * CARD_WIDTH / full.width)
+        card = full.resize(size, Image.Resampling.LANCZOS)
+        return Rendered(save(full, self.format), save(card, self.format))
 
 
-def load_outfit(ids: list[str], tucked: Tucked) -> OutfitImage:
+def load_outfit(ids: list[str], tucked: Tucked, format: str = BEST_FORMAT) -> OutfitImage:
     """Look up the garments and tuck styles. Raises ClosetError for an unknown id or style."""
     garments, tops, styles = flatlay.choose(ids, tucked, as_listed=True)
     context = drawing_context()
     versions = [garment_version(g, context) for g in garments]
-    return OutfitImage(garments, tops, styles, checksum(f"{versions} {styles}"))
+    return OutfitImage(garments, tops, styles, format, checksum(f"{versions} {styles} {format}"))
 
 
 class OutfitImageCache:
@@ -50,8 +62,8 @@ class OutfitImageCache:
     def __init__(self, prerender: bool = False) -> None:
         self._prerender = prerender
         self._lock = threading.Lock()
-        self._images: OrderedDict[str, bytes] = OrderedDict()
-        self._rendering: dict[str, Future[bytes]] = {}
+        self._images: OrderedDict[str, Rendered] = OrderedDict()
+        self._rendering: dict[str, Future[Rendered]] = {}
         # Separate from the default thread limit, so slow renders don't block other requests.
         self._limiter = anyio.CapacityLimiter(MAX_CONCURRENT)
         self._active_requests = 0
@@ -60,7 +72,7 @@ class OutfitImageCache:
         self._version = ""
         self._worker: threading.Thread | None = None
 
-    async def get_async(self, outfit: OutfitImage) -> bytes:
+    async def get_async(self, outfit: OutfitImage) -> Rendered:
         self._active_requests += 1
         self._no_requests.clear()
         try:
@@ -70,7 +82,7 @@ class OutfitImageCache:
             if not self._active_requests:
                 self._no_requests.set()
 
-    def get(self, outfit: OutfitImage) -> bytes:
+    def get(self, outfit: OutfitImage) -> Rendered:
         """Return the cached image or render it. Concurrent calls for the same image share one render."""
         with self._lock:
             if outfit.etag in self._images:

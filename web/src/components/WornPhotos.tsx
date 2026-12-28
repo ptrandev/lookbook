@@ -1,6 +1,7 @@
 import { byCategory } from '../lib/names.ts';
 import { outfitOfPhoto, togglePiece } from '../lib/outfit.ts';
 import { fullName, label, piecesOf, sentence, ownershipNote } from '../lib/pieces.ts';
+import { sourceSet } from '../lib/pictures.ts';
 import type { Item, WornPhoto } from '../lib/types.ts';
 import { useCloset } from '../store/ClosetContext.tsx';
 import { useOutfit } from '../store/OutfitContext.tsx';
@@ -20,7 +21,7 @@ function WornPiece({ piece, isLikely }: { piece: Item; isLikely: boolean }) {
       aria-pressed={piece.always_worn ? undefined : isWorn}
       onClick={() => change(togglePiece(outfit, piece, closet))}
     >
-      <PiecePicture piece={piece} className="h-9 w-7.5 bg-mat forced-color-adjust-none" />
+      <PiecePicture piece={piece} sizes="30px" className="h-9 w-7.5 bg-mat forced-color-adjust-none" />
       <span>
         <span className="block underline-offset-4 group-enabled:group-hover:underline group-aria-pressed:font-bold">
           {label(piece)}
@@ -41,9 +42,12 @@ function Photo({ photo }: { photo: WornPhoto }) {
     <li className="grid grid-cols-[minmax(120px,38%)_minmax(0,1fr)] items-start gap-x-4.5 border-t pt-4.5 pb-5.5 wrap-anywhere">
       <img
         className="aspect-3/4 w-full object-cover"
+        loading="lazy"
+        decoding="async"
+        sizes="auto, 200px"
+        srcSet={sourceSet(photo.file, 1050)}
         src={photo.file}
         alt={`You wearing ${worn.map(fullName).join(', ')}`}
-        loading="lazy"
       />
       <div>
         <ul>

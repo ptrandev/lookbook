@@ -3,6 +3,7 @@ import { useOutfitPictures } from '../hooks/useOutfitPictures.ts';
 import { dayNameOf } from '../lib/dates.ts';
 import { count } from '../lib/names.ts';
 import { piecesOfSaved } from '../lib/outfit.ts';
+import { cardPicture } from '../lib/pictures.ts';
 import { sentence } from '../lib/pieces.ts';
 import type { SavedOutfit } from '../lib/types.ts';
 import { useCloset } from '../store/ClosetContext.tsx';
@@ -31,7 +32,13 @@ export function LookCard({ outfit, day }: Props) {
         pieces.length > 0 && (
           // Photos and drawing side by side.
           <span className={`absolute inset-0 flex justify-center px-[4%] py-[5%] ${TILE_PICTURE}`}>
-            <img className="h-full min-w-0 flex-1 object-contain" src={photos} alt="" loading="lazy" />
+            <img
+              className="h-full min-w-0 flex-1 object-contain"
+              loading="lazy"
+              decoding="async"
+              src={cardPicture(photos)}
+              alt=""
+            />
             <Drawing svg={drawing} className="h-full min-w-0 flex-1" />
           </span>
         )

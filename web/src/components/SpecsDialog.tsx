@@ -6,7 +6,7 @@ import { brandLine, fullName, heading, sentence, ownershipNote } from '../lib/pi
 import type { Item } from '../lib/types.ts';
 import { useCloset } from '../store/ClosetContext.tsx';
 import { useOutfit } from '../store/OutfitContext.tsx';
-import { PieceDrawing } from './PiecePicture.tsx';
+import { PieceDrawing, PiecePhoto } from './PiecePicture.tsx';
 import { Button, buttonVariants } from './ui/button.tsx';
 import { Dialog } from './ui/dialog.tsx';
 
@@ -33,7 +33,13 @@ function Pictures({ piece }: { piece: Item }) {
     >
       {piece.cutout && (
         <Figure caption={similar ? `${similar} shown` : 'Photo'}>
-          <img className={PICTURE} src={piece.cutout} alt={fullName(piece)} />
+          <PiecePhoto
+            className={PICTURE}
+            src={piece.cutout}
+            alt={fullName(piece)}
+            sizes="(min-width: 940px) 370px, (min-width: 640px) 40vw, 48vw"
+            isLazy={false}
+          />
         </Figure>
       )}
       <Figure caption={piece.cutout ? 'Drawing' : 'Drawing only'}>

@@ -40,7 +40,7 @@ done
 expect 200 /health
 expect 200 /
 expect 200 /closet
-expect 200 /assets/page.js
+expect 200 "$(curl -fsS "$url/" | grep -o '/assets/page-[^"]*\.js')"
 expect 401 /api/state
 expect 200 /api/state -H "Authorization: Bearer $password"
 
